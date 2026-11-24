@@ -43,15 +43,15 @@
  },
  "d2": {
   "error": null,
-  "ok_at": "2026-11-23T09:12:02Z",
+  "ok_at": "2026-11-24T15:05:11Z",
   "source": "google",
-  "tried_at": "2026-11-23T09:12:02Z"
+  "tried_at": "2026-11-24T15:03:34Z"
  },
  "d3": {
   "error": null,
-  "ok_at": "2026-11-23T09:12:02Z",
+  "ok_at": "2026-11-24T15:05:31Z",
   "source": "google",
-  "tried_at": "2026-11-23T09:12:02Z"
+  "tried_at": "2026-11-24T15:05:18Z"
  },
  "drv1": {
   "error": null,
@@ -67,9 +67,9 @@
  },
  "fixtures:espn": {
   "error": null,
-  "ok_at": "2026-11-23T09:50:00Z",
+  "ok_at": "2026-11-24T15:03:34Z",
   "source": "espn scoreboard",
-  "tried_at": "2026-11-23T09:50:00Z"
+  "tried_at": "2026-11-24T15:03:34Z"
  },
  "gbr1": {
   "error": null,
@@ -217,27 +217,27 @@
  },
  "yoy:acca": {
   "error": null,
-  "ok_at": "2026-11-23T09:40:00Z",
+  "ok_at": "2026-11-24T15:14:11Z",
   "source": "google",
-  "tried_at": "2026-11-23T09:40:00Z"
+  "tried_at": "2026-11-24T15:14:02Z"
  },
  "yoy:bet builder": {
   "error": null,
-  "ok_at": "2026-11-23T09:40:00Z",
+  "ok_at": "2026-11-24T15:10:58Z",
   "source": "google",
-  "tried_at": "2026-11-23T09:40:00Z"
+  "tried_at": "2026-11-24T15:10:47Z"
  },
  "yoy:bet365": {
   "error": null,
-  "ok_at": "2026-11-23T09:40:00Z",
+  "ok_at": "2026-11-24T15:18:48Z",
   "source": "google",
-  "tried_at": "2026-11-23T09:40:00Z"
+  "tried_at": "2026-11-24T15:15:22Z"
  },
  "yoy:betfair": {
   "error": null,
-  "ok_at": "2026-11-23T09:40:00Z",
+  "ok_at": "2026-11-24T15:15:11Z",
   "source": "google",
-  "tried_at": "2026-11-23T09:40:00Z"
+  "tried_at": "2026-11-24T15:14:58Z"
  },
  "yoy:betfair bingo": {
   "error": null,
@@ -253,27 +253,27 @@
  },
  "yoy:betfred": {
   "error": null,
-  "ok_at": "2026-11-23T09:40:00Z",
+  "ok_at": "2026-11-24T15:27:26Z",
   "source": "google",
-  "tried_at": "2026-11-23T09:40:00Z"
+  "tried_at": "2026-11-24T15:27:16Z"
  },
  "yoy:betting": {
   "error": null,
-  "ok_at": "2026-11-23T09:40:00Z",
+  "ok_at": "2026-11-24T15:05:47Z",
   "source": "google",
-  "tried_at": "2026-11-23T09:40:00Z"
+  "tried_at": "2026-11-24T15:05:39Z"
  },
  "yoy:betting odds": {
   "error": null,
-  "ok_at": "2026-11-23T09:40:00Z",
+  "ok_at": "2026-11-24T15:13:55Z",
   "source": "google",
-  "tried_at": "2026-11-23T09:40:00Z"
+  "tried_at": "2026-11-24T15:12:42Z"
  },
  "yoy:betting sites": {
   "error": null,
-  "ok_at": "2026-11-23T09:40:00Z",
+  "ok_at": "2026-11-24T15:12:28Z",
   "source": "google",
-  "tried_at": "2026-11-23T09:40:00Z"
+  "tried_at": "2026-11-24T15:11:08Z"
  },
  "yoy:big brother": {
   "error": null,
@@ -307,9 +307,9 @@
  },
  "yoy:football betting": {
   "error": null,
-  "ok_at": "2026-11-23T09:40:00Z",
+  "ok_at": "2026-11-24T15:06:28Z",
   "source": "google",
-  "tried_at": "2026-11-23T09:40:00Z"
+  "tried_at": "2026-11-24T15:06:16Z"
  },
  "yoy:foxy bingo": {
   "error": null,
@@ -319,9 +319,9 @@
  },
  "yoy:free bets": {
   "error": null,
-  "ok_at": "2026-11-23T09:40:00Z",
+  "ok_at": "2026-11-24T15:10:35Z",
   "source": "google",
-  "tried_at": "2026-11-23T09:40:00Z"
+  "tried_at": "2026-11-24T15:07:02Z"
  },
  "yoy:free spins": {
   "error": null,
@@ -343,9 +343,9 @@
  },
  "yoy:horse racing betting": {
   "error": null,
-  "ok_at": "2026-11-23T09:40:00Z",
+  "ok_at": "2026-11-24T15:06:51Z",
   "source": "google",
-  "tried_at": "2026-11-23T09:40:00Z"
+  "tried_at": "2026-11-24T15:06:37Z"
  },
  "yoy:i'm a celebrity": {
   "error": null,
@@ -361,9 +361,9 @@
  },
  "yoy:ladbrokes": {
   "error": null,
-  "ok_at": "2026-11-23T09:40:00Z",
+  "ok_at": "2026-11-24T15:27:05Z",
   "source": "google",
-  "tried_at": "2026-11-23T09:40:00Z"
+  "tried_at": "2026-11-24T15:26:54Z"
  },
  "yoy:live casino": {
   "error": null,
@@ -409,9 +409,9 @@
  },
  "yoy:paddy power": {
   "error": null,
-  "ok_at": "2026-11-23T09:40:00Z",
+  "ok_at": "2026-11-24T15:14:48Z",
   "source": "google",
-  "tried_at": "2026-11-23T09:40:00Z"
+  "tried_at": "2026-11-24T15:14:40Z"
  },
  "yoy:paddy power bingo": {
   "error": null,
@@ -433,9 +433,9 @@
  },
  "yoy:sky bet": {
   "error": null,
-  "ok_at": "2026-11-23T09:40:00Z",
+  "ok_at": "2026-11-24T15:14:33Z",
   "source": "google",
-  "tried_at": "2026-11-23T09:40:00Z"
+  "tried_at": "2026-11-24T15:14:22Z"
  },
  "yoy:sky bingo": {
   "error": null,
@@ -463,9 +463,9 @@
  },
  "yoy:sports betting": {
   "error": null,
-  "ok_at": "2026-11-23T09:40:00Z",
+  "ok_at": "2026-11-24T15:06:03Z",
   "source": "google",
-  "tried_at": "2026-11-23T09:40:00Z"
+  "tried_at": "2026-11-24T15:05:54Z"
  },
  "yoy:strictly come dancing": {
   "error": null,
@@ -499,8 +499,8 @@
  },
  "yoy:william hill": {
   "error": null,
-  "ok_at": "2026-11-23T09:40:00Z",
+  "ok_at": "2026-11-24T15:26:47Z",
   "source": "google",
-  "tried_at": "2026-11-23T09:40:00Z"
+  "tried_at": "2026-11-24T15:18:57Z"
  }
 }
