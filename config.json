@@ -5,6 +5,10 @@
   "credit": "Created by Jacob Whitmore",
   "portfolio_label": "Our brands",
   "live_data_url": "https://raw.githubusercontent.com/jacob-whitmore/uk-betting-demand-data/main/latest.json",
+  "live_data_scripts": [
+    "https://jacob-whitmore.github.io/uk-betting-demand-data/latest.js",
+    "https://cdn.jsdelivr.net/gh/jacob-whitmore/uk-betting-demand-data@main/latest.js"
+  ],
   "geo": "GB",
   "hl": "en-GB",
   "topics": [

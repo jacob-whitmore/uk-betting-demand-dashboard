@@ -9,7 +9,7 @@
 <script src="data/fixtures.js"></script>
 <script id="live-boot">
 /* If this browser has already fetched newer data with "Get latest data", use it instead of the data built into the file */
-(function(){ try{ var c=localStorage.getItem('ukbd-live-v2'); if(!c) return; var L=JSON.parse(c); var cur=(window.TRENDS||{}).pulled||'';
+(function(){ try{ var c=null; try{ c=localStorage.getItem('ukbd-live-v2'); }catch(e){} if(!c){ try{ c=sessionStorage.getItem('ukbd-live-v2'); }catch(e){} } if(!c) return; var L=JSON.parse(c); var cur=(window.TRENDS||{}).pulled||'';
   if(L && L.trends && L.trends.pulled && L.trends.pulled>cur){ window.TRENDS=L.trends; window.FIXTURES=L.fixtures||window.FIXTURES; window.LIVE=true; } }catch(e){} })();
 </script>
 <style>
@@ -943,19 +943,28 @@ function addPngButtons(){
 }
 
 /* ======================= get latest data (public data file, refreshed daily on GitHub) ======================= */
+function loadScript(src){ return new Promise((ok,bad)=>{ const el=document.createElement('script'); const t=setTimeout(()=>{ el.remove(); bad(new Error('timed out')); },15000);
+  el.src=src+(src.includes('?')?'&':'?')+'t='+Date.now(); el.onload=()=>{ clearTimeout(t); el.remove(); ok(); }; el.onerror=()=>{ clearTimeout(t); el.remove(); bad(new Error('blocked or not found')); }; document.head.appendChild(el); }); }
+async function fetchLatest(){
+  const errs=[];
+  /* 1) script files (work even where a company network or browser blocks data requests from a local file) */
+  for(const src of (CFG.live_data_scripts||[])){ try{ window.UKBD_LATEST=null; await loadScript(src); if(window.UKBD_LATEST&&window.UKBD_LATEST.trends) return window.UKBD_LATEST; errs.push(src+': empty'); }catch(e){ errs.push(src+': '+e.message); } }
+  /* 2) the JSON file */
+  if(CFG.live_data_url){ try{ const r=await fetch(CFG.live_data_url+'?t='+Date.now(),{cache:'no-store'}); if(!r.ok) throw new Error('HTTP '+r.status); return await r.json(); }catch(e){ errs.push(CFG.live_data_url+': '+e.message); } }
+  const e=new Error('unreachable'); e.detail=errs; throw e;
+}
+function storeLatest(L){ const s=JSON.stringify(L); try{ localStorage.setItem('ukbd-live-v2',s); return true; }catch(e){} try{ sessionStorage.setItem('ukbd-live-v2',s); return true; }catch(e){} return false; }
 async function getLatest(manual){
-  const url=CFG.live_data_url, btn=document.getElementById('getLatest'); if(!url){ btn.style.display='none'; return; }
-  const say=(t,ms)=>{ btn.textContent=t; if(ms) setTimeout(()=>btn.textContent='⟳ Get latest data',ms); };
+  const btn=document.getElementById('getLatest'); if(!CFG.live_data_url && !(CFG.live_data_scripts||[]).length){ btn.style.display='none'; return; }
+  const say=(t,ms)=>{ btn.textContent=t; if(ms) setTimeout(()=>{ btn.textContent='⟳ Get latest data'; btn.title='Download the newest data (refreshed daily on GitHub) into this dashboard'; },ms); };
   if(manual) say('Checking…');
   try{
-    const r=await fetch(url+'?t='+Date.now(),{cache:'no-store'}); if(!r.ok) throw new Error('HTTP '+r.status);
-    const L=await r.json(); const newP=(L.trends||{}).pulled||'', curP=T.pulled||'';
+    const L=await fetchLatest(); const newP=(L.trends||{}).pulled||'', curP=T.pulled||'';
     if(newP>curP){
-      try{ localStorage.setItem('ukbd-live-v2', JSON.stringify(L)); }
-      catch(e){ if(manual) say('Newer data found, but this browser will not store it. Open the file in Chrome or Edge.',6000); return; }
+      if(!storeLatest(L)){ if(manual) say('Newer data found, but this browser will not store it',6000); return; }
       say('Loading newer data…'); setTimeout(()=>location.reload(),300);
     } else if(manual) say('✓ Up to date ('+new Date(curP).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'})+')',4000);
-  }catch(e){ if(manual) say('Could not reach the data (offline or blocked)',5000); }
+  }catch(e){ console.warn('Get latest data failed',e.detail||e); if(manual){ btn.title='Tried: '+(e.detail||[e.message]).join(' | '); say('Could not reach the data (hover for details)',8000); } }
 }
 document.getElementById('getLatest').onclick=()=>getLatest(true);
 try{ if(!sessionStorage.getItem('ukbd-checked')){ sessionStorage.setItem('ukbd-checked','1'); getLatest(false); } }catch(e){ getLatest(false); }
