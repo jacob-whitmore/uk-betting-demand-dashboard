@@ -71,3 +71,17 @@ jobs:
           git add -A data scripts dashboard.html
           git diff --cached --quiet || git commit -m "data: Google Trends refresh $(date -u +%Y-%m-%d)"
           git push
+
+      - name: Publish the latest data for the dashboard's "Get latest data" button
+        env:
+          DATA_REPO_TOKEN: ${{ secrets.DATA_REPO_TOKEN }}
+        run: |
+          if [ -z "$DATA_REPO_TOKEN" ]; then echo "No DATA_REPO_TOKEN secret set, skipping"; exit 0; fi
+          git clone --depth 1 "https://x-access-token:${DATA_REPO_TOKEN}@github.com/jacob-whitmore/uk-betting-demand-data.git" pub
+          cp data/latest.json pub/latest.json
+          cd pub
+          git config user.name  "trends-bot"
+          git config user.email "trends-bot@users.noreply.github.com"
+          git add latest.json
+          git diff --cached --quiet || git commit -m "data: $(date -u +%Y-%m-%d)"
+          git push
