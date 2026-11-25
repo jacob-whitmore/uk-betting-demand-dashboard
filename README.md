@@ -14,6 +14,12 @@ Every refresh saves the whole dashboard as one file, **`dashboard.html`**, in th
 
 The top bar shows when the data was refreshed. Download it again for newer data.
 
+## Refreshing a downloaded copy
+
+Every downloaded dashboard has a **⟳ Get latest data** button (top right). It loads the newest daily refresh from the public data file at `https://raw.githubusercontent.com/jacob-whitmore/uk-betting-demand-data/main/latest.json`, and it also checks automatically each time the file is opened. The code and settings stay in this private repository; only the numbers are public. Works in Chrome and Edge; it needs an internet connection, otherwise the dashboard shows the data built into the file.
+
+The daily job publishes that file using a repository secret called `DATA_REPO_TOKEN` (a fine-grained GitHub token with Contents read and write on `uk-betting-demand-data` only). If the token expires, create a new one and replace the secret.
+
 ## How to refresh it
 
 - **Automatically:** every day at about 6am UK time.

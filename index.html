@@ -7,6 +7,11 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="data/trends.js"></script>
 <script src="data/fixtures.js"></script>
+<script id="live-boot">
+/* If this browser has already fetched newer data with "Get latest data", use it instead of the data built into the file */
+(function(){ try{ var c=localStorage.getItem('ukbd-live-v2'); if(!c) return; var L=JSON.parse(c); var cur=(window.TRENDS||{}).pulled||'';
+  if(L && L.trends && L.trends.pulled && L.trends.pulled>cur){ window.TRENDS=L.trends; window.FIXTURES=L.fixtures||window.FIXTURES; window.LIVE=true; } }catch(e){} })();
+</script>
 <style>
 :root{
   color-scheme: light;
@@ -133,7 +138,7 @@ i.info:hover::after,i.info:focus::after{content:attr(data-tip);position:absolute
 </aside>
 
 <div class="main">
-<div class="topbar"><h1 id="pageTitle">Overview</h1><span class="st" id="status"></span></div>
+<div class="topbar"><h1 id="pageTitle">Overview</h1><span class="st"><span id="status"></span> <button class="btn" id="getLatest" type="button" title="Download the newest data (refreshed daily on GitHub) into this dashboard">⟳ Get latest data</button></span></div>
 
 <!-- ============ 01 OVERVIEW ============ -->
 <section class="page" id="p-overview">
@@ -461,7 +466,7 @@ document.getElementById('credit').textContent=CFG.credit||'';
   const st=T.status||{}; const stale=Object.entries(st).filter(([k,v])=>v.error).map(([k])=>k);
   const p = T.pulled? new Date(T.pulled):null; const age = p?(Date.now()-p)/864e5:0;
   document.getElementById('status').innerHTML = `UK · Google Trends · ${p? 'refreshed '+p.toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short',timeZone:'UTC'})+' UTC':''} ` +
-    (stale.length? `<span class="pill warnp" title="${esc(stale.join(', '))}">⚠ ${stale.length} stale</span>` : age>1.5 ? `<span class="pill warnp" title="${window.SNAPSHOT?'This file is a snapshot and cannot update itself. Download the latest dashboard.html for fresh data.':'The refresh has not run recently.'}">⚠ data ${Math.floor(age)} day${Math.floor(age)>1?'s':''} old${window.SNAPSHOT?' · snapshot':''}</span>` : `<span class="pill">✓ fresh${window.SNAPSHOT?' · snapshot':''}</span>`);
+    (window.LIVE? '<span class="pill" title="Using the newest data downloaded from GitHub">✓ latest data</span> ' : '') + (stale.length? `<span class="pill warnp" title="${esc(stale.join(', '))}">⚠ ${stale.length} stale</span>` : age>1.5 ? `<span class="pill warnp" title="${window.SNAPSHOT?'Press Get latest data to load the newest daily refresh.':'The refresh has not run recently.'}">⚠ data ${Math.floor(age)} day${Math.floor(age)>1?'s':''} old${window.SNAPSHOT?' · snapshot':''}</span>` : (window.LIVE?'':`<span class="pill">✓ fresh${window.SNAPSHOT?' · snapshot':''}</span>`));
 })();
 
 /* info icons: hover / focus tooltips */
@@ -936,6 +941,24 @@ function addPngButtons(){
     bar.append(cp,b); box.parentElement.insertBefore(bar, box);
   });
 }
+
+/* ======================= get latest data (public data file, refreshed daily on GitHub) ======================= */
+async function getLatest(manual){
+  const url=CFG.live_data_url, btn=document.getElementById('getLatest'); if(!url){ btn.style.display='none'; return; }
+  const say=(t,ms)=>{ btn.textContent=t; if(ms) setTimeout(()=>btn.textContent='⟳ Get latest data',ms); };
+  if(manual) say('Checking…');
+  try{
+    const r=await fetch(url+'?t='+Date.now(),{cache:'no-store'}); if(!r.ok) throw new Error('HTTP '+r.status);
+    const L=await r.json(); const newP=(L.trends||{}).pulled||'', curP=T.pulled||'';
+    if(newP>curP){
+      try{ localStorage.setItem('ukbd-live-v2', JSON.stringify(L)); }
+      catch(e){ if(manual) say('Newer data found, but this browser will not store it. Open the file in Chrome or Edge.',6000); return; }
+      say('Loading newer data…'); setTimeout(()=>location.reload(),300);
+    } else if(manual) say('✓ Up to date ('+new Date(curP).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'})+')',4000);
+  }catch(e){ if(manual) say('Could not reach the data (offline or blocked)',5000); }
+}
+document.getElementById('getLatest').onclick=()=>getLatest(true);
+try{ if(!sessionStorage.getItem('ukbd-checked')){ sessionStorage.setItem('ukbd-checked','1'); getLatest(false); } }catch(e){ getLatest(false); }
 
 /* ======================= router ======================= */
 const PAGES={overview:['Overview',renderOverview],weekly:['Weekly Analysis',renderWeekly],monthly:['Monthly Analysis',renderMonthly],event:['Event Demand',renderEvent],outlook:['Outlook (26 weeks)',renderOutlook],brand:['Brand Intelligence',renderBrand],rising:['Rising Queries',renderRising],reporting:['Reporting & Exports',renderReporting]};

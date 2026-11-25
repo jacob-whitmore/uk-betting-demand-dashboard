@@ -4,6 +4,7 @@
   "subtitle": "Sportsbook · Google Trends · United Kingdom",
   "credit": "Created by Jacob Whitmore",
   "portfolio_label": "Our brands",
+  "live_data_url": "https://raw.githubusercontent.com/jacob-whitmore/uk-betting-demand-data/main/latest.json",
   "geo": "GB",
   "hl": "en-GB",
   "topics": [
