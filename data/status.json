@@ -19,9 +19,117 @@
  },
  "fixtures:espn": {
   "error": null,
-  "ok_at": "2026-11-23T09:50:00Z",
+  "ok_at": "2026-11-25T11:40:24Z",
   "source": "espn scoreboard",
-  "tried_at": "2026-11-23T09:50:00Z"
+  "tried_at": "2026-11-25T11:40:24Z"
+ },
+ "q_acca": {
+  "error": null,
+  "ok_at": "2026-11-25T11:44:30Z",
+  "source": "google",
+  "tried_at": "2026-11-25T11:44:17Z"
+ },
+ "q_bet_builder": {
+  "error": null,
+  "ok_at": "2026-11-25T11:44:06Z",
+  "source": "google",
+  "tried_at": "2026-11-25T11:43:53Z"
+ },
+ "q_champions_league_betting": {
+  "error": null,
+  "ok_at": "2026-11-25T11:47:13Z",
+  "source": "google",
+  "tried_at": "2026-11-25T11:47:04Z"
+ },
+ "q_champions_league_odds": {
+  "error": null,
+  "ok_at": "2026-11-25T11:46:29Z",
+  "source": "google",
+  "tried_at": "2026-11-25T11:46:18Z"
+ },
+ "q_champions_league_predictions": {
+  "error": null,
+  "ok_at": "2026-11-25T11:46:50Z",
+  "source": "google",
+  "tried_at": "2026-11-25T11:46:38Z"
+ },
+ "q_championship_odds": {
+  "error": null,
+  "ok_at": "2026-11-25T11:48:10Z",
+  "source": "google",
+  "tried_at": "2026-11-25T11:47:57Z"
+ },
+ "q_championship_predictions": {
+  "error": null,
+  "ok_at": "2026-11-25T11:48:33Z",
+  "source": "google",
+  "tried_at": "2026-11-25T11:48:18Z"
+ },
+ "q_correct_score": {
+  "error": null,
+  "ok_at": "2026-11-25T11:44:47Z",
+  "source": "google",
+  "tried_at": "2026-11-25T11:44:39Z"
+ },
+ "q_europa_league_odds": {
+  "error": null,
+  "ok_at": "2026-11-25T11:47:29Z",
+  "source": "google",
+  "tried_at": "2026-11-25T11:47:21Z"
+ },
+ "q_europa_league_predictions": {
+  "error": null,
+  "ok_at": "2026-11-25T11:47:44Z",
+  "source": "google",
+  "tried_at": "2026-11-25T11:47:35Z"
+ },
+ "q_football_betting": {
+  "error": null,
+  "ok_at": "2026-11-25T11:41:56Z",
+  "source": "google",
+  "tried_at": "2026-11-25T11:40:24Z"
+ },
+ "q_football_odds": {
+  "error": null,
+  "ok_at": "2026-11-25T11:43:16Z",
+  "source": "google",
+  "tried_at": "2026-11-25T11:42:05Z"
+ },
+ "q_football_tips": {
+  "error": null,
+  "ok_at": "2026-11-25T11:43:43Z",
+  "source": "google",
+  "tried_at": "2026-11-25T11:43:30Z"
+ },
+ "q_league_one_predictions": {
+  "error": null,
+  "ok_at": "2026-11-25T11:48:49Z",
+  "source": "google",
+  "tried_at": "2026-11-25T11:48:41Z"
+ },
+ "q_premier_league_betting": {
+  "error": null,
+  "ok_at": "2026-11-25T11:45:51Z",
+  "source": "google",
+  "tried_at": "2026-11-25T11:45:41Z"
+ },
+ "q_premier_league_odds": {
+  "error": null,
+  "ok_at": "2026-11-25T11:45:06Z",
+  "source": "google",
+  "tried_at": "2026-11-25T11:44:53Z"
+ },
+ "q_premier_league_predictions": {
+  "error": null,
+  "ok_at": "2026-11-25T11:45:28Z",
+  "source": "google",
+  "tried_at": "2026-11-25T11:45:18Z"
+ },
+ "q_premier_league_tips": {
+  "error": null,
+  "ok_at": "2026-11-25T11:46:12Z",
+  "source": "google",
+  "tried_at": "2026-11-25T11:46:05Z"
  },
  "related:/g/11qh69rh9d": {
   "error": null,
@@ -53,6 +161,12 @@
   "source": "google",
   "tried_at": "2026-11-25T11:20:42Z"
  },
+ "related:bet builder": {
+  "error": null,
+  "ok_at": "2026-11-25T11:49:29Z",
+  "source": "google",
+  "tried_at": "2026-11-25T11:49:18Z"
+ },
  "related:bet365": {
   "error": null,
   "ok_at": "2026-11-25T11:20:42Z",
@@ -71,17 +185,47 @@
   "source": "google",
   "tried_at": "2026-11-25T11:20:42Z"
  },
+ "related:betting tips": {
+  "error": null,
+  "ok_at": "2026-11-25T11:49:45Z",
+  "source": "google",
+  "tried_at": "2026-11-25T11:49:36Z"
+ },
  "related:betway": {
   "error": null,
   "ok_at": "2026-11-25T11:20:42Z",
   "source": "google",
   "tried_at": "2026-11-25T11:20:42Z"
  },
+ "related:champions league odds": {
+  "error": null,
+  "ok_at": "2026-11-25T11:50:24Z",
+  "source": "google",
+  "tried_at": "2026-11-25T11:50:15Z"
+ },
+ "related:championship odds": {
+  "error": null,
+  "ok_at": "2026-11-25T11:52:07Z",
+  "source": "google",
+  "tried_at": "2026-11-25T11:51:55Z"
+ },
  "related:coral": {
   "error": null,
   "ok_at": "2026-11-25T11:20:42Z",
   "source": "google",
   "tried_at": "2026-11-25T11:20:42Z"
+ },
+ "related:europa league odds": {
+  "error": null,
+  "ok_at": "2026-11-25T11:51:48Z",
+  "source": "google",
+  "tried_at": "2026-11-25T11:50:37Z"
+ },
+ "related:football betting": {
+  "error": null,
+  "ok_at": "2026-11-25T11:49:07Z",
+  "source": "google",
+  "tried_at": "2026-11-25T11:48:55Z"
  },
  "related:ladbrokes": {
   "error": null,
@@ -100,6 +244,12 @@
   "ok_at": "2026-11-25T11:20:42Z",
   "source": "google",
   "tried_at": "2026-11-25T11:20:42Z"
+ },
+ "related:premier league odds": {
+  "error": null,
+  "ok_at": "2026-11-25T11:50:02Z",
+  "source": "google",
+  "tried_at": "2026-11-25T11:49:53Z"
  },
  "related:sky bet": {
   "error": null,
