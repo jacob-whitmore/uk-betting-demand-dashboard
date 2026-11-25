@@ -385,7 +385,7 @@ def all_related_terms(config: dict) -> list[str]:
 def build_js(trends: dict, status: dict, config: dict) -> None:
     payload = dict(trends)
     payload["status"] = status
-    payload["config"] = {k: config[k] for k in ("geo", "title", "subtitle", "credit", "portfolio_label", "live_data_url", "topics", "brands", "our_brands", "anchor", "fixture_popularity", "ambiguous_terms", "groups", "yoy_daily", "related") if k in config}
+    payload["config"] = {k: config[k] for k in ("geo", "title", "subtitle", "credit", "portfolio_label", "live_data_url", "live_data_scripts", "topics", "brands", "our_brands", "anchor", "fixture_popularity", "ambiguous_terms", "groups", "yoy_daily", "related") if k in config}
     (DATA / "trends.js").write_text("window.TRENDS = " + json.dumps(payload, separators=(",", ":")) + ";\n")
     fixtures = load_json(FIXTURES_JSON, {"events": []})
     m = load_json(MATCHES_JSON, {"matches": {}})
@@ -401,7 +401,10 @@ def build_js(trends: dict, status: dict, config: dict) -> None:
     fixtures["matches_updated"] = m.get("updated")
     (DATA / "fixtures.js").write_text("window.FIXTURES = " + json.dumps(fixtures, separators=(",", ":")) + ";\n")
     # One JSON file with everything the page needs, for the dashboard's "Get latest data" button
-    (DATA / "latest.json").write_text(json.dumps({"trends": payload, "fixtures": fixtures}, separators=(",", ":")))
+    latest = json.dumps({"trends": payload, "fixtures": fixtures}, separators=(",", ":"))
+    (DATA / "latest.json").write_text(latest)
+    # The same data as a script file: loads from a downloaded dashboard even where company networks block data requests
+    (DATA / "latest.js").write_text("window.UKBD_LATEST = " + latest + ";\n")
     # One self-contained file (data inlined) that can be emailed or opened anywhere.
     try:
         page = (ROOT / "index.html").read_text()
