@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-UK betting & gaming demand dashboard - Google Trends fetcher (United Kingdom only).
+UK Betting Demand Dashboard (V2, sportsbook) - Google Trends fetcher (United Kingdom only).
 
 Pulls every group in config.json from Google Trends, merges it into
 data/trends.json, and rebuilds data/trends.js + data/fixtures.js so the
@@ -34,7 +34,7 @@ How it avoids getting blocked
     Google for the rest of the run (hammering a 429 is what gets IPs flagged)
   * each group has a time-to-live, so 5-year weekly data is only re-pulled
     about once a week and only the 90-day daily groups are pulled every day
-    (about 20 requests on a normal day: 16 year-on-year terms + 2 daily groups)
+    (about 34 year-on-year pulls on a normal day: 5 topics, 18 queries, 11 brands)
   * a failed group never overwrites good data: the last good copy is kept
     and marked stale, and the dashboard shows which groups are stale
 """
@@ -208,10 +208,6 @@ class GoogleTrends:
                 lists = d["default"]["rankedList"]
                 out["top"] = [[k["query"], k["value"]] for k in (lists[0]["rankedKeyword"] if lists else [])][:15]
                 out["rising"] = [[k["query"], k["formattedValue"]] for k in (lists[1]["rankedKeyword"] if len(lists) > 1 else [])][:15]
-            elif w["id"] == "GEO_MAP":
-                pause()
-                d = self._widget("comparedgeo", w)
-                out["geo"] = [[g["geoName"], g["value"][0]] for g in d["default"]["geoMapData"]]
         return out
 
 
@@ -252,8 +248,6 @@ class SerpApi:
         rq = d.get("related_queries", {})
         out["top"] = [[x["query"], x.get("extracted_value", 0)] for x in rq.get("top", [])][:15]
         out["rising"] = [[x["query"], x.get("value", "")] for x in rq.get("rising", [])][:15]
-        g = self._call(q=term, date=time_range, data_type="GEO_MAP_0", region="REGION")
-        out["geo"] = [[x["location"], int(x.get("extracted_value", 0))] for x in g.get("interest_by_region", [])]
         return out
 
 
@@ -370,24 +364,28 @@ def yoy_ranges(days: int, years_back: int) -> list[str]:
 
 
 def all_yoy_terms(config: dict) -> list[str]:
+    """Topics, the betting queries under each topic, then the brands: one year-on-year pull each."""
     out: list[str] = []
-    for v in config.get("verticals", {}).values():
-        out += v.get("category_terms", []) + v.get("brand_terms", [])
-    out += config.get("tv", {}).get("yoy_terms", [])
+    for t in config.get("topics", []):
+        out.append(t["term"])
+    for t in config.get("topics", []):
+        out += t.get("queries", [])
+    out += [b["term"] for b in config.get("brands", [])]
     return list(dict.fromkeys(out))
 
 
 def all_related_terms(config: dict) -> list[str]:
-    out: list[str] = []
-    for v in config.get("verticals", {}).values():
-        out += v.get("related_terms", [])
+    """Rising / top related queries for every topic and every brand."""
+    out = [t["term"] for t in config.get("topics", [])] + [b["term"] for b in config.get("brands", [])]
+    for t in config.get("topics", []):
+        out += t.get("related_queries", [])
     return list(dict.fromkeys(out))
 
 
 def build_js(trends: dict, status: dict, config: dict) -> None:
     payload = dict(trends)
     payload["status"] = status
-    payload["config"] = {k: config[k] for k in ("geo", "title", "verticals", "tv", "fixture_popularity", "brand_domains", "ambiguous_terms", "groups", "yoy_daily", "search_console") if k in config}
+    payload["config"] = {k: config[k] for k in ("geo", "title", "subtitle", "credit", "portfolio_label", "topics", "brands", "our_brands", "anchor", "fixture_popularity", "ambiguous_terms", "groups", "yoy_daily", "related") if k in config}
     (DATA / "trends.js").write_text("window.TRENDS = " + json.dumps(payload, separators=(",", ":")) + ";\n")
     fixtures = load_json(FIXTURES_JSON, {"events": []})
     m = load_json(MATCHES_JSON, {"matches": {}})
@@ -402,18 +400,6 @@ def build_js(trends: dict, status: dict, config: dict) -> None:
     fixtures["leagues"] = {k: v["name"] for k, v in leagues.items()}
     fixtures["matches_updated"] = m.get("updated")
     (DATA / "fixtures.js").write_text("window.FIXTURES = " + json.dumps(fixtures, separators=(",", ":")) + ";\n")
-    # Search Console CSVs committed to data/gsc/<property>/*.csv (shared with everyone who opens the dashboard)
-    files = []
-    gsc_dir = DATA / "gsc"
-    if gsc_dir.is_dir():
-        for f in sorted(gsc_dir.glob("*/*.csv")):
-            try:
-                files.append({"property": f.parent.name, "name": f.name, "text": f.read_text(encoding="utf-8-sig")})
-            except Exception as e:  # noqa: BLE001
-                log(f"  skipped {f}: {e}")
-    social = load_json(DATA / "social.json", {"posts": []})
-    (DATA / "social.js").write_text("window.SOCIAL = " + json.dumps(social.get("posts", []), separators=(",", ":")) + ";\n")
-    (DATA / "gsc.js").write_text("window.GSC_FILES = " + json.dumps(files, separators=(",", ":")) + ";\n")
     # One self-contained file (data inlined) that can be emailed or opened anywhere.
     try:
         page = (ROOT / "index.html").read_text()
@@ -421,14 +407,14 @@ def build_js(trends: dict, status: dict, config: dict) -> None:
         if lib.exists():
             page = re.sub(r'<script src="https://cdnjs[^"]*chart[^"]*"></script>', lambda _: "<script>" + lib.read_text().replace("</script", "<\\/script") + "</script>", page, flags=re.I)
         page = page.replace("<head>", "<head>\n<script>window.SNAPSHOT=true;</script>", 1)
-        for name in ("trends.js", "fixtures.js", "gsc.js", "social.js"):
+        for name in ("trends.js", "fixtures.js"):
             tag = f'<script src="data/{name}"></script>'
             if tag in page:
                 page = page.replace(tag, "<script>\n" + (DATA / name).read_text().replace("</", "<\\/") + "\n</script>")
         (ROOT / "dashboard.html").write_text(page)
     except Exception as e:  # noqa: BLE001
         log(f"  single-file build skipped: {e}")
-    log(f"rebuilt data/trends.js, data/fixtures.js and data/gsc.js ({len(files)} Search Console file(s))")
+    log("rebuilt data/trends.js, data/fixtures.js and dashboard.html")
 
 
 def main() -> int:
