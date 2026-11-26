@@ -199,7 +199,7 @@ i.info:hover::after,i.info:focus::after{content:attr(data-tip);position:absolute
     <div class="ctl"><label>Topic</label><select id="moTopic"></select></div>
     <div class="ctl"><label>Month</label><select id="moMonth"></select></div>
   </div>
-  <div class="tiles" id="moTiles"></div>
+  <div class="tiles three" id="moTiles"></div>
   <div class="grid g2">
     <div class="card"><h3 id="moLongTitle">Monthly average, last 24 months<i class="info" data-tip="Google Trends topic interest, UK, weekly (five-year series), averaged by month. The latest bar is month to date (MTD) and only uses completed weeks. One scale per topic."></i></h3>
       <div class="chartbox"><canvas id="moLong"></canvas></div><div class="legend" id="moLongLegend"></div></div>
@@ -625,7 +625,7 @@ function renderOverview(){
   document.getElementById('ovBullets').innerHTML=b.map(x=>`<li>${x}</li>`).join('');
   /* topic table: week-on-week, year-on-year, two-year-on-year */
   const head=`<thead><tr><th>Topic</th><th class="num">${vsPrevLabel(per)}</th><th class="num">YOY</th><th class="num">2YOY</th><th>Signal</th></tr></thead>`;
-  document.getElementById('ovTopics').innerHTML=head+'<tbody>'+[{label:'Football topics (combined)',st:A,sig:signal({...A,cur:99}),all:1},...rows].map(r=>`<tr${r.all?' class="ours"':''}><td>${esc(r.label)}${r.sig==='low'?' <span class="muted" title="Index under 3: read with care">(low index)</span>':''}</td><td class="num">${chip(r.st.vsPrev)}</td><td class="num">${chip(r.st.vsLY)}</td><td class="num">${chip(r.st.vsLY2)}</td><td>${SIG[r.sig]}</td></tr>`).join('')+'</tbody>';
+  document.getElementById('ovTopics').innerHTML=head+'<tbody>'+[{label:'Topics (Combined)',st:A,sig:signal({...A,cur:99}),all:1},...rows].map(r=>`<tr${r.all?' class="ours"':''}><td>${esc(r.label)}${r.sig==='low'?' <span class="muted" title="Index under 3: read with care">(low index)</span>':''}</td><td class="num">${chip(r.st.vsPrev)}</td><td class="num">${chip(r.st.vsLY)}</td><td class="num">${chip(r.st.vsLY2)}</td><td>${SIG[r.sig]}</td></tr>`).join('')+'</tbody>';
   /* queries (paged) */
   OVERVIEW={per,A,rows,brows,ours,mktYoY,oursYoY,fixA,fixL,fixY,qs};
 }
@@ -722,14 +722,16 @@ function renderMonthly(){
   if(!MONTHS.length) return;
   const term=moTopic.value, D=DOF(term), [y,m]=moMonth.value.split('-').map(Number); const ms=monthStats(D,y,m,D.last); const name=term==='__all'?'All Topics (Combined)':label(term);
   const mtd = ms && ms.b===D.last && new Date(D.x(D.last)+DAY).getUTCDate()!==1;
-  const days=ms?ms.b-ms.a+1:0; const prev = ms&&ms.a-days>=0 ? avgRange(D.ty,ms.a-days,ms.a-1) : NaN;
+  const days=ms?ms.b-ms.a+1:0;
+  /* MOM: same day numbers last month (e.g. 1-25 Nov vs 1-25 Oct; a full month vs the whole previous month) */
+  const pmLen=new Date(Date.UTC(y,m,0)).getUTCDate(), pa=ms?ms.a-pmLen:-1, pb=ms?pa+(mtd?Math.min(days,pmLen):pmLen)-1:-1;
+  const prev = ms&&pa>=0 ? avgRange(D.ty,pa,pb) : NaN;
   const W=topicWeekly(term); const mon=W?monthlyAvg(W):[];
   const thisM=mon.find(r=>r.y===y&&r.m===m), lyM=mon.find(r=>r.y===y-1&&r.m===m);
   document.getElementById('moTiles').innerHTML=ms?[
     `<div class="card tile"><div class="lab">${esc(name)} · ${fmtM(Date.UTC(y,m,1))}${mtd?' to date':''}</div><div class="big ${cls(ms.vsLY)}">${sgnPlain(ms.vsLY)}</div><div class="sub">vs same days last year (${fmtD(D.x(ms.a))} – ${fmtD(D.x(ms.b))})</div></div>`,
     `<div class="card tile"><div class="lab">2YOY</div><div class="big ${cls(ms.vsLY2)}">${sgnPlain(ms.vsLY2)}</div><div class="sub">same weekdays</div></div>`,
-    `<div class="card tile"><div class="lab">vs previous ${days} days</div><div class="big ${cls(pct(ms.cur,prev))}">${sgnPlain(pct(ms.cur,prev))}</div><div class="sub">momentum into the month</div></div>`,
-    `<div class="card tile"><div class="lab">Monthly average (weekly series)</div><div class="big">${thisM?thisM.v.toFixed(1):'–'}</div><div class="sub">${lyM?`last year ${lyM.v.toFixed(1)} (${sgnPlain(pct(thisM&&thisM.v,lyM.v))})`:''}${thisM&&thisM.partial?' · MTD':''}</div></div>`].join(''):'<div class="card empty">Month not covered by daily data.</div>';
+    `<div class="card tile"><div class="lab">MOM</div><div class="big ${cls(pct(ms.cur,prev))}">${isFinite(prev)?sgnPlain(pct(ms.cur,prev)):'n/a'}</div><div class="sub">${isFinite(prev)?`vs ${fmtD(D.x(pa))} – ${fmtD(D.x(pb))}`:'previous month not in daily data'}</div></div>`].join(''):'<div class="card empty">Month not covered by daily data.</div>';
   const last24=mon.slice(-25);
   barChart(document.getElementById('moLong'), last24.map(r=>fmtD(Date.UTC(r.y,r.m,1),{month:'short',year:'2-digit'})+(r.partial?' (MTD)':'')), [
     {label:'Monthly average',data:last24.map(r=>r.v),backgroundColor:last24.map(r=>r.partial?css('--s2'):(r.y===y&&r.m===m?css('--s1'):'rgba(42,120,214,.55)')),borderRadius:3}]);
