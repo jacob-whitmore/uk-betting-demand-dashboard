@@ -189,7 +189,7 @@ i.info:hover::after,i.info:focus::after{content:attr(data-tip);position:absolute
       <div class="card"><h3 id="wkLongTitle">Topic, last 120 days, daily<i class="info" data-tip="Google Trends topic interest, UK, simple daily values (no smoothing), with the same weekdays last year. Shaded: the selected week and major sporting events."></i></h3>
     <div class="chartbox"><canvas id="wkLong"></canvas></div><div class="legend" id="wkLongLegend"></div></div>
   </div>
-  <div class="card secgap"><h3>All terms for selected week<i class="info" data-tip="The betting queries tracked under the selected topic (listed in config.json, each tagged to one topic), so you can see what drove the topic. Columns run week on week, year on year, then two years on. Google Trends, UK, daily. 10 per page."></i></h3>
+  <div class="card secgap"><h3>Example queries for selected week<i class="info" data-tip="A handful of example betting queries under the selected topic (listed in config.json). They are examples only: the topic figures above come from Google's whole topic, which counts every search about it, not from these queries. Columns run week on week, year on year, then two years on. Google Trends, UK, daily. 10 per page."></i></h3>
       <div style="overflow-x:auto"><table id="wkTerms"></table></div><div class="pager" id="wkTermsPager"></div></div>
   <div class="grid g2e secgap">
     <div class="card"><h3>Fixture popularity that week<i class="info" data-tip="Every football match in the week scored by competition, club popularity and rivalry (see Event Demand for the method). Covers Premier League, Champions League, Europa League, Championship, League One, League Two, FA Cup, Carabao Cup, Scottish Premiership and home-nation internationals. Source: ESPN public fixtures feed."></i></h3><div id="wkFix"></div></div>
@@ -210,7 +210,7 @@ i.info:hover::after,i.info:focus::after{content:attr(data-tip);position:absolute
   <div class="grid g2">
     <div class="card"><h3 id="moLongTitle">Monthly average, last 24 months<i class="info" data-tip="Google Trends topic interest, UK, weekly (five-year series), averaged by month. The latest bar is month to date (MTD) and only uses completed weeks. One scale per topic."></i></h3>
       <div class="chartbox"><canvas id="moLong"></canvas></div><div class="legend" id="moLongLegend"></div></div>
-    <div class="card"><h3>Queries in this topic<i class="info" data-tip="Each betting query under the selected topic for the selected month (or month to date), against the same days last year. Google Trends, UK, daily."></i></h3><div style="overflow-x:auto"><table id="moQueries"></table></div></div>
+    <div class="card"><h3>Example queries in this topic<i class="info" data-tip="Examples only: the topic figures come from Google's whole topic, not from these queries. Each example query under the selected topic for the selected month (or month to date), against the same days last year. Google Trends, UK, daily."></i></h3><div style="overflow-x:auto"><table id="moQueries"></table></div></div>
   </div>
   <div class="card secgap"><h3 id="moDailyTitle">Month to date, daily<i class="info" data-tip="Google Trends topic interest, UK, daily, for the selected month against the same weekdays last year and two years ago."></i></h3>
     <div class="chartbox short"><canvas id="moDaily"></canvas></div><div class="legend" id="moDailyLegend"></div></div>
@@ -886,7 +886,7 @@ function renderReporting(){
       `- Combined Demand - Key Competitions & Football Betting: ${sgnPlain(O.A.vsPrev)} vs previous week, ${sgnPlain(O.A.vsLY)} vs same week last year, ${sgnPlain(O.A.vsLY2)} vs two years ago (${COMB.length} football topics combined).`,
       `- Topics vs last year: ${O.rows.map(r=>`${r.label} ${r.sig==='insufficient'?'n/a':sgnPlain(r.st.vsLY)+(r.sig==='low'?' (low index)':'')}`).join(' | ')}.`,
       ...(isFinite(O.fixY)?[`- Fixtures: football fixture popularity ${sgnPlain(O.fixY)} vs last year (score ${O.fixA.tot.toFixed(1)} vs ${O.fixL.tot.toFixed(1)}), ${O.fixA.n} fixtures.`]:[]),
-      ...(O.qs.length>1?[`- Queries vs last year: best ${O.qs[0].q} ${sgnPlain(O.qs[0].st.vsLY)}; worst ${O.qs[O.qs.length-1].q} ${sgnPlain(O.qs[O.qs.length-1].st.vsLY)}.`]:[]),
+      ...(false&&O.qs.length>1?[`- Queries vs last year: best ${O.qs[0].q} ${sgnPlain(O.qs[0].st.vsLY)}; worst ${O.qs[O.qs.length-1].q} ${sgnPlain(O.qs[O.qs.length-1].st.vsLY)}.`]:[]),
       '','Source: Google Trends, United Kingdom, topic level. Relative search interest, not volumes.'].join('\n');
     document.getElementById('flash').textContent=ascii(txt); }
   const ex=document.getElementById('exports'); ex.innerHTML='';
