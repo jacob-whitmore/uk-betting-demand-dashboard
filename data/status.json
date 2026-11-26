@@ -47,6 +47,12 @@
   "source": "google",
   "tried_at": "2026-11-26T10:48:49Z"
  },
+ "cmp:mtd:/m/0jxxt": {
+  "error": null,
+  "ok_at": "2026-11-26T11:33:05Z",
+  "source": "google",
+  "tried_at": "2026-11-26T11:32:52Z"
+ },
  "cmp:week:/g/11qh69rh9d": {
   "error": null,
   "ok_at": "2026-11-26T10:47:20Z",
@@ -77,11 +83,17 @@
   "source": "google",
   "tried_at": "2026-11-26T10:48:30Z"
  },
+ "cmp:week:/m/0jxxt": {
+  "error": null,
+  "ok_at": "2026-11-26T11:32:42Z",
+  "source": "google",
+  "tried_at": "2026-11-26T11:32:34Z"
+ },
  "fixtures:espn": {
   "error": null,
-  "ok_at": "2026-11-26T10:29:44Z",
+  "ok_at": "2026-11-26T11:30:19Z",
   "source": "espn scoreboard",
-  "tried_at": "2026-11-26T10:29:44Z"
+  "tried_at": "2026-11-26T11:30:19Z"
  },
  "q_acca": {
   "error": null,
@@ -353,6 +365,12 @@
   "source": "google",
   "tried_at": "2026-11-25T11:20:42Z"
  },
+ "topic_horse_racing": {
+  "error": null,
+  "ok_at": "2026-11-26T11:32:01Z",
+  "source": "google",
+  "tried_at": "2026-11-26T11:30:19Z"
+ },
  "topic_premier_league": {
   "error": null,
   "ok_at": "2026-11-25T11:20:42Z",
@@ -388,6 +406,12 @@
   "ok_at": "2026-11-26T10:31:51Z",
   "source": "google",
   "tried_at": "2026-11-26T10:31:40Z"
+ },
+ "yoy:/m/0jxxt": {
+  "error": null,
+  "ok_at": "2026-11-26T11:32:22Z",
+  "source": "google",
+  "tried_at": "2026-11-26T11:32:11Z"
  },
  "yoy:acca": {
   "error": null,
