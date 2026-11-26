@@ -389,8 +389,8 @@
     "ttl_hours": 20
   },
   "related": {
-    "time": "today 12-m",
-    "ttl_hours": 144
+    "time": "today 1-m",
+    "ttl_hours": 44
   },
   "ambiguous_terms": [
     "coral"
@@ -588,5 +588,8 @@
         "Wales"
       ]
     ]
+  },
+  "compare": {
+    "ttl_hours": 20
   }
 }

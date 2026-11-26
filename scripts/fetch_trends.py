@@ -363,6 +363,28 @@ def yoy_ranges(days: int, years_back: int) -> list[str]:
     return out
 
 
+def compare_ranges() -> dict[str, list[str]]:
+    """Exact periods the dashboard compares, pulled on their own so Google scales only those days
+    (as the Google Trends site does), instead of reading them off a 120-day series whose scale is set
+    by the biggest matchday. week = last completed Mon-Sun week, the week before, the same weekdays
+    364 and 728 days earlier. mtd = 1st of this month to yesterday, the same number of days before it,
+    and the same weekdays 364 and 728 days earlier."""
+    end = dt.datetime.now(dt.timezone.utc).date() - dt.timedelta(days=1)
+    sun = end - dt.timedelta(days=(end.weekday() + 1) % 7)  # last Sunday on or before `end`
+    mon = sun - dt.timedelta(days=6)
+    r = lambda a, b: f"{a.isoformat()} {b.isoformat()}"
+    week = [r(mon, sun), r(mon - dt.timedelta(7), sun - dt.timedelta(7)),
+            r(mon - dt.timedelta(364), sun - dt.timedelta(364)), r(mon - dt.timedelta(728), sun - dt.timedelta(728))]
+    first = end.replace(day=1)
+    if (end - first).days < 2:  # first two days of a month: use the previous whole month
+        end = first - dt.timedelta(days=1)
+        first = end.replace(day=1)
+    n = (end - first).days + 1
+    mtd = [r(first, end), r(first - dt.timedelta(n), end - dt.timedelta(n)),
+           r(first - dt.timedelta(364), end - dt.timedelta(364)), r(first - dt.timedelta(728), end - dt.timedelta(728))]
+    return {"week": week, "mtd": mtd}
+
+
 def all_yoy_terms(config: dict) -> list[str]:
     """Topics, the betting queries under each topic, then the brands: one year-on-year pull each."""
     out: list[str] = []
@@ -464,10 +486,19 @@ def main() -> int:
         k = "yoy:" + term
         if (not only and (args.force or is_stale(status, k, yd["ttl_hours"]))) or k in only:
             jobs.append(("yoy", term, yd))
+    cmp_cfg = config.get("compare", {"ttl_hours": 20})
+    cmp_ranges = compare_ranges()
+    for t in config.get("topics", []):
+        for per, rngs in cmp_ranges.items():
+            k = f"cmp:{per}:{t['term']}"
+            have = trends.get("compare", {}).get(per, {}).get(t["term"], {}).get("ranges")
+            if (not only and (args.force or have != rngs or is_stale(status, k, cmp_cfg["ttl_hours"]))) or k in only:
+                jobs.append(("cmp", k, {"term": t["term"], "per": per, "ranges": rngs}))
     rel = config["related"]
     for term in all_related_terms(config):
         k = "related:" + term
-        if (not only and (args.force or is_stale(status, k, rel["ttl_hours"]))) or k in only:
+        window_changed = trends["related"].get(term, {}).get("time") != rel["time"]
+        if (not only and (args.force or window_changed or is_stale(status, k, rel["ttl_hours"]))) or k in only:
             jobs.append(("rel", term, rel))
 
     ff = config.get("football_feed")
@@ -484,7 +515,7 @@ def main() -> int:
     changed = 0
 
     for kind, ident, spec in jobs:
-        skey = ident if kind == "ts" else ("yoy:" if kind == "yoy" else "related:") + ident
+        skey = ident if kind in ("ts", "cmp") else ("yoy:" if kind == "yoy" else "related:") + ident
         st = status.setdefault(skey, {})
         st["tried_at"] = now_iso()
         result, source, err = None, None, None
@@ -500,6 +531,10 @@ def main() -> int:
                     r = prov.timeseries(spec["terms"], spec["time"])
                     if not looks_valid(r, len(spec["terms"])):
                         raise ValueError("response failed sanity checks (empty / all-zero / wrong width)")
+                elif kind == "cmp":
+                    r = prov.multirange(spec["term"], spec["ranges"])
+                    if not any(r["v"][0]):
+                        raise ValueError("comparison response failed sanity checks")
                 elif kind == "yoy":
                     r = prov.multirange(ident, ranges)
                     if len(r["v"][0]) < 28 or not any(r["v"][0]):
@@ -524,10 +559,12 @@ def main() -> int:
         if result is not None:
             if kind == "ts":
                 trends["groups"][ident] = {"terms": spec["terms"], "time": spec["time"], **result}
+            elif kind == "cmp":
+                trends.setdefault("compare", {}).setdefault(spec["per"], {})[spec["term"]] = result
             elif kind == "yoy":
                 trends.setdefault("yoy", {})[ident] = result
             else:
-                trends["related"][ident] = result
+                trends["related"][ident] = {**result, "time": spec["time"]}
             st.update({"ok_at": now_iso(), "source": source, "error": None})
             changed += 1
         else:
@@ -547,6 +584,11 @@ def main() -> int:
     for t in list(trends.get("yoy", {})):
         if t not in keep:
             trends["yoy"].pop(t)
+    topic_terms = {t["term"] for t in config.get("topics", [])}
+    for per in list(trends.get("compare", {})):
+        for t in list(trends["compare"][per]):
+            if t not in topic_terms:
+                trends["compare"][per].pop(t)
     trends["geo"] = config["geo"]
 
     trends["pulled"] = now_iso()
