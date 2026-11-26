@@ -170,7 +170,7 @@ i.info:hover::after,i.info:focus::after{content:attr(data-tip);position:absolute
 <section class="page" id="p-weekly">
   <p class="eyebrow">02 · Week in search</p>
   <h2>Weekly analysis</h2>
-  <p class="lede">Any completed Monday–Sunday week in the last 120 days, at topic level: week on week, year on year and two years on.</p>
+  <p class="lede">Any completed Monday–Sunday week in the last 120 days, at topic level: week on week, YOY and 2YOY.</p>
   <div class="controls">
     <div class="ctl"><label>Week</label><select id="wkWeek"></select></div>
     <div class="ctl"><label>Topic</label><select id="wkTopic"></select></div>
@@ -182,7 +182,7 @@ i.info:hover::after,i.info:focus::after{content:attr(data-tip);position:absolute
       <div class="card"><h3 id="wkLongTitle">Topic, last 120 days, daily<i class="info" data-tip="Google Trends topic interest, UK, simple daily values (no smoothing), with the same weekdays last year. Shaded: the selected week and major sporting events."></i></h3>
     <div class="chartbox"><canvas id="wkLong"></canvas></div><div class="legend" id="wkLongLegend"></div></div>
   </div>
-  <div class="card secgap"><h3>Example queries for selected week<i class="info" data-tip="A handful of example betting queries under the selected topic (listed in config.json). They are examples only: the topic figures above come from Google's whole topic, which counts every search about it, not from these queries. Columns run week on week, year on year, then two years on. Google Trends, UK, daily. 10 per page."></i></h3>
+  <div class="card secgap"><h3>Example queries for selected week<i class="info" data-tip="A handful of example betting queries under the selected topic (listed in config.json). They are examples only: the topic figures above come from Google's whole topic, which counts every search about it, not from these queries. Columns run week on week, YOY, then 2YOY. Google Trends, UK, daily. 10 per page."></i></h3>
       <div style="overflow-x:auto"><table id="wkTerms"></table></div><div class="pager" id="wkTermsPager"></div></div>
   <div class="grid g2e secgap">
     <div class="card"><h3>Fixture popularity that week<i class="info" data-tip="Every football match in the week scored by competition, club popularity and rivalry (see Event Demand for the method). Covers Premier League, Champions League, Europa League, Championship, League One, League Two, FA Cup, Carabao Cup, Scottish Premiership and home-nation internationals. Source: ESPN public fixtures feed."></i></h3><div id="wkFix"></div></div>
@@ -522,9 +522,12 @@ document.querySelectorAll('.seg').forEach(s=>s.addEventListener('click',e=>{ con
 function rebase(D){ const base=mean(D.ly.slice(0,D.last+1)); const f=v=>isFinite(base)&&base>0?v/base*100:NaN; return {n:D.n,last:D.last,x:D.x,ty:D.ty.map(f),ly:D.ly.map(f),ly2:D.ly2.map(f)}; }
 const AGG = (()=>{ const ds=COMB.filter(t=>aligned(t.term)).map(t=>rebase(DD[t.term])); if(!ds.length||!REF) return null;
   const avg=k=>REF.ty.map((_,i)=>mean(ds.map(d=>d[k][i]))); return {n:REF.n,last:REF.last,x:REF.x,ty:avg('ty'),ly:avg('ly'),ly2:avg('ly2'),k:ds.length,agg:true}; })();
-const DOF = t => t==='__all' ? AGG : DD[t];
-const topicOpts = (withAll=true) => (withAll?['<option value="__all">Football topics (combined)</option>']:[]).concat(TOPICS.map(t=>`<option value="${esc(t.term)}">${esc(t.label)}</option>`)).join('');
-const queriesOf = term => term==='__all' ? COMB.flatMap(t=>(t.queries||[]).map(q=>[q,t.label])) : ((TOPICS.find(t=>t.term===term)||{}).queries||[]).map(q=>[q,label(term)]);
+const ALLT = TOPICS; /* every topic, Horse Racing included: the 'All Topics (Combined)' option */
+const AGG_ALL = (()=>{ const ds=ALLT.filter(t=>aligned(t.term)).map(t=>rebase(DD[t.term])); if(!ds.length||!REF) return null;
+  const avg=k=>REF.ty.map((_,i)=>mean(ds.map(d=>d[k][i]))); return {n:REF.n,last:REF.last,x:REF.x,ty:avg('ty'),ly:avg('ly'),ly2:avg('ly2'),k:ds.length,agg:true,list:ALLT}; })();
+const DOF = t => t==='__all' ? AGG_ALL : DD[t];
+const topicOpts = (withAll=true) => (withAll?['<option value="__all">All Topics (Combined)</option>']:[]).concat(TOPICS.map(t=>`<option value="${esc(t.term)}">${esc(t.label)}</option>`)).join('');
+const queriesOf = term => term==='__all' ? ALLT.flatMap(t=>(t.queries||[]).map(q=>[q,t.label])) : ((TOPICS.find(t=>t.term===term)||{}).queries||[]).map(q=>[q,label(term)]);
 const roll = (arr,n=7)=>arr.map((_,i)=>i<n-1?NaN:mean(arr.slice(i-n+1,i+1)));
 
 /* exact-period comparisons: each topic pulled for just the compared weeks (or month to date), so Google
@@ -540,7 +543,7 @@ function cmpOne(term, per, a, b){
 function cmpStats(D, per, a, b){
   if(D.term) return cmpOne(D.term, per, a, b);
   if(!D.agg) return null;
-  const parts=COMB.map(t=>cmpOne(t.term,per,a,b)).filter(c=>c&&c.ly>0); if(parts.length!==COMB.length) return null;
+  const L=D.list||COMB; const parts=L.map(t=>cmpOne(t.term,per,a,b)).filter(c=>c&&c.ly>0); if(parts.length!==L.length) return null;
   /* combined: each topic indexed to its own same-period-last-year = 100, then averaged with equal weight */
   const avg=k=>mean(parts.map(c=>c[k]/c.ly*100)); const cur=avg('cur'), prev=avg('prev'), ly2=avg('ly2');
   return {cur,prev,ly:100,ly2,zeros:0,vsPrev:pct(cur,prev),vsLY:pct(cur,100),vsLY2:pct(cur,ly2),precise:true};
@@ -599,7 +602,7 @@ function renderOverview(){
   const ok=rows.filter(r=>r.sig!=='insufficient'&&r.sig!=='low').sort((x,y)=>y.st.vsLY-x.st.vsLY);
   document.getElementById('ovTiles').innerHTML=[
     `<div class="card tile"><div class="lab">Combined Demand - Key Competitions &amp; Football Betting<i class="info" tabindex="0" data-tip="The five football topics (Football Betting, Premier League, Champions League, Europa League, EFL) combined with equal weight; Horse Racing is shown separately in the table (Google Trends topics, UK). Compared with the same weekdays last year.">i</i></div><div class="big ${cls(A.vsLY)}">${sgnPlain(A.vsLY)}</div><div class="sub">vs same period last year · ${COMB.length} football topics</div>
-      <div class="rows"><div><span>${vsPrevLabel(per)}</span>${chip(A.vsPrev)}</div><div><span>vs two years ago</span>${chip(A.vsLY2)}</div></div></div>`,
+      <div class="rows"><div><span>${vsPrevLabel(per)}</span>${chip(A.vsPrev)}</div><div><span>2YOY</span>${chip(A.vsLY2)}</div></div></div>`,
     `<div class="card tile"><div class="lab">Fixture popularity<i class="info" tabindex="0" data-tip="Strength of all football fixtures in the same period, across every competition in the feed (Event Demand has the method and the split by competition). Helps explain whether demand moved because of the fixtures.">i</i></div><div class="big ${cls(fixY)}">${sgnPlain(fixY)}</div><div class="sub">vs same period last year · ${fixA.n} football fixtures (last year ${fixL.n})</div>
       <div class="rows"><div><span>Popularity score</span><span>${fixA.tot.toFixed(1)} <span class="muted">(LY ${fixL.tot.toFixed(1)})</span></span></div></div></div>`].join('');
   /* chart: simple daily values. Last completed week = last 8 weeks with the week shaded; month to date = this month */
@@ -621,7 +624,7 @@ function renderOverview(){
   if(false&&qs.length>1) b.push(`Queries: best <b>${esc(qs[0].q)}</b> ${sgnPlain(qs[0].st.vsLY)}, worst <b>${esc(qs[qs.length-1].q)}</b> ${sgnPlain(qs[qs.length-1].st.vsLY)} vs last year.`);
   document.getElementById('ovBullets').innerHTML=b.map(x=>`<li>${x}</li>`).join('');
   /* topic table: week-on-week, year-on-year, two-year-on-year */
-  const head=`<thead><tr><th>Topic</th><th class="num">${vsPrevLabel(per)}</th><th class="num">vs last year</th><th class="num">vs two years ago</th><th>Signal</th></tr></thead>`;
+  const head=`<thead><tr><th>Topic</th><th class="num">${vsPrevLabel(per)}</th><th class="num">YOY</th><th class="num">2YOY</th><th>Signal</th></tr></thead>`;
   document.getElementById('ovTopics').innerHTML=head+'<tbody>'+[{label:'Football topics (combined)',st:A,sig:signal({...A,cur:99}),all:1},...rows].map(r=>`<tr${r.all?' class="ours"':''}><td>${esc(r.label)}${r.sig==='low'?' <span class="muted" title="Index under 3: read with care">(low index)</span>':''}</td><td class="num">${chip(r.st.vsPrev)}</td><td class="num">${chip(r.st.vsLY)}</td><td class="num">${chip(r.st.vsLY2)}</td><td>${SIG[r.sig]}</td></tr>`).join('')+'</tbody>';
   /* queries (paged) */
   OVERVIEW={per,A,rows,brows,ours,mktYoY,oursYoY,fixA,fixL,fixY,qs};
@@ -642,7 +645,7 @@ function paged(id, headHtml, rowHtml, key){
   pg.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{ PAGE[id].p=+btn.dataset.p; paged(id, headHtml, rowHtml, key); });
 }
 function queryTable(id, list, per, grouped, s){
-  const head=`<thead><tr><th>Query</th><th class="num">${per==='mtd'?'vs previous period':'vs previous week'}</th><th class="num">vs last year</th><th class="num">vs two years ago</th><th>Signal</th></tr></thead>`;
+  const head=`<thead><tr><th>Query</th><th class="num">${per==='mtd'?'vs previous period':'vs previous week'}</th><th class="num">YOY</th><th class="num">2YOY</th><th>Signal</th></tr></thead>`;
   const rows=list.map(([q,tl])=>({q,tl,...qStats(q,per,s)}));
   rows.sort((x,y)=>(x.sig==='insufficient')-(y.sig==='insufficient') || (y.st.vsLY||-1e9)-(x.st.vsLY||-1e9));
   const na=r=>r.sig==='insufficient';
@@ -684,12 +687,12 @@ wkTopic.innerHTML=topicOpts(true);
 function renderWeekly(){
   if(!WEEKS.length) return;
   const s=+wkWeek.value, term=wkTopic.value, D=DOF(term), a=REF.x(s); const st=periodStats(D,'week',s); const sig=term==='__all'?'normal':tsignal(st);
-  const name=term==='__all'?'Football topics (combined)':label(term);
+  const name=term==='__all'?'All Topics (Combined)':label(term);
   const fc=popStats(a), fl=popStats(a-YEAR), fp=popStats(a-WEEK);
   document.getElementById('wkTiles').innerHTML=[
     `<div class="card tile"><div class="lab">${esc(name)} · week on week</div><div class="big ${cls(st.vsPrev)}">${sgnPlain(st.vsPrev)}</div><div class="sub">${esc(weekText(a))} vs the week before</div></div>`,
-    `<div class="card tile"><div class="lab">Year on year</div><div class="big ${cls(st.vsLY)}">${sgnPlain(st.vsLY)}</div><div class="sub">vs same week last year ${sig==='insufficient'?'(too sparse)':''}</div></div>`,
-    `<div class="card tile"><div class="lab">Two years on</div><div class="big ${cls(st.vsLY2)}">${sgnPlain(st.vsLY2)}</div><div class="sub">same weekdays, 728 days earlier</div></div>`,
+    `<div class="card tile"><div class="lab">YOY</div><div class="big ${cls(st.vsLY)}">${sgnPlain(st.vsLY)}</div><div class="sub">vs same week last year ${sig==='insufficient'?'(too sparse)':''}</div></div>`,
+    `<div class="card tile"><div class="lab">2YOY</div><div class="big ${cls(st.vsLY2)}">${sgnPlain(st.vsLY2)}</div><div class="sub">same weekdays, 728 days earlier</div></div>`,
     `<div class="card tile"><div class="lab">Fixture popularity</div><div class="big ${cls(pct(fc.tot,fl.tot))}">${fl.n?sgnPlain(pct(fc.tot,fl.tot)):'n/a'}</div><div class="sub">score ${fc.tot.toFixed(1)} vs ${fl.tot.toFixed(1)} last year · ${fc.n} fixtures</div><div class="rows"><div><span>vs previous week</span>${chip(pct(fc.tot,fp.tot))}</div></div></div>`].join('');
   const days=[0,1,2,3,4,5,6];
   barChart(document.getElementById('wkDay'), days.map(k=>fmtD(REF.x(s+k),{weekday:'short',day:'numeric',month:'short'})), [
@@ -712,19 +715,19 @@ moTopic.innerHTML=topicOpts(true);
 const MONTHS = (()=>{ if(!REF) return []; const out=[]; for(let i=0;i<=REF.last;i++){ const d=new Date(REF.x(i)); if(d.getUTCDate()===1) out.push([d.getUTCFullYear(),d.getUTCMonth()]); } return out.reverse(); })();
 moMonth.innerHTML=MONTHS.map(([y,m],i)=>`<option value="${y}-${m}">${fmtM(Date.UTC(y,m,1))}${i===0&&monthStats(REF,y,m).b===REF.last&&new Date(REF.x(REF.last)+DAY).getUTCDate()!==1?' (month to date)':''}</option>`).join('');
 [moTopic,moMonth].forEach(e=>e.onchange=()=>route());
-function topicWeekly(term){ if(term==='__all'){ const ss=COMB.map(t=>groupSeries(G,'topic_'+t.id,t.term)).filter(Boolean); if(!ss.length) return null;
+function topicWeekly(term){ if(term==='__all'){ const ss=ALLT.map(t=>groupSeries(G,'topic_'+t.id,t.term)).filter(Boolean); if(!ss.length) return null;
     const base=ss.map(s=>mean(complete(s).slice(-104).map(p=>p.y))); return ss[0].map((p,k)=>({x:p.x,partial:p.partial,y:mean(ss.map((s,j)=>s[k]?s[k].y/base[j]*100:NaN))})); }
   const t=TOPICS.find(x=>x.term===term); return t? groupSeries(G,'topic_'+t.id,t.term) : null; }
 function renderMonthly(){
   if(!MONTHS.length) return;
-  const term=moTopic.value, D=DOF(term), [y,m]=moMonth.value.split('-').map(Number); const ms=monthStats(D,y,m,D.last); const name=term==='__all'?'Football topics (combined)':label(term);
+  const term=moTopic.value, D=DOF(term), [y,m]=moMonth.value.split('-').map(Number); const ms=monthStats(D,y,m,D.last); const name=term==='__all'?'All Topics (Combined)':label(term);
   const mtd = ms && ms.b===D.last && new Date(D.x(D.last)+DAY).getUTCDate()!==1;
   const days=ms?ms.b-ms.a+1:0; const prev = ms&&ms.a-days>=0 ? avgRange(D.ty,ms.a-days,ms.a-1) : NaN;
   const W=topicWeekly(term); const mon=W?monthlyAvg(W):[];
   const thisM=mon.find(r=>r.y===y&&r.m===m), lyM=mon.find(r=>r.y===y-1&&r.m===m);
   document.getElementById('moTiles').innerHTML=ms?[
     `<div class="card tile"><div class="lab">${esc(name)} · ${fmtM(Date.UTC(y,m,1))}${mtd?' to date':''}</div><div class="big ${cls(ms.vsLY)}">${sgnPlain(ms.vsLY)}</div><div class="sub">vs same days last year (${fmtD(D.x(ms.a))} – ${fmtD(D.x(ms.b))})</div></div>`,
-    `<div class="card tile"><div class="lab">vs two years ago</div><div class="big ${cls(ms.vsLY2)}">${sgnPlain(ms.vsLY2)}</div><div class="sub">same weekdays</div></div>`,
+    `<div class="card tile"><div class="lab">2YOY</div><div class="big ${cls(ms.vsLY2)}">${sgnPlain(ms.vsLY2)}</div><div class="sub">same weekdays</div></div>`,
     `<div class="card tile"><div class="lab">vs previous ${days} days</div><div class="big ${cls(pct(ms.cur,prev))}">${sgnPlain(pct(ms.cur,prev))}</div><div class="sub">momentum into the month</div></div>`,
     `<div class="card tile"><div class="lab">Monthly average (weekly series)</div><div class="big">${thisM?thisM.v.toFixed(1):'–'}</div><div class="sub">${lyM?`last year ${lyM.v.toFixed(1)} (${sgnPlain(pct(thisM&&thisM.v,lyM.v))})`:''}${thisM&&thisM.partial?' · MTD':''}</div></div>`].join(''):'<div class="card empty">Month not covered by daily data.</div>';
   const last24=mon.slice(-25);
@@ -748,7 +751,7 @@ function moQueryTable(list,y,m,grouped){
       const w=mons.length?weeklyAt(S,mons[0],mons.length):null; if(w&&w.cur>=3&&w.zeros===0&&isFinite(w.vsLY)){ st=w; src='weekly'; sig=w.vsLY>=15?'above':w.vsLY<=-15?'below':'normal'; } }
     return {q,tl,st,sig,src}; });
   rows.sort((x,y)=>(x.sig==='insufficient')-(y.sig==='insufficient')||((y.st||{}).vsLY||-1e9)-((x.st||{}).vsLY||-1e9));
-  return `<thead><tr><th>Query</th><th class="num">vs last year</th><th class="num">vs 2 yrs</th><th>Signal</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${esc(r.q)}${r.src==='weekly'?' '+WKPILL:''}${grouped?`<br><span class="muted" style="font-size:11px">${esc(r.tl)}</span>`:''}</td><td class="num">${r.sig==='insufficient'?'–':chip(r.st.vsLY)}</td><td class="num">${r.sig==='insufficient'?'–':chip(r.st.vsLY2)}</td><td>${SIG[r.sig]}</td></tr>`).join('')+'</tbody>';
+  return `<thead><tr><th>Query</th><th class="num">YOY</th><th class="num">2YOY</th><th>Signal</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${esc(r.q)}${r.src==='weekly'?' '+WKPILL:''}${grouped?`<br><span class="muted" style="font-size:11px">${esc(r.tl)}</span>`:''}</td><td class="num">${r.sig==='insufficient'?'–':chip(r.st.vsLY)}</td><td class="num">${r.sig==='insufficient'?'–':chip(r.st.vsLY2)}</td><td>${SIG[r.sig]}</td></tr>`).join('')+'</tbody>';
 }
 
 /* ======================= 04 EVENT DEMAND ======================= */
@@ -806,7 +809,7 @@ function renderEvent(){
 /* ======================= 05 OUTLOOK ======================= */
 const fcTopic=document.getElementById('fcTopic'); fcTopic.innerHTML=topicOpts(true); fcTopic.onchange=()=>route();
 function renderOutlook(){
-  const term=fcTopic.value, s=topicWeekly(term); const name=term==='__all'?'Football topics (combined)':label(term);
+  const term=fcTopic.value, s=topicWeekly(term); const name=term==='__all'?'All Topics (Combined)':label(term);
   if(!s){ document.getElementById('fcTiles').innerHTML='<div class="card empty">No weekly data yet for this topic.</div>'; return; }
   const f=forecast(s,26,2); const bt=backtest(s,26); const c=complete(s);
   if(!f){ document.getElementById('fcTiles').innerHTML='<div class="card empty">Not enough history to forecast.</div>'; return; }
