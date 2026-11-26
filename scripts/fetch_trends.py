@@ -397,11 +397,9 @@ def all_yoy_terms(config: dict) -> list[str]:
 
 
 def all_related_terms(config: dict) -> list[str]:
-    """Rising / top related queries for every topic and every brand."""
-    out = [t["term"] for t in config.get("topics", [])] + [b["term"] for b in config.get("brands", [])]
-    for t in config.get("topics", []):
-        out += t.get("related_queries", [])
-    return list(dict.fromkeys(out))
+    """Top / rising related queries for every brand."""
+    # Brand-related queries only (Brand Intelligence); the topic Rising Queries tab was removed
+    return list(dict.fromkeys(b["term"] for b in config.get("brands", [])))
 
 
 def build_js(trends: dict, status: dict, config: dict) -> None:

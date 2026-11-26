@@ -25,14 +25,13 @@ A normal refresh takes 15 to 30 minutes because it waits between Google requests
 
 | Tab | What it answers |
 |---|---|
-| 01 Overview | UK betting search demand (five topics combined): week on week, year on year, two years on; one football fixture popularity figure; daily chart (last 8 weeks, or month to date); topic table; individual queries (10 per page). Toggle: last completed week or month to date. Brand Demand is not on the Overview while the brand set is reviewed |
+| 01 Overview | UKI Sports Betting Search Demand: the five football topics combined (week on week, year on year, two years on); one football fixture popularity figure; daily chart (last 8 weeks, or month to date); topic table including Horse Racing. Toggle: last completed week or month to date. Supporting query detail lives in Weekly and Monthly |
 | 02 Weekly Analysis | Any completed Monday–Sunday week by topic: week on week, year on year, two years on; day by day vs last year; all queries in the topic for that week (10 per page); fixture popularity and the full fixture list |
 | 03 Monthly Analysis | 24-month monthly average per topic (latest bar is month to date), daily month to date vs last year, and the queries in the topic |
 | 04 Event Demand | Fixture popularity score by day and competition, weekly or monthly, vs the previous period and last year; most popular fixtures; other key events |
 | 05 Outlook | 26-week seasonal forecast per topic, with a method note and back-test |
 | 06 Brand Intelligence | Brand Demand (Google Trends) for the 11 operators on one scale (1, 2 or 5 years), long-term scorecard (no week-to-week figures), and brand-related queries (last 30 days) |
-| 07 Rising Queries | Rising and breakout related queries per topic (last 30 days vs the previous 30), and tracked queries rising or falling year on year |
-| 08 Reporting & Exports | Plain-text weekly flash to paste into email or Teams, CSV exports, data status |
+| 07 Reporting & Exports | Plain-text weekly flash to paste into email or Teams, CSV exports, data status |
 
 Every module has an **i** icon explaining its source and how to read it. Every chart has **Copy PNG** (copies the image to paste straight into Slack; if the browser blocks it, the image opens so you can right-click → Copy image) and **⤓ PNG** buttons.
 
@@ -49,6 +48,7 @@ Charts show simple daily values, as Google Trends does, not 7-day averages.
 | Champions League | UEFA Champions League | champions league odds / predictions / betting |
 | Europa League | UEFA Europa League | europa league odds / predictions |
 | EFL | English Football League | championship odds, championship predictions, league one predictions |
+| Horse Racing | Horse racing (Sports) | none yet. Shown on its own; not part of the combined football headline (`in_combined: false`) |
 
 **Brands** (the 11 operators): Bet365, William Hill, Paddy Power, Ladbrokes, Sky Bet, Coral, Betfred, Betfair, Betway, Unibet, Midnite. Our brands: Paddy Power, Betfair, Sky Bet. They are put on one scale through three Google Trends requests that all include Bet365.
 

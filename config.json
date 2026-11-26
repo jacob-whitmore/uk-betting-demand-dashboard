@@ -86,6 +86,15 @@
       "related_queries": [
         "championship odds"
       ]
+    },
+    {
+      "id": "horse_racing",
+      "label": "Horse Racing",
+      "term": "/m/0jxxt",
+      "trends_name": "Horse racing (Google Trends topic: Sports)",
+      "in_combined": false,
+      "queries": [],
+      "related_queries": []
     }
   ],
   "brands": [
@@ -378,6 +387,15 @@
       "topic": "efl",
       "terms": [
         "league one predictions"
+      ],
+      "time": "today 5-y",
+      "ttl_hours": 144
+    },
+    "topic_horse_racing": {
+      "family": "topic",
+      "topic": "horse_racing",
+      "terms": [
+        "/m/0jxxt"
       ],
       "time": "today 5-y",
       "ttl_hours": 144
