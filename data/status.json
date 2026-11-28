@@ -19,81 +19,81 @@
  },
  "cmp:mtd:/g/11qh69rh9d": {
   "error": null,
-  "ok_at": "2026-11-27T16:04:34Z",
+  "ok_at": "2026-11-28T14:46:09Z",
   "source": "google",
-  "tried_at": "2026-11-27T16:04:26Z"
+  "tried_at": "2026-11-28T14:46:02Z"
  },
  "cmp:mtd:/m/01hcn8": {
   "error": null,
-  "ok_at": "2026-11-27T16:10:41Z",
+  "ok_at": "2026-11-28T14:48:55Z",
   "source": "google",
-  "tried_at": "2026-11-27T16:10:35Z"
+  "tried_at": "2026-11-28T14:48:43Z"
  },
  "cmp:mtd:/m/01hrtp": {
   "error": null,
-  "ok_at": "2026-11-27T16:10:05Z",
+  "ok_at": "2026-11-28T14:48:15Z",
   "source": "google",
-  "tried_at": "2026-11-27T16:09:53Z"
+  "tried_at": "2026-11-28T14:48:07Z"
  },
  "cmp:mtd:/m/02_tc": {
   "error": null,
-  "ok_at": "2026-11-27T16:08:32Z",
+  "ok_at": "2026-11-28T14:46:49Z",
   "source": "google",
-  "tried_at": "2026-11-27T16:05:12Z"
+  "tried_at": "2026-11-28T14:46:38Z"
  },
  "cmp:mtd:/m/0c1q0": {
   "error": null,
-  "ok_at": "2026-11-27T16:09:16Z",
+  "ok_at": "2026-11-28T14:47:31Z",
   "source": "google",
-  "tried_at": "2026-11-27T16:09:05Z"
+  "tried_at": "2026-11-28T14:47:18Z"
  },
  "cmp:mtd:/m/0jxxt": {
   "error": null,
-  "ok_at": "2026-11-27T16:14:28Z",
+  "ok_at": "2026-11-28T14:49:33Z",
   "source": "google",
-  "tried_at": "2026-11-27T16:11:13Z"
+  "tried_at": "2026-11-28T14:49:24Z"
  },
  "cmp:week:/g/11qh69rh9d": {
   "error": null,
-  "ok_at": "2026-11-27T16:04:19Z",
+  "ok_at": "2026-11-28T14:45:55Z",
   "source": "google",
-  "tried_at": "2026-11-27T16:04:07Z"
+  "tried_at": "2026-11-28T14:45:43Z"
  },
  "cmp:week:/m/01hcn8": {
   "error": null,
-  "ok_at": "2026-11-27T16:10:23Z",
+  "ok_at": "2026-11-28T14:48:32Z",
   "source": "google",
-  "tried_at": "2026-11-27T16:10:13Z"
+  "tried_at": "2026-11-28T14:48:24Z"
  },
  "cmp:week:/m/01hrtp": {
   "error": null,
-  "ok_at": "2026-11-27T16:09:42Z",
+  "ok_at": "2026-11-28T14:47:59Z",
   "source": "google",
-  "tried_at": "2026-11-27T16:09:30Z"
+  "tried_at": "2026-11-28T14:47:45Z"
  },
  "cmp:week:/m/02_tc": {
   "error": null,
-  "ok_at": "2026-11-27T16:04:59Z",
+  "ok_at": "2026-11-28T14:46:27Z",
   "source": "google",
-  "tried_at": "2026-11-27T16:04:46Z"
+  "tried_at": "2026-11-28T14:46:17Z"
  },
  "cmp:week:/m/0c1q0": {
   "error": null,
-  "ok_at": "2026-11-27T16:08:54Z",
+  "ok_at": "2026-11-28T14:47:09Z",
   "source": "google",
-  "tried_at": "2026-11-27T16:08:41Z"
+  "tried_at": "2026-11-28T14:47:02Z"
  },
  "cmp:week:/m/0jxxt": {
   "error": null,
-  "ok_at": "2026-11-27T16:11:00Z",
+  "ok_at": "2026-11-28T14:49:12Z",
   "source": "google",
-  "tried_at": "2026-11-27T16:10:53Z"
+  "tried_at": "2026-11-28T14:49:02Z"
  },
  "fixtures:espn": {
   "error": null,
-  "ok_at": "2026-11-27T15:45:12Z",
+  "ok_at": "2026-11-28T14:32:31Z",
   "source": "espn scoreboard",
-  "tried_at": "2026-11-27T15:45:12Z"
+  "tried_at": "2026-11-28T14:32:31Z"
  },
  "q_acca": {
   "error": null,
@@ -241,21 +241,21 @@
  },
  "related:bet365": {
   "error": null,
-  "ok_at": "2026-11-26T10:53:23Z",
+  "ok_at": "2026-11-28T14:49:58Z",
   "source": "google",
-  "tried_at": "2026-11-26T10:53:09Z"
+  "tried_at": "2026-11-28T14:49:44Z"
  },
  "related:betfair": {
   "error": null,
-  "ok_at": "2026-11-26T10:57:04Z",
+  "ok_at": "2026-11-28T14:52:17Z",
   "source": "google",
-  "tried_at": "2026-11-26T10:56:52Z"
+  "tried_at": "2026-11-28T14:52:08Z"
  },
  "related:betfred": {
   "error": null,
-  "ok_at": "2026-11-26T10:56:44Z",
+  "ok_at": "2026-11-28T14:51:58Z",
   "source": "google",
-  "tried_at": "2026-11-26T10:56:32Z"
+  "tried_at": "2026-11-28T14:51:49Z"
  },
  "related:betting tips": {
   "error": null,
@@ -265,9 +265,9 @@
  },
  "related:betway": {
   "error": null,
-  "ok_at": "2026-11-26T11:05:02Z",
+  "ok_at": "2026-11-28T14:52:40Z",
   "source": "google",
-  "tried_at": "2026-11-26T10:57:17Z"
+  "tried_at": "2026-11-28T14:52:27Z"
  },
  "related:champions league odds": {
   "error": null,
@@ -283,9 +283,9 @@
  },
  "related:coral": {
   "error": null,
-  "ok_at": "2026-11-26T10:56:25Z",
+  "ok_at": "2026-11-28T14:51:39Z",
   "source": "google",
-  "tried_at": "2026-11-26T10:56:11Z"
+  "tried_at": "2026-11-28T14:51:29Z"
  },
  "related:europa league odds": {
   "error": null,
@@ -301,21 +301,21 @@
  },
  "related:ladbrokes": {
   "error": null,
-  "ok_at": "2026-11-26T10:55:41Z",
+  "ok_at": "2026-11-28T14:50:56Z",
   "source": "google",
-  "tried_at": "2026-11-26T10:55:32Z"
+  "tried_at": "2026-11-28T14:50:43Z"
  },
  "related:midnite": {
   "error": null,
-  "ok_at": "2026-11-26T11:05:44Z",
+  "ok_at": "2026-11-28T14:53:16Z",
   "source": "google",
-  "tried_at": "2026-11-26T11:05:31Z"
+  "tried_at": "2026-11-28T14:53:08Z"
  },
  "related:paddy power": {
   "error": null,
-  "ok_at": "2026-11-26T10:55:22Z",
+  "ok_at": "2026-11-28T14:50:35Z",
   "source": "google",
-  "tried_at": "2026-11-26T10:55:09Z"
+  "tried_at": "2026-11-28T14:50:23Z"
  },
  "related:premier league odds": {
   "error": null,
@@ -325,21 +325,21 @@
  },
  "related:sky bet": {
   "error": null,
-  "ok_at": "2026-11-26T10:56:01Z",
+  "ok_at": "2026-11-28T14:51:20Z",
   "source": "google",
-  "tried_at": "2026-11-26T10:55:49Z"
+  "tried_at": "2026-11-28T14:51:08Z"
  },
  "related:unibet": {
   "error": null,
-  "ok_at": "2026-11-26T11:05:25Z",
+  "ok_at": "2026-11-28T14:52:55Z",
   "source": "google",
-  "tried_at": "2026-11-26T11:05:10Z"
+  "tried_at": "2026-11-28T14:52:48Z"
  },
  "related:william hill": {
   "error": null,
-  "ok_at": "2026-11-26T10:55:01Z",
+  "ok_at": "2026-11-28T14:50:14Z",
   "source": "google",
-  "tried_at": "2026-11-26T10:53:35Z"
+  "tried_at": "2026-11-28T14:50:06Z"
  },
  "topic_champions_league": {
   "error": null,
@@ -379,212 +379,212 @@
  },
  "yoy:/g/11qh69rh9d": {
   "error": null,
-  "ok_at": "2026-11-27T15:46:40Z",
+  "ok_at": "2026-11-28T14:34:05Z",
   "source": "google",
-  "tried_at": "2026-11-27T15:45:12Z"
+  "tried_at": "2026-11-28T14:32:31Z"
  },
  "yoy:/m/01hcn8": {
   "error": null,
-  "ok_at": "2026-11-27T15:48:03Z",
+  "ok_at": "2026-11-28T14:35:33Z",
   "source": "google",
-  "tried_at": "2026-11-27T15:47:50Z"
+  "tried_at": "2026-11-28T14:35:23Z"
  },
  "yoy:/m/01hrtp": {
   "error": null,
-  "ok_at": "2026-11-27T15:47:42Z",
+  "ok_at": "2026-11-28T14:35:10Z",
   "source": "google",
-  "tried_at": "2026-11-27T15:47:31Z"
+  "tried_at": "2026-11-28T14:34:59Z"
  },
  "yoy:/m/02_tc": {
   "error": null,
-  "ok_at": "2026-11-27T15:47:01Z",
+  "ok_at": "2026-11-28T14:34:28Z",
   "source": "google",
-  "tried_at": "2026-11-27T15:46:47Z"
+  "tried_at": "2026-11-28T14:34:17Z"
  },
  "yoy:/m/0c1q0": {
   "error": null,
-  "ok_at": "2026-11-27T15:47:21Z",
+  "ok_at": "2026-11-28T14:34:49Z",
   "source": "google",
-  "tried_at": "2026-11-27T15:47:11Z"
+  "tried_at": "2026-11-28T14:34:36Z"
  },
  "yoy:/m/0jxxt": {
   "error": null,
-  "ok_at": "2026-11-27T15:48:25Z",
+  "ok_at": "2026-11-28T14:35:51Z",
   "source": "google",
-  "tried_at": "2026-11-27T15:48:11Z"
+  "tried_at": "2026-11-28T14:35:41Z"
  },
  "yoy:acca": {
   "error": null,
-  "ok_at": "2026-11-27T15:50:03Z",
+  "ok_at": "2026-11-28T14:37:26Z",
   "source": "google",
-  "tried_at": "2026-11-27T15:49:51Z"
+  "tried_at": "2026-11-28T14:37:18Z"
  },
  "yoy:bet builder": {
   "error": null,
-  "ok_at": "2026-11-27T15:49:41Z",
+  "ok_at": "2026-11-28T14:37:06Z",
   "source": "google",
-  "tried_at": "2026-11-27T15:49:34Z"
+  "tried_at": "2026-11-28T14:36:55Z"
  },
  "yoy:bet365": {
   "error": null,
-  "ok_at": "2026-11-27T15:56:07Z",
+  "ok_at": "2026-11-28T14:42:07Z",
   "source": "google",
-  "tried_at": "2026-11-27T15:55:55Z"
+  "tried_at": "2026-11-28T14:41:55Z"
  },
  "yoy:betfair": {
   "error": null,
-  "ok_at": "2026-11-27T15:58:24Z",
+  "ok_at": "2026-11-28T14:44:41Z",
   "source": "google",
-  "tried_at": "2026-11-27T15:58:15Z"
+  "tried_at": "2026-11-28T14:44:28Z"
  },
  "yoy:betfred": {
   "error": null,
-  "ok_at": "2026-11-27T15:58:06Z",
+  "ok_at": "2026-11-28T14:44:15Z",
   "source": "google",
-  "tried_at": "2026-11-27T15:57:53Z"
+  "tried_at": "2026-11-28T14:44:06Z"
  },
  "yoy:betway": {
   "error": null,
-  "ok_at": "2026-11-27T15:59:52Z",
+  "ok_at": "2026-11-28T14:44:55Z",
   "source": "google",
-  "tried_at": "2026-11-27T15:58:31Z"
+  "tried_at": "2026-11-28T14:44:48Z"
  },
  "yoy:champions league betting": {
   "error": null,
-  "ok_at": "2026-11-27T15:53:56Z",
+  "ok_at": "2026-11-28T14:40:19Z",
   "source": "google",
-  "tried_at": "2026-11-27T15:53:42Z"
+  "tried_at": "2026-11-28T14:40:05Z"
  },
  "yoy:champions league odds": {
   "error": null,
-  "ok_at": "2026-11-27T15:53:06Z",
+  "ok_at": "2026-11-28T14:39:37Z",
   "source": "google",
-  "tried_at": "2026-11-27T15:52:55Z"
+  "tried_at": "2026-11-28T14:39:24Z"
  },
  "yoy:champions league predictions": {
   "error": null,
-  "ok_at": "2026-11-27T15:53:31Z",
+  "ok_at": "2026-11-28T14:39:56Z",
   "source": "google",
-  "tried_at": "2026-11-27T15:53:16Z"
+  "tried_at": "2026-11-28T14:39:49Z"
  },
  "yoy:championship odds": {
   "error": null,
-  "ok_at": "2026-11-27T15:55:04Z",
+  "ok_at": "2026-11-28T14:41:13Z",
   "source": "google",
-  "tried_at": "2026-11-27T15:54:51Z"
+  "tried_at": "2026-11-28T14:41:03Z"
  },
  "yoy:championship predictions": {
   "error": null,
-  "ok_at": "2026-11-27T15:55:25Z",
+  "ok_at": "2026-11-28T14:41:29Z",
   "source": "google",
-  "tried_at": "2026-11-27T15:55:18Z"
+  "tried_at": "2026-11-28T14:41:22Z"
  },
  "yoy:coral": {
   "error": null,
-  "ok_at": "2026-11-27T15:57:44Z",
+  "ok_at": "2026-11-28T14:43:57Z",
   "source": "google",
-  "tried_at": "2026-11-27T15:57:34Z"
+  "tried_at": "2026-11-28T14:43:49Z"
  },
  "yoy:correct score": {
   "error": null,
-  "ok_at": "2026-11-27T15:50:27Z",
+  "ok_at": "2026-11-28T14:37:39Z",
   "source": "google",
-  "tried_at": "2026-11-27T15:50:17Z"
+  "tried_at": "2026-11-28T14:37:32Z"
  },
  "yoy:europa league odds": {
   "error": null,
-  "ok_at": "2026-11-27T15:54:21Z",
+  "ok_at": "2026-11-28T14:40:35Z",
   "source": "google",
-  "tried_at": "2026-11-27T15:54:09Z"
+  "tried_at": "2026-11-28T14:40:26Z"
  },
  "yoy:europa league predictions": {
   "error": null,
-  "ok_at": "2026-11-27T15:54:40Z",
+  "ok_at": "2026-11-28T14:40:51Z",
   "source": "google",
-  "tried_at": "2026-11-27T15:54:30Z"
+  "tried_at": "2026-11-28T14:40:44Z"
  },
  "yoy:football betting": {
   "error": null,
-  "ok_at": "2026-11-27T15:48:47Z",
+  "ok_at": "2026-11-28T14:36:08Z",
   "source": "google",
-  "tried_at": "2026-11-27T15:48:33Z"
+  "tried_at": "2026-11-28T14:35:59Z"
  },
  "yoy:football odds": {
   "error": null,
-  "ok_at": "2026-11-27T15:49:04Z",
+  "ok_at": "2026-11-28T14:36:29Z",
   "source": "google",
-  "tried_at": "2026-11-27T15:48:56Z"
+  "tried_at": "2026-11-28T14:36:20Z"
  },
  "yoy:football tips": {
   "error": null,
-  "ok_at": "2026-11-27T15:49:28Z",
+  "ok_at": "2026-11-28T14:36:47Z",
   "source": "google",
-  "tried_at": "2026-11-27T15:49:18Z"
+  "tried_at": "2026-11-28T14:36:35Z"
  },
  "yoy:ladbrokes": {
   "error": null,
-  "ok_at": "2026-11-27T15:57:08Z",
+  "ok_at": "2026-11-28T14:43:17Z",
   "source": "google",
-  "tried_at": "2026-11-27T15:56:59Z"
+  "tried_at": "2026-11-28T14:43:07Z"
  },
  "yoy:league one predictions": {
   "error": null,
-  "ok_at": "2026-11-27T15:55:42Z",
+  "ok_at": "2026-11-28T14:41:47Z",
   "source": "google",
-  "tried_at": "2026-11-27T15:55:32Z"
+  "tried_at": "2026-11-28T14:41:35Z"
  },
  "yoy:midnite": {
   "error": null,
-  "ok_at": "2026-11-27T16:03:55Z",
+  "ok_at": "2026-11-28T14:45:33Z",
   "source": "google",
-  "tried_at": "2026-11-27T16:00:23Z"
+  "tried_at": "2026-11-28T14:45:24Z"
  },
  "yoy:paddy power": {
   "error": null,
-  "ok_at": "2026-11-27T15:56:52Z",
+  "ok_at": "2026-11-28T14:42:53Z",
   "source": "google",
-  "tried_at": "2026-11-27T15:56:43Z"
+  "tried_at": "2026-11-28T14:42:39Z"
  },
  "yoy:premier league betting": {
   "error": null,
-  "ok_at": "2026-11-27T15:52:29Z",
+  "ok_at": "2026-11-28T14:38:48Z",
   "source": "google",
-  "tried_at": "2026-11-27T15:51:11Z"
+  "tried_at": "2026-11-28T14:38:38Z"
  },
  "yoy:premier league odds": {
   "error": null,
-  "ok_at": "2026-11-27T15:50:44Z",
+  "ok_at": "2026-11-28T14:38:05Z",
   "source": "google",
-  "tried_at": "2026-11-27T15:50:37Z"
+  "tried_at": "2026-11-28T14:37:51Z"
  },
  "yoy:premier league predictions": {
   "error": null,
-  "ok_at": "2026-11-27T15:51:02Z",
+  "ok_at": "2026-11-28T14:38:25Z",
   "source": "google",
-  "tried_at": "2026-11-27T15:50:50Z"
+  "tried_at": "2026-11-28T14:38:16Z"
  },
  "yoy:premier league tips": {
   "error": null,
-  "ok_at": "2026-11-27T15:52:44Z",
+  "ok_at": "2026-11-28T14:39:10Z",
   "source": "google",
-  "tried_at": "2026-11-27T15:52:36Z"
+  "tried_at": "2026-11-28T14:38:58Z"
  },
  "yoy:sky bet": {
   "error": null,
-  "ok_at": "2026-11-27T15:57:28Z",
+  "ok_at": "2026-11-28T14:43:40Z",
   "source": "google",
-  "tried_at": "2026-11-27T15:57:15Z"
+  "tried_at": "2026-11-28T14:43:29Z"
  },
  "yoy:unibet": {
   "error": null,
-  "ok_at": "2026-11-27T16:00:15Z",
+  "ok_at": "2026-11-28T14:45:12Z",
   "source": "google",
-  "tried_at": "2026-11-27T16:00:02Z"
+  "tried_at": "2026-11-28T14:45:01Z"
  },
  "yoy:william hill": {
   "error": null,
-  "ok_at": "2026-11-27T15:56:33Z",
+  "ok_at": "2026-11-28T14:42:31Z",
   "source": "google",
-  "tried_at": "2026-11-27T15:56:18Z"
+  "tried_at": "2026-11-28T14:42:21Z"
  }
 }
