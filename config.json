@@ -815,6 +815,33 @@
       ],
       "time": "today 5-y",
       "ttl_hours": 144
+    },
+    "topic_soccer": {
+      "family": "topic",
+      "topic": "soccer",
+      "terms": [
+        "/m/02vx4"
+      ],
+      "time": "today 5-y",
+      "ttl_hours": 144
+    },
+    "topic_golf": {
+      "family": "topic",
+      "topic": "golf",
+      "terms": [
+        "/m/037hz"
+      ],
+      "time": "today 5-y",
+      "ttl_hours": 144
+    },
+    "topic_tennis": {
+      "family": "topic",
+      "topic": "tennis",
+      "terms": [
+        "/m/07bs0"
+      ],
+      "time": "today 5-y",
+      "ttl_hours": 144
     }
   },
   "yoy_daily": {
