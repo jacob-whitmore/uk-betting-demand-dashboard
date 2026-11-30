@@ -482,7 +482,9 @@ def main() -> int:
     yoy_terms = all_yoy_terms(config)
     for term in yoy_terms if yd else []:
         k = "yoy:" + term
-        if (not only and (args.force or is_stale(status, k, yd["ttl_hours"]))) or k in only:
+        have = trends.get("yoy", {}).get(term, {}).get("ranges")
+        # re-pull as soon as a new complete day exists (e.g. Sunday, which completes the week), whatever the ttl
+        if (not only and (args.force or have != ranges or is_stale(status, k, yd["ttl_hours"]))) or k in only:
             jobs.append(("yoy", term, yd))
     cmp_cfg = config.get("compare", {"ttl_hours": 20})
     cmp_ranges = compare_ranges()
