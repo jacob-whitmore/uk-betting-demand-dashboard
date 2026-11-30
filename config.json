@@ -171,7 +171,7 @@
     {
       "id": "soccer",
       "label": "Football (Soccer)",
-      "term": null,
+      "term": "/m/02vx4",
       "search": "Football",
       "titles": [
         "Football",
@@ -181,7 +181,8 @@
       "category": "football",
       "queries": [],
       "related_queries": [],
-      "type": "Sport"
+      "type": "Sport",
+      "trends_name": "Football (soccer) (Google Trends topic: Sport, set by hand)"
     },
     {
       "id": "world_cup",
@@ -253,7 +254,7 @@
     {
       "id": "golf",
       "label": "Golf",
-      "term": null,
+      "term": "/m/037hz",
       "search": "Golf",
       "titles": [
         "Golf"
@@ -262,7 +263,7 @@
       "queries": [],
       "related_queries": [],
       "type": "Sport",
-      "in_combined": false
+      "trends_name": "Golf (Google Trends topic: Sport, set by hand)"
     },
     {
       "id": "darts",
@@ -276,13 +277,12 @@
       "queries": [],
       "related_queries": [],
       "type": "Sport",
-      "in_combined": false,
       "trends_name": "Darts (Google Trends topic: Sports)"
     },
     {
       "id": "tennis",
       "label": "Tennis",
-      "term": null,
+      "term": "/m/07bs0",
       "search": "Tennis",
       "titles": [
         "Tennis"
@@ -291,7 +291,7 @@
       "queries": [],
       "related_queries": [],
       "type": "Sport",
-      "in_combined": false
+      "trends_name": "Tennis (Google Trends topic: Sport, set by hand)"
     },
     {
       "id": "cricket",
@@ -305,7 +305,6 @@
       "queries": [],
       "related_queries": [],
       "type": "Sport",
-      "in_combined": false,
       "trends_name": "Cricket (Google Trends topic: Sports)"
     },
     {
@@ -320,7 +319,6 @@
       "queries": [],
       "related_queries": [],
       "type": "Sport",
-      "in_combined": false,
       "trends_name": "Boxing (Google Trends topic: Sports)"
     },
     {
@@ -335,7 +333,6 @@
       "queries": [],
       "related_queries": [],
       "type": "Sport",
-      "in_combined": false,
       "trends_name": "Rugby union (Google Trends topic: Sports)"
     },
     {
@@ -350,7 +347,6 @@
       "queries": [],
       "related_queries": [],
       "type": "Sport",
-      "in_combined": false,
       "trends_name": "Snooker (Google Trends topic: Sports)"
     },
     {
@@ -364,7 +360,6 @@
       "category": "other_sports",
       "queries": [],
       "related_queries": [],
-      "in_combined": false,
       "trends_name": "Super Bowl (Google Trends topic: Championship)"
     }
   ],

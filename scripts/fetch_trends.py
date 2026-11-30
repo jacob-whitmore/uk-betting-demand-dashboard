@@ -463,7 +463,9 @@ def resolve_topics(config: dict, provs: list) -> bool:
     Picks the suggestion whose title matches one of "titles" (and whose type matches "type" if given),
     writes term + trends_name back into config.json, and logs every candidate to data/topic_resolution.json."""
     todo = [t for t in config.get("topics", []) if not t.get("term") and t.get("search")]
-    if not todo:
+    missing_groups = [t for t in config.get("topics", []) if t.get("term") and "topic_" + t["id"] not in config["groups"]
+                      and not any(g.get("topic") == t["id"] for g in config["groups"].values())]
+    if not todo and not missing_groups:
         return False
     log_path = DATA / "topic_resolution.json"
     record = load_json(log_path, {})
@@ -495,7 +497,7 @@ def resolve_topics(config: dict, provs: list) -> bool:
     # every resolved topic gets its own weekly 5-year group
     for t in config.get("topics", []):
         gid = "topic_" + t["id"]
-        if t.get("term") and gid not in config["groups"]:
+        if t.get("term") and t in missing_groups + todo and gid not in config["groups"]:
             config["groups"][gid] = {"family": "topic", "topic": t["id"], "terms": [t["term"]], "time": "today 5-y", "ttl_hours": 144}
             changed = True
     if changed:
