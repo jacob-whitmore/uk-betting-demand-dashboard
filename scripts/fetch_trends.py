@@ -150,6 +150,12 @@ class GoogleTrends:
         self.warmed = True
         pause()
 
+    def autocomplete(self, q: str) -> list[dict]:
+        """Google Trends topic suggestions for a search string: [{mid, title, type}]."""
+        self.warm_up()
+        url = f"{self.BASE}/autocomplete/{urllib.parse.quote(q)}?hl={self.hl}&tz=0"
+        return strip_xssi(self._get(url)).get("default", {}).get("topics", [])
+
     def _explore(self, terms: list[str], time_range) -> list[dict]:
         times = time_range if isinstance(time_range, list) else [time_range] * len(terms)
         req = {
@@ -241,6 +247,12 @@ class SerpApi:
 
     def multirange(self, term: str, ranges: list[str]) -> dict:
         raise NotImplementedError("year-on-year daily comparison is Google-only")
+
+    def autocomplete(self, q: str) -> list[dict]:
+        params = {"engine": "google_trends_autocomplete", "api_key": self.key, "q": q, "hl": self.hl}
+        with urllib.request.urlopen(self.URL + "?" + urllib.parse.urlencode(params), timeout=60) as r:
+            d = json.loads(r.read().decode("utf-8"))
+        return [{"mid": x.get("value") or x.get("mid"), "title": x.get("title"), "type": x.get("type")} for x in d.get("suggestions", [])]
 
     def related(self, term: str, time_range: str) -> dict:
         out: dict = {}
@@ -389,23 +401,27 @@ def all_yoy_terms(config: dict) -> list[str]:
     """Topics, the betting queries under each topic, then the brands: one year-on-year pull each."""
     out: list[str] = []
     for t in config.get("topics", []):
-        out.append(t["term"])
+        if t.get("term"):
+            out.append(t["term"])
     for t in config.get("topics", []):
         out += t.get("queries", [])
-    out += [b["term"] for b in config.get("brands", [])]
+    if config.get("brand_intelligence", True):
+        out += [b["term"] for b in config.get("brands", [])]
     return list(dict.fromkeys(out))
 
 
 def all_related_terms(config: dict) -> list[str]:
     """Top / rising related queries for every brand."""
     # Brand-related queries only (Brand Intelligence); the topic Rising Queries tab was removed
+    if not config.get("brand_intelligence", True):
+        return []  # Brand Intelligence tab parked: no brand related-query pulls
     return list(dict.fromkeys(b["term"] for b in config.get("brands", [])))
 
 
 def build_js(trends: dict, status: dict, config: dict) -> None:
     payload = dict(trends)
     payload["status"] = status
-    payload["config"] = {k: config[k] for k in ("geo", "title", "subtitle", "credit", "portfolio_label", "live_data_url", "live_data_scripts", "topics", "brands", "our_brands", "anchor", "fixture_popularity", "ambiguous_terms", "groups", "yoy_daily", "related") if k in config}
+    payload["config"] = {k: config[k] for k in ("geo", "title", "subtitle", "credit", "portfolio_label", "live_data_url", "live_data_scripts", "topics", "brands", "our_brands", "anchor", "fixture_popularity", "ambiguous_terms", "groups", "yoy_daily", "related", "topic_categories", "brand_intelligence") if k in config}
     (DATA / "trends.js").write_text("window.TRENDS = " + json.dumps(payload, separators=(",", ":")) + ";\n")
     fixtures = load_json(FIXTURES_JSON, {"events": []})
     m = load_json(MATCHES_JSON, {"matches": {}})
@@ -442,6 +458,51 @@ def build_js(trends: dict, status: dict, config: dict) -> None:
     log("rebuilt data/trends.js, data/fixtures.js and dashboard.html")
 
 
+def resolve_topics(config: dict, provs: list) -> bool:
+    """Topics added with a "search" string and no "term" get their Google Trends topic ID here, once.
+    Picks the suggestion whose title matches one of "titles" (and whose type matches "type" if given),
+    writes term + trends_name back into config.json, and logs every candidate to data/topic_resolution.json."""
+    todo = [t for t in config.get("topics", []) if not t.get("term") and t.get("search")]
+    if not todo:
+        return False
+    log_path = DATA / "topic_resolution.json"
+    record = load_json(log_path, {})
+    changed = False
+    for t in todo:
+        cands = []
+        for prov in provs:
+            if not prov or not hasattr(prov, "autocomplete"):
+                continue
+            try:
+                cands = prov.autocomplete(t["search"])
+                break
+            except Exception as e:  # noqa: BLE001
+                log(f"  autocomplete failed for {t['search']!r}: {e}")
+        pause()
+        titles = [x.lower() for x in t.get("titles", [t["search"]])]
+        want = (t.get("type") or "").lower()
+        exact = [c for c in cands if (c.get("title") or "").lower() in titles]
+        pick = next((c for c in exact if want and want in (c.get("type") or "").lower()), None) or (exact[0] if exact else None)
+        record[t["id"]] = {"search": t["search"], "picked": pick, "candidates": cands[:8], "at": now_iso()}
+        if pick and pick.get("mid"):
+            t["term"] = pick["mid"]
+            t["trends_name"] = f"{pick.get('title')} (Google Trends topic: {pick.get('type')})"
+            changed = True
+            log(f"  topic {t['id']}: {pick.get('title')} · {pick.get('type')} = {pick['mid']}")
+        else:
+            log(f"  topic {t['id']}: no matching topic for {t['search']!r}; candidates {[(c.get('title'), c.get('type')) for c in cands[:5]]}")
+    log_path.write_text(json.dumps(record, indent=1, ensure_ascii=False))
+    # every resolved topic gets its own weekly 5-year group
+    for t in config.get("topics", []):
+        gid = "topic_" + t["id"]
+        if t.get("term") and gid not in config["groups"]:
+            config["groups"][gid] = {"family": "topic", "topic": t["id"], "terms": [t["term"]], "time": "today 5-y", "ttl_hours": 144}
+            changed = True
+    if changed:
+        CONFIG.write_text(json.dumps(config, indent=2, ensure_ascii=False) + "\n")
+    return changed
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true")
@@ -470,11 +531,17 @@ def main() -> int:
         log("TRENDS_PROVIDER=serpapi needs SERPAPI_KEY")
         return 2
 
+    try:
+        resolve_topics(config, [google, serp])
+    except Blocked as e:
+        log(f"  topic lookup blocked ({e}); new topics wait for the next run")
     only = {x.strip() for x in args.only.split(",") if x.strip()}
     jobs = []
     for gid, g in config["groups"].items():
         if only and gid not in only:
             continue
+        if g.get("family") == "brand" and not config.get("brand_intelligence", True) and gid not in only:
+            continue  # Brand Intelligence tab parked: keep the last brand data, stop re-pulling it
         if args.force or only or is_stale(status, gid, g["ttl_hours"]):
             jobs.append(("ts", gid, g))
     yd = config.get("yoy_daily")
@@ -489,6 +556,8 @@ def main() -> int:
     cmp_cfg = config.get("compare", {"ttl_hours": 20})
     cmp_ranges = compare_ranges()
     for t in config.get("topics", []):
+        if not t.get("term"):
+            continue
         for per, rngs in cmp_ranges.items():
             k = f"cmp:{per}:{t['term']}"
             have = trends.get("compare", {}).get(per, {}).get(t["term"], {}).get("ranges")
@@ -584,7 +653,7 @@ def main() -> int:
     for t in list(trends.get("yoy", {})):
         if t not in keep:
             trends["yoy"].pop(t)
-    topic_terms = {t["term"] for t in config.get("topics", [])}
+    topic_terms = {t["term"] for t in config.get("topics", []) if t.get("term")}
     for per in list(trends.get("compare", {})):
         for t in list(trends["compare"][per]):
             if t not in topic_terms:

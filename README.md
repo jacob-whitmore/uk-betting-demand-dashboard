@@ -25,13 +25,12 @@ A normal refresh takes 15 to 30 minutes because it waits between Google requests
 
 | Tab | What it answers |
 |---|---|
-| 01 Overview | UKI Sports Betting Search Demand: all six topics combined, Horse Racing included (WOW headline, then YOY and 2YOY); one football fixture popularity figure; daily chart (last 8 weeks, or month to date); topic table including Horse Racing. Toggle: last completed week or month to date. Supporting query detail lives in Weekly and Monthly |
-| 02 Weekly Analysis | Any completed Monday–Sunday week by topic: week on week, year on year, two years on; day by day vs last year; all queries in the topic for that week (10 per page); fixture popularity and the full fixture list |
+| 01 Overview | UKI Sports Betting Search Demand: the headline topics combined (WOW headline, then YOY and 2YOY); one football fixture popularity figure; daily chart (last 8 weeks, or month to date); topic table grouped by category (Betting, Football, Racing, Other sports) with a combined row per category. Toggle: last completed week or month to date |
+| 02 Weekly Analysis | Any completed Monday–Sunday week for one topic, a category or all topics combined: WOW, YOY, 2YOY; a Google Trends style compare chart (selected week vs previous week vs same week last year); last 120 days daily; queries (10 per page); fixture popularity and the full fixture list |
 | 03 Monthly Analysis | 24-month monthly average per topic (latest bar is month to date), daily month to date vs last year, and the queries in the topic |
-| 04 Event Demand | Fixture popularity score by day and competition, weekly or monthly, vs the previous period and last year; most popular fixtures; other key events |
+| 04 Event Demand | Popularity score and number of fixtures, shown separately, for all competitions and for the Premier League, weekly (WOW, YOY) or monthly (MOM, YOY), with the comparison value in brackets; table by competition with fixtures and score side by side; weekend vs midweek; most popular fixtures; other key events. Every metric has an info tip |
 | 05 Outlook | 26-week seasonal forecast per topic, with a method note and back-test |
-| 06 Brand Intelligence | Brand Demand (Google Trends) for the 11 operators on one scale (1, 2 or 5 years), long-term scorecard (no week-to-week figures), and brand-related queries (last 30 days) |
-| 07 Reporting & Exports | Plain-text weekly flash to paste into email or Teams, CSV exports, data status |
+| 06 Reporting & Exports | Plain-text weekly flash to paste into email or Teams, CSV exports, data status |
 
 Every module has an **i** icon explaining its source and how to read it. Every chart has **Copy PNG** (copies the image to paste straight into Slack; if the browser blocks it, the image opens so you can right-click → Copy image) and **⤓ PNG** buttons.
 
@@ -68,7 +67,10 @@ European ties with no UK club are multiplied by 0.3. A week's (or month's) score
 
 - **Google Trends is relative interest, not volume.** A term's share of all UK searches, scaled 0–100 inside one request.
 - **Compare % changes, not levels, across topics and queries.** Each is on its own scale.
-- **UK betting search demand** combines the five topics with equal weight: each is indexed to its own last-year average (= 100), then averaged.
+- **UK betting search demand** combines the headline topics (those without `"in_combined": false` in config.json) with equal weight: each is indexed to its own last-year average (= 100), then averaged, so topics with very different volumes never share one 0-100 scale.
+- **Categories** (`topic_categories` and each topic's `category`) group topics in the Overview table and the topic pickers, each with its own combined row.
+- **New topics** can be added to config.json with `"term": null`, a `search` text and the expected `titles`; the next refresh looks the Google Trends topic ID up through Trends autocomplete, writes it into config.json and logs the match in data/topic_resolution.json. A topic with no match stays hidden.
+- **Brand Intelligence** is switched off (`"brand_intelligence": false`) so it does not clash with Share of Search reporting; set it to true to bring the brand pulls back.
 - **Brand Demand (Google Trends) is not Share of Search.** Share of Search is a separate metric from Google's own data that Trends cannot produce.
 - **Too sparse:** low-volume queries come back from Google with zero days. A week with two or more zero days, or an average under 3, is not compared.
 - **Weeks run Monday to Sunday.** Last year means the same weekdays 364 days earlier.

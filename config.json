@@ -29,7 +29,8 @@
         "football betting",
         "bet builder",
         "betting tips"
-      ]
+      ],
+      "category": "betting"
     },
     {
       "id": "premier_league",
@@ -44,7 +45,8 @@
       ],
       "related_queries": [
         "premier league odds"
-      ]
+      ],
+      "category": "football"
     },
     {
       "id": "champions_league",
@@ -58,7 +60,8 @@
       ],
       "related_queries": [
         "champions league odds"
-      ]
+      ],
+      "category": "football"
     },
     {
       "id": "europa_league",
@@ -71,7 +74,8 @@
       ],
       "related_queries": [
         "europa league odds"
-      ]
+      ],
+      "category": "football"
     },
     {
       "id": "efl",
@@ -85,7 +89,8 @@
       ],
       "related_queries": [
         "championship odds"
-      ]
+      ],
+      "category": "football"
     },
     {
       "id": "horse_racing",
@@ -93,7 +98,258 @@
       "term": "/m/0jxxt",
       "trends_name": "Horse racing (Google Trends topic: Sports)",
       "queries": [],
+      "related_queries": [],
+      "category": "racing"
+    },
+    {
+      "id": "gambling",
+      "label": "Gambling",
+      "term": null,
+      "search": "Gambling",
+      "titles": [
+        "Gambling"
+      ],
+      "category": "betting",
+      "queries": [],
       "related_queries": []
+    },
+    {
+      "id": "sports_betting",
+      "label": "Sports Betting",
+      "term": null,
+      "search": "Sports betting",
+      "titles": [
+        "Sports betting"
+      ],
+      "category": "betting",
+      "queries": [],
+      "related_queries": []
+    },
+    {
+      "id": "odds",
+      "label": "Odds",
+      "term": null,
+      "search": "Odds",
+      "titles": [
+        "Odds"
+      ],
+      "category": "betting",
+      "queries": [],
+      "related_queries": []
+    },
+    {
+      "id": "sportsbook",
+      "label": "Sportsbook",
+      "term": null,
+      "search": "Sportsbook",
+      "titles": [
+        "Sportsbook"
+      ],
+      "category": "betting",
+      "queries": [],
+      "related_queries": []
+    },
+    {
+      "id": "horse_racing_betting",
+      "label": "Betting on Horse Racing",
+      "term": null,
+      "search": "Horse racing betting",
+      "titles": [
+        "Betting on horse racing",
+        "Horse racing betting",
+        "Horse race betting"
+      ],
+      "category": "betting",
+      "queries": [],
+      "related_queries": []
+    },
+    {
+      "id": "soccer",
+      "label": "Football (Soccer)",
+      "term": null,
+      "search": "Football",
+      "titles": [
+        "Football",
+        "Association football",
+        "Soccer"
+      ],
+      "category": "football",
+      "queries": [],
+      "related_queries": [],
+      "type": "Sport"
+    },
+    {
+      "id": "world_cup",
+      "label": "FIFA World Cup",
+      "term": null,
+      "search": "FIFA World Cup",
+      "titles": [
+        "FIFA World Cup"
+      ],
+      "category": "football",
+      "queries": [],
+      "related_queries": []
+    },
+    {
+      "id": "conference_league",
+      "label": "Europa Conference League",
+      "term": null,
+      "search": "UEFA Conference League",
+      "titles": [
+        "UEFA Conference League",
+        "UEFA Europa Conference League"
+      ],
+      "category": "football",
+      "queries": [],
+      "related_queries": []
+    },
+    {
+      "id": "cheltenham",
+      "label": "Cheltenham Festival",
+      "term": null,
+      "search": "Cheltenham Festival",
+      "titles": [
+        "Cheltenham Festival"
+      ],
+      "category": "racing",
+      "queries": [],
+      "related_queries": []
+    },
+    {
+      "id": "grand_national",
+      "label": "Grand National",
+      "term": null,
+      "search": "Grand National",
+      "titles": [
+        "Grand National",
+        "The Grand National"
+      ],
+      "category": "racing",
+      "queries": [],
+      "related_queries": []
+    },
+    {
+      "id": "greyhound_racing",
+      "label": "Greyhound Racing",
+      "term": null,
+      "search": "Greyhound racing",
+      "titles": [
+        "Greyhound racing"
+      ],
+      "category": "racing",
+      "queries": [],
+      "related_queries": []
+    },
+    {
+      "id": "golf",
+      "label": "Golf",
+      "term": null,
+      "search": "Golf",
+      "titles": [
+        "Golf"
+      ],
+      "category": "other_sports",
+      "queries": [],
+      "related_queries": [],
+      "type": "Sport",
+      "in_combined": false
+    },
+    {
+      "id": "darts",
+      "label": "Darts",
+      "term": null,
+      "search": "Darts",
+      "titles": [
+        "Darts"
+      ],
+      "category": "other_sports",
+      "queries": [],
+      "related_queries": [],
+      "type": "Sport",
+      "in_combined": false
+    },
+    {
+      "id": "tennis",
+      "label": "Tennis",
+      "term": null,
+      "search": "Tennis",
+      "titles": [
+        "Tennis"
+      ],
+      "category": "other_sports",
+      "queries": [],
+      "related_queries": [],
+      "type": "Sport",
+      "in_combined": false
+    },
+    {
+      "id": "cricket",
+      "label": "Cricket",
+      "term": null,
+      "search": "Cricket",
+      "titles": [
+        "Cricket"
+      ],
+      "category": "other_sports",
+      "queries": [],
+      "related_queries": [],
+      "type": "Sport",
+      "in_combined": false
+    },
+    {
+      "id": "boxing",
+      "label": "Boxing",
+      "term": null,
+      "search": "Boxing",
+      "titles": [
+        "Boxing"
+      ],
+      "category": "other_sports",
+      "queries": [],
+      "related_queries": [],
+      "type": "Sport",
+      "in_combined": false
+    },
+    {
+      "id": "rugby_union",
+      "label": "Rugby Union",
+      "term": null,
+      "search": "Rugby union",
+      "titles": [
+        "Rugby union"
+      ],
+      "category": "other_sports",
+      "queries": [],
+      "related_queries": [],
+      "type": "Sport",
+      "in_combined": false
+    },
+    {
+      "id": "snooker",
+      "label": "Snooker",
+      "term": null,
+      "search": "Snooker",
+      "titles": [
+        "Snooker"
+      ],
+      "category": "other_sports",
+      "queries": [],
+      "related_queries": [],
+      "type": "Sport",
+      "in_combined": false
+    },
+    {
+      "id": "super_bowl",
+      "label": "Super Bowl",
+      "term": null,
+      "search": "Super Bowl",
+      "titles": [
+        "Super Bowl"
+      ],
+      "category": "other_sports",
+      "queries": [],
+      "related_queries": [],
+      "in_combined": false
     }
   ],
   "brands": [
@@ -608,5 +864,12 @@
   },
   "compare": {
     "ttl_hours": 20
+  },
+  "brand_intelligence": false,
+  "topic_categories": {
+    "betting": "Betting",
+    "football": "Football",
+    "racing": "Racing",
+    "other_sports": "Other sports"
   }
 }
