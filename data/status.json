@@ -17,11 +17,35 @@
   "source": "google",
   "tried_at": "2026-11-25T11:20:42Z"
  },
+ "cmp:mtd:/g/11fhwkqkj7": {
+  "error": null,
+  "ok_at": "2026-11-30T18:36:59Z",
+  "source": "google",
+  "tried_at": "2026-11-30T18:36:52Z"
+ },
+ "cmp:mtd:/g/11hcszkj6v": {
+  "error": null,
+  "ok_at": "2026-11-30T18:35:42Z",
+  "source": "google",
+  "tried_at": "2026-11-30T18:32:05Z"
+ },
  "cmp:mtd:/g/11qh69rh9d": {
   "error": null,
   "ok_at": "2026-11-30T09:45:36Z",
   "source": "google",
   "tried_at": "2026-11-30T09:44:18Z"
+ },
+ "cmp:mtd:/m/017465": {
+  "error": null,
+  "ok_at": "2026-11-30T18:29:33Z",
+  "source": "google",
+  "tried_at": "2026-11-30T18:29:23Z"
+ },
+ "cmp:mtd:/m/01cgz": {
+  "error": null,
+  "ok_at": "2026-11-30T19:03:45Z",
+  "source": "google",
+  "tried_at": "2026-11-30T18:56:07Z"
  },
  "cmp:mtd:/m/01hcn8": {
   "error": null,
@@ -35,11 +59,77 @@
   "source": "google",
   "tried_at": "2026-11-30T09:53:02Z"
  },
+ "cmp:mtd:/m/023hb6": {
+  "error": null,
+  "ok_at": "2026-11-30T18:46:32Z",
+  "source": "google",
+  "tried_at": "2026-11-30T18:45:12Z"
+ },
  "cmp:mtd:/m/02_tc": {
   "error": null,
   "ok_at": "2026-11-30T09:47:23Z",
   "source": "google",
   "tried_at": "2026-11-30T09:46:05Z"
+ },
+ "cmp:mtd:/m/030q7": {
+  "error": null,
+  "ok_at": "2026-11-30T18:36:25Z",
+  "source": "google",
+  "tried_at": "2026-11-30T18:36:15Z"
+ },
+ "cmp:mtd:/m/034dj": {
+  "error": null,
+  "ok_at": "2026-11-30T18:28:01Z",
+  "source": "google",
+  "tried_at": "2026-11-30T18:27:48Z"
+ },
+ "cmp:mtd:/m/04t39d": {
+  "error": null,
+  "ok_at": "2026-11-30T18:28:47Z",
+  "source": "google",
+  "tried_at": "2026-11-30T18:28:35Z"
+ },
+ "cmp:mtd:/m/054hmb": {
+  "error": null,
+  "ok_at": "2026-11-30T18:40:58Z",
+  "source": "google",
+  "tried_at": "2026-11-30T18:40:46Z"
+ },
+ "cmp:mtd:/m/06br8": {
+  "error": null,
+  "ok_at": "2026-11-30T19:04:26Z",
+  "source": "google",
+  "tried_at": "2026-11-30T19:04:12Z"
+ },
+ "cmp:mtd:/m/06jcdc": {
+  "error": null,
+  "ok_at": "2026-11-30T18:31:30Z",
+  "source": "google",
+  "tried_at": "2026-11-30T18:31:18Z"
+ },
+ "cmp:mtd:/m/06tn4": {
+  "error": null,
+  "ok_at": "2026-11-30T19:06:26Z",
+  "source": "google",
+  "tried_at": "2026-11-30T19:06:18Z"
+ },
+ "cmp:mtd:/m/06x5s": {
+  "error": null,
+  "ok_at": "2026-11-30T19:07:13Z",
+  "source": "google",
+  "tried_at": "2026-11-30T19:07:03Z"
+ },
+ "cmp:mtd:/m/09ptb": {
+  "error": null,
+  "ok_at": "2026-11-30T18:44:43Z",
+  "source": "google",
+  "tried_at": "2026-11-30T18:44:31Z"
+ },
+ "cmp:mtd:/m/09xp_": {
+  "error": null,
+  "ok_at": "2026-11-30T18:48:17Z",
+  "source": "google",
+  "tried_at": "2026-11-30T18:47:00Z"
  },
  "cmp:mtd:/m/0c1q0": {
   "error": null,
@@ -47,17 +137,45 @@
   "source": "google",
   "tried_at": "2026-11-30T09:51:16Z"
  },
+ "cmp:mtd:/m/0jx_4": {
+  "error": null,
+  "ok_at": "2026-11-30T18:42:43Z",
+  "source": "google",
+  "tried_at": "2026-11-30T18:42:33Z"
+ },
  "cmp:mtd:/m/0jxxt": {
   "error": null,
   "ok_at": "2026-11-30T09:54:30Z",
   "source": "google",
   "tried_at": "2026-11-30T09:54:21Z"
  },
+ "cmp:week:/g/11fhwkqkj7": {
+  "error": null,
+  "ok_at": "2026-11-30T18:36:45Z",
+  "source": "google",
+  "tried_at": "2026-11-30T18:36:37Z"
+ },
+ "cmp:week:/g/11hcszkj6v": {
+  "error": null,
+  "ok_at": "2026-11-30T18:31:56Z",
+  "source": "google",
+  "tried_at": "2026-11-30T18:31:43Z"
+ },
  "cmp:week:/g/11qh69rh9d": {
   "error": null,
   "ok_at": "2026-11-30T09:44:04Z",
   "source": "google",
   "tried_at": "2026-11-30T09:43:54Z"
+ },
+ "cmp:week:/m/017465": {
+  "error": null,
+  "ok_at": "2026-11-30T18:29:13Z",
+  "source": "google",
+  "tried_at": "2026-11-30T18:29:00Z"
+ },
+ "cmp:week:/m/01cgz": {
+  "error": "google: blocked (HTTP 429)",
+  "tried_at": "2026-11-30T18:48:27Z"
  },
  "cmp:week:/m/01hcn8": {
   "error": null,
@@ -71,17 +189,89 @@
   "source": "google",
   "tried_at": "2026-11-30T09:52:40Z"
  },
+ "cmp:week:/m/023hb6": {
+  "error": null,
+  "ok_at": "2026-11-30T18:44:59Z",
+  "source": "google",
+  "tried_at": "2026-11-30T18:44:53Z"
+ },
  "cmp:week:/m/02_tc": {
   "error": null,
   "ok_at": "2026-11-30T09:45:57Z",
   "source": "google",
   "tried_at": "2026-11-30T09:45:50Z"
  },
+ "cmp:week:/m/030q7": {
+  "error": null,
+  "ok_at": "2026-11-30T18:36:03Z",
+  "source": "google",
+  "tried_at": "2026-11-30T18:35:54Z"
+ },
+ "cmp:week:/m/034dj": {
+  "error": null,
+  "ok_at": "2026-11-30T18:27:34Z",
+  "source": "google",
+  "tried_at": "2026-11-30T18:27:21Z"
+ },
+ "cmp:week:/m/04t39d": {
+  "error": null,
+  "ok_at": "2026-11-30T18:28:26Z",
+  "source": "google",
+  "tried_at": "2026-11-30T18:28:12Z"
+ },
+ "cmp:week:/m/054hmb": {
+  "error": null,
+  "ok_at": "2026-11-30T18:40:33Z",
+  "source": "google",
+  "tried_at": "2026-11-30T18:37:08Z"
+ },
+ "cmp:week:/m/06br8": {
+  "error": null,
+  "ok_at": "2026-11-30T19:04:04Z",
+  "source": "google",
+  "tried_at": "2026-11-30T19:03:53Z"
+ },
+ "cmp:week:/m/06jcdc": {
+  "error": null,
+  "ok_at": "2026-11-30T18:31:08Z",
+  "source": "google",
+  "tried_at": "2026-11-30T18:29:44Z"
+ },
+ "cmp:week:/m/06tn4": {
+  "error": null,
+  "ok_at": "2026-11-30T19:06:07Z",
+  "source": "google",
+  "tried_at": "2026-11-30T19:04:37Z"
+ },
+ "cmp:week:/m/06x5s": {
+  "error": null,
+  "ok_at": "2026-11-30T19:06:53Z",
+  "source": "google",
+  "tried_at": "2026-11-30T19:06:40Z"
+ },
+ "cmp:week:/m/09ptb": {
+  "error": null,
+  "ok_at": "2026-11-30T18:44:20Z",
+  "source": "google",
+  "tried_at": "2026-11-30T18:42:54Z"
+ },
+ "cmp:week:/m/09xp_": {
+  "error": null,
+  "ok_at": "2026-11-30T18:46:51Z",
+  "source": "google",
+  "tried_at": "2026-11-30T18:46:40Z"
+ },
  "cmp:week:/m/0c1q0": {
   "error": null,
   "ok_at": "2026-11-30T09:51:07Z",
   "source": "google",
   "tried_at": "2026-11-30T09:47:37Z"
+ },
+ "cmp:week:/m/0jx_4": {
+  "error": null,
+  "ok_at": "2026-11-30T18:42:22Z",
+  "source": "google",
+  "tried_at": "2026-11-30T18:41:07Z"
  },
  "cmp:week:/m/0jxxt": {
   "error": null,
@@ -91,9 +281,9 @@
  },
  "fixtures:espn": {
   "error": null,
-  "ok_at": "2026-11-30T09:05:55Z",
+  "ok_at": "2026-11-30T17:10:14Z",
   "source": "espn scoreboard",
-  "tried_at": "2026-11-30T09:05:55Z"
+  "tried_at": "2026-11-30T17:10:14Z"
  },
  "q_acca": {
   "error": null,
@@ -341,11 +531,39 @@
   "source": "google",
   "tried_at": "2026-11-28T14:50:06Z"
  },
+ "topic_boxing": {
+  "error": null,
+  "ok_at": "2026-11-30T18:06:23Z",
+  "source": "google",
+  "tried_at": "2026-11-30T18:06:09Z"
+ },
  "topic_champions_league": {
   "error": null,
   "ok_at": "2026-11-25T11:20:42Z",
   "source": "google",
   "tried_at": "2026-11-25T11:20:42Z"
+ },
+ "topic_cheltenham": {
+  "error": "google: blocked (HTTP 429)",
+  "tried_at": "2026-11-30T17:49:18Z"
+ },
+ "topic_conference_league": {
+  "error": null,
+  "ok_at": "2026-11-30T17:49:05Z",
+  "source": "google",
+  "tried_at": "2026-11-30T17:48:52Z"
+ },
+ "topic_cricket": {
+  "error": null,
+  "ok_at": "2026-11-30T18:05:57Z",
+  "source": "google",
+  "tried_at": "2026-11-30T18:05:49Z"
+ },
+ "topic_darts": {
+  "error": null,
+  "ok_at": "2026-11-30T18:05:38Z",
+  "source": "google",
+  "tried_at": "2026-11-30T18:05:26Z"
  },
  "topic_efl": {
   "error": null,
@@ -365,11 +583,39 @@
   "source": "google",
   "tried_at": "2026-11-25T11:20:42Z"
  },
+ "topic_gambling": {
+  "error": "google: blocked (HTTP 429)",
+  "tried_at": "2026-11-30T17:10:14Z"
+ },
+ "topic_grand_national": {
+  "error": null,
+  "ok_at": "2026-11-30T18:04:47Z",
+  "source": "google",
+  "tried_at": "2026-11-30T17:57:01Z"
+ },
+ "topic_greyhound_racing": {
+  "error": null,
+  "ok_at": "2026-11-30T18:05:12Z",
+  "source": "google",
+  "tried_at": "2026-11-30T18:04:59Z"
+ },
  "topic_horse_racing": {
   "error": null,
   "ok_at": "2026-11-26T11:32:01Z",
   "source": "google",
   "tried_at": "2026-11-26T11:30:19Z"
+ },
+ "topic_horse_racing_betting": {
+  "error": null,
+  "ok_at": "2026-11-30T17:48:23Z",
+  "source": "google",
+  "tried_at": "2026-11-30T17:40:51Z"
+ },
+ "topic_odds": {
+  "error": null,
+  "ok_at": "2026-11-30T17:32:59Z",
+  "source": "google",
+  "tried_at": "2026-11-30T17:25:20Z"
  },
  "topic_premier_league": {
   "error": null,
@@ -377,11 +623,67 @@
   "source": "google",
   "tried_at": "2026-11-25T11:20:42Z"
  },
+ "topic_rugby_union": {
+  "error": null,
+  "ok_at": "2026-11-30T18:06:44Z",
+  "source": "google",
+  "tried_at": "2026-11-30T18:06:35Z"
+ },
+ "topic_snooker": {
+  "error": null,
+  "ok_at": "2026-11-30T18:07:04Z",
+  "source": "google",
+  "tried_at": "2026-11-30T18:06:51Z"
+ },
+ "topic_sports_betting": {
+  "error": "google: blocked (HTTP 429)",
+  "tried_at": "2026-11-30T17:17:51Z"
+ },
+ "topic_sportsbook": {
+  "error": "google: blocked (HTTP 429)",
+  "tried_at": "2026-11-30T17:33:08Z"
+ },
+ "topic_super_bowl": {
+  "error": null,
+  "ok_at": "2026-11-30T18:07:18Z",
+  "source": "google",
+  "tried_at": "2026-11-30T18:07:11Z"
+ },
+ "topic_world_cup": {
+  "error": null,
+  "ok_at": "2026-11-30T17:48:46Z",
+  "source": "google",
+  "tried_at": "2026-11-30T17:48:36Z"
+ },
+ "yoy:/g/11fhwkqkj7": {
+  "error": null,
+  "ok_at": "2026-11-30T18:19:29Z",
+  "source": "google",
+  "tried_at": "2026-11-30T18:18:10Z"
+ },
+ "yoy:/g/11hcszkj6v": {
+  "error": null,
+  "ok_at": "2026-11-30T18:10:10Z",
+  "source": "google",
+  "tried_at": "2026-11-30T18:09:59Z"
+ },
  "yoy:/g/11qh69rh9d": {
   "error": null,
   "ok_at": "2026-11-30T09:07:39Z",
   "source": "google",
   "tried_at": "2026-11-30T09:05:55Z"
+ },
+ "yoy:/m/017465": {
+  "error": null,
+  "ok_at": "2026-11-30T18:08:21Z",
+  "source": "google",
+  "tried_at": "2026-11-30T18:08:11Z"
+ },
+ "yoy:/m/01cgz": {
+  "error": null,
+  "ok_at": "2026-11-30T18:24:55Z",
+  "source": "google",
+  "tried_at": "2026-11-30T18:23:40Z"
  },
  "yoy:/m/01hcn8": {
   "error": null,
@@ -395,17 +697,89 @@
   "source": "google",
   "tried_at": "2026-11-30T09:11:51Z"
  },
+ "yoy:/m/023hb6": {
+  "error": null,
+  "ok_at": "2026-11-30T18:23:08Z",
+  "source": "google",
+  "tried_at": "2026-11-30T18:22:59Z"
+ },
  "yoy:/m/02_tc": {
   "error": null,
   "ok_at": "2026-11-30T09:08:00Z",
   "source": "google",
   "tried_at": "2026-11-30T09:07:53Z"
  },
+ "yoy:/m/030q7": {
+  "error": null,
+  "ok_at": "2026-11-30T18:18:02Z",
+  "source": "google",
+  "tried_at": "2026-11-30T18:10:24Z"
+ },
+ "yoy:/m/034dj": {
+  "error": null,
+  "ok_at": "2026-11-30T18:07:39Z",
+  "source": "google",
+  "tried_at": "2026-11-30T18:07:27Z"
+ },
+ "yoy:/m/04t39d": {
+  "error": null,
+  "ok_at": "2026-11-30T18:07:59Z",
+  "source": "google",
+  "tried_at": "2026-11-30T18:07:50Z"
+ },
+ "yoy:/m/054hmb": {
+  "error": null,
+  "ok_at": "2026-11-30T18:19:53Z",
+  "source": "google",
+  "tried_at": "2026-11-30T18:19:42Z"
+ },
+ "yoy:/m/06br8": {
+  "error": null,
+  "ok_at": "2026-11-30T18:25:16Z",
+  "source": "google",
+  "tried_at": "2026-11-30T18:25:03Z"
+ },
+ "yoy:/m/06jcdc": {
+  "error": null,
+  "ok_at": "2026-11-30T18:09:45Z",
+  "source": "google",
+  "tried_at": "2026-11-30T18:08:29Z"
+ },
+ "yoy:/m/06tn4": {
+  "error": null,
+  "ok_at": "2026-11-30T18:25:37Z",
+  "source": "google",
+  "tried_at": "2026-11-30T18:25:23Z"
+ },
+ "yoy:/m/06x5s": {
+  "error": null,
+  "ok_at": "2026-11-30T18:27:11Z",
+  "source": "google",
+  "tried_at": "2026-11-30T18:25:46Z"
+ },
+ "yoy:/m/09ptb": {
+  "error": null,
+  "ok_at": "2026-11-30T18:22:49Z",
+  "source": "google",
+  "tried_at": "2026-11-30T18:21:34Z"
+ },
+ "yoy:/m/09xp_": {
+  "error": null,
+  "ok_at": "2026-11-30T18:23:29Z",
+  "source": "google",
+  "tried_at": "2026-11-30T18:23:17Z"
+ },
  "yoy:/m/0c1q0": {
   "error": null,
   "ok_at": "2026-11-30T09:11:38Z",
   "source": "google",
   "tried_at": "2026-11-30T09:08:11Z"
+ },
+ "yoy:/m/0jx_4": {
+  "error": null,
+  "ok_at": "2026-11-30T18:21:20Z",
+  "source": "google",
+  "tried_at": "2026-11-30T18:20:04Z"
  },
  "yoy:/m/0jxxt": {
   "error": null,

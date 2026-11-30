@@ -104,55 +104,59 @@
     {
       "id": "gambling",
       "label": "Gambling",
-      "term": null,
+      "term": "/m/034dj",
       "search": "Gambling",
       "titles": [
         "Gambling"
       ],
       "category": "betting",
       "queries": [],
-      "related_queries": []
+      "related_queries": [],
+      "trends_name": "Gambling (Google Trends topic: Topic)"
     },
     {
       "id": "sports_betting",
       "label": "Sports Betting",
-      "term": null,
+      "term": "/m/04t39d",
       "search": "Sports betting",
       "titles": [
         "Sports betting"
       ],
       "category": "betting",
       "queries": [],
-      "related_queries": []
+      "related_queries": [],
+      "trends_name": "Sports betting (Google Trends topic: Topic)"
     },
     {
       "id": "odds",
       "label": "Odds",
-      "term": null,
+      "term": "/m/017465",
       "search": "Odds",
       "titles": [
         "Odds"
       ],
       "category": "betting",
       "queries": [],
-      "related_queries": []
+      "related_queries": [],
+      "trends_name": "Odds (Google Trends topic: Topic)"
     },
     {
       "id": "sportsbook",
       "label": "Sportsbook",
-      "term": null,
+      "term": "/m/06jcdc",
       "search": "Sportsbook",
       "titles": [
         "Sportsbook"
       ],
       "category": "betting",
       "queries": [],
-      "related_queries": []
+      "related_queries": [],
+      "trends_name": "Sportsbook (Google Trends topic: Topic)"
     },
     {
       "id": "horse_racing_betting",
       "label": "Betting on Horse Racing",
-      "term": null,
+      "term": "/g/11hcszkj6v",
       "search": "Horse racing betting",
       "titles": [
         "Betting on horse racing",
@@ -161,7 +165,8 @@
       ],
       "category": "betting",
       "queries": [],
-      "related_queries": []
+      "related_queries": [],
+      "trends_name": "Betting on horse racing (Google Trends topic: Topic)"
     },
     {
       "id": "soccer",
@@ -181,19 +186,20 @@
     {
       "id": "world_cup",
       "label": "FIFA World Cup",
-      "term": null,
+      "term": "/m/030q7",
       "search": "FIFA World Cup",
       "titles": [
         "FIFA World Cup"
       ],
       "category": "football",
       "queries": [],
-      "related_queries": []
+      "related_queries": [],
+      "trends_name": "FIFA World Cup (Google Trends topic: Football competition)"
     },
     {
       "id": "conference_league",
       "label": "Europa Conference League",
-      "term": null,
+      "term": "/g/11fhwkqkj7",
       "search": "UEFA Conference League",
       "titles": [
         "UEFA Conference League",
@@ -201,24 +207,26 @@
       ],
       "category": "football",
       "queries": [],
-      "related_queries": []
+      "related_queries": [],
+      "trends_name": "UEFA Conference League (Google Trends topic: Football competition)"
     },
     {
       "id": "cheltenham",
       "label": "Cheltenham Festival",
-      "term": null,
+      "term": "/m/054hmb",
       "search": "Cheltenham Festival",
       "titles": [
         "Cheltenham Festival"
       ],
       "category": "racing",
       "queries": [],
-      "related_queries": []
+      "related_queries": [],
+      "trends_name": "Cheltenham Festival (Google Trends topic: Topic)"
     },
     {
       "id": "grand_national",
       "label": "Grand National",
-      "term": null,
+      "term": "/m/0jx_4",
       "search": "Grand National",
       "titles": [
         "Grand National",
@@ -226,19 +234,21 @@
       ],
       "category": "racing",
       "queries": [],
-      "related_queries": []
+      "related_queries": [],
+      "trends_name": "The Grand National (Google Trends topic: Topic)"
     },
     {
       "id": "greyhound_racing",
       "label": "Greyhound Racing",
-      "term": null,
+      "term": "/m/09ptb",
       "search": "Greyhound racing",
       "titles": [
         "Greyhound racing"
       ],
       "category": "racing",
       "queries": [],
-      "related_queries": []
+      "related_queries": [],
+      "trends_name": "Greyhound racing (Google Trends topic: Topic)"
     },
     {
       "id": "golf",
@@ -257,7 +267,7 @@
     {
       "id": "darts",
       "label": "Darts",
-      "term": null,
+      "term": "/m/023hb6",
       "search": "Darts",
       "titles": [
         "Darts"
@@ -266,7 +276,8 @@
       "queries": [],
       "related_queries": [],
       "type": "Sport",
-      "in_combined": false
+      "in_combined": false,
+      "trends_name": "Darts (Google Trends topic: Sports)"
     },
     {
       "id": "tennis",
@@ -285,7 +296,7 @@
     {
       "id": "cricket",
       "label": "Cricket",
-      "term": null,
+      "term": "/m/09xp_",
       "search": "Cricket",
       "titles": [
         "Cricket"
@@ -294,12 +305,13 @@
       "queries": [],
       "related_queries": [],
       "type": "Sport",
-      "in_combined": false
+      "in_combined": false,
+      "trends_name": "Cricket (Google Trends topic: Sports)"
     },
     {
       "id": "boxing",
       "label": "Boxing",
-      "term": null,
+      "term": "/m/01cgz",
       "search": "Boxing",
       "titles": [
         "Boxing"
@@ -308,12 +320,13 @@
       "queries": [],
       "related_queries": [],
       "type": "Sport",
-      "in_combined": false
+      "in_combined": false,
+      "trends_name": "Boxing (Google Trends topic: Sports)"
     },
     {
       "id": "rugby_union",
       "label": "Rugby Union",
-      "term": null,
+      "term": "/m/06br8",
       "search": "Rugby union",
       "titles": [
         "Rugby union"
@@ -322,12 +335,13 @@
       "queries": [],
       "related_queries": [],
       "type": "Sport",
-      "in_combined": false
+      "in_combined": false,
+      "trends_name": "Rugby union (Google Trends topic: Sports)"
     },
     {
       "id": "snooker",
       "label": "Snooker",
-      "term": null,
+      "term": "/m/06tn4",
       "search": "Snooker",
       "titles": [
         "Snooker"
@@ -336,12 +350,13 @@
       "queries": [],
       "related_queries": [],
       "type": "Sport",
-      "in_combined": false
+      "in_combined": false,
+      "trends_name": "Snooker (Google Trends topic: Sports)"
     },
     {
       "id": "super_bowl",
       "label": "Super Bowl",
-      "term": null,
+      "term": "/m/06x5s",
       "search": "Super Bowl",
       "titles": [
         "Super Bowl"
@@ -349,7 +364,8 @@
       "category": "other_sports",
       "queries": [],
       "related_queries": [],
-      "in_combined": false
+      "in_combined": false,
+      "trends_name": "Super Bowl (Google Trends topic: Championship)"
     }
   ],
   "brands": [
@@ -651,6 +667,150 @@
       "topic": "horse_racing",
       "terms": [
         "/m/0jxxt"
+      ],
+      "time": "today 5-y",
+      "ttl_hours": 144
+    },
+    "topic_gambling": {
+      "family": "topic",
+      "topic": "gambling",
+      "terms": [
+        "/m/034dj"
+      ],
+      "time": "today 5-y",
+      "ttl_hours": 144
+    },
+    "topic_sports_betting": {
+      "family": "topic",
+      "topic": "sports_betting",
+      "terms": [
+        "/m/04t39d"
+      ],
+      "time": "today 5-y",
+      "ttl_hours": 144
+    },
+    "topic_odds": {
+      "family": "topic",
+      "topic": "odds",
+      "terms": [
+        "/m/017465"
+      ],
+      "time": "today 5-y",
+      "ttl_hours": 144
+    },
+    "topic_sportsbook": {
+      "family": "topic",
+      "topic": "sportsbook",
+      "terms": [
+        "/m/06jcdc"
+      ],
+      "time": "today 5-y",
+      "ttl_hours": 144
+    },
+    "topic_horse_racing_betting": {
+      "family": "topic",
+      "topic": "horse_racing_betting",
+      "terms": [
+        "/g/11hcszkj6v"
+      ],
+      "time": "today 5-y",
+      "ttl_hours": 144
+    },
+    "topic_world_cup": {
+      "family": "topic",
+      "topic": "world_cup",
+      "terms": [
+        "/m/030q7"
+      ],
+      "time": "today 5-y",
+      "ttl_hours": 144
+    },
+    "topic_conference_league": {
+      "family": "topic",
+      "topic": "conference_league",
+      "terms": [
+        "/g/11fhwkqkj7"
+      ],
+      "time": "today 5-y",
+      "ttl_hours": 144
+    },
+    "topic_cheltenham": {
+      "family": "topic",
+      "topic": "cheltenham",
+      "terms": [
+        "/m/054hmb"
+      ],
+      "time": "today 5-y",
+      "ttl_hours": 144
+    },
+    "topic_grand_national": {
+      "family": "topic",
+      "topic": "grand_national",
+      "terms": [
+        "/m/0jx_4"
+      ],
+      "time": "today 5-y",
+      "ttl_hours": 144
+    },
+    "topic_greyhound_racing": {
+      "family": "topic",
+      "topic": "greyhound_racing",
+      "terms": [
+        "/m/09ptb"
+      ],
+      "time": "today 5-y",
+      "ttl_hours": 144
+    },
+    "topic_darts": {
+      "family": "topic",
+      "topic": "darts",
+      "terms": [
+        "/m/023hb6"
+      ],
+      "time": "today 5-y",
+      "ttl_hours": 144
+    },
+    "topic_cricket": {
+      "family": "topic",
+      "topic": "cricket",
+      "terms": [
+        "/m/09xp_"
+      ],
+      "time": "today 5-y",
+      "ttl_hours": 144
+    },
+    "topic_boxing": {
+      "family": "topic",
+      "topic": "boxing",
+      "terms": [
+        "/m/01cgz"
+      ],
+      "time": "today 5-y",
+      "ttl_hours": 144
+    },
+    "topic_rugby_union": {
+      "family": "topic",
+      "topic": "rugby_union",
+      "terms": [
+        "/m/06br8"
+      ],
+      "time": "today 5-y",
+      "ttl_hours": 144
+    },
+    "topic_snooker": {
+      "family": "topic",
+      "topic": "snooker",
+      "terms": [
+        "/m/06tn4"
+      ],
+      "time": "today 5-y",
+      "ttl_hours": 144
+    },
+    "topic_super_bowl": {
+      "family": "topic",
+      "topic": "super_bowl",
+      "terms": [
+        "/m/06x5s"
       ],
       "time": "today 5-y",
       "ttl_hours": 144

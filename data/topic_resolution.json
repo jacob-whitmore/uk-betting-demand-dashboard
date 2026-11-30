@@ -1,0 +1,622 @@
+{
+ "gambling": {
+  "search": "Gambling",
+  "picked": {
+   "mid": "/m/034dj",
+   "title": "Gambling",
+   "type": "Topic"
+  },
+  "candidates": [
+   {
+    "mid": "/m/034dj",
+    "title": "Gambling",
+    "type": "Topic"
+   },
+   {
+    "mid": "/m/01029986",
+    "title": "Matka gambling",
+    "type": "Topic"
+   },
+   {
+    "mid": "/g/11v3jhqnqw",
+    "title": "Cloud Computing Guide",
+    "type": "Topic"
+   },
+   {
+    "mid": "/g/11j1bw0q0q",
+    "title": "Daughter of No Worlds",
+    "type": "Book by Carissa Broadbent"
+   },
+   {
+    "mid": "/g/11fm5b40mx",
+    "title": "A Touch of Darkness",
+    "type": "Book by Scarlett St Clair"
+   }
+  ],
+  "at": "2026-11-30T17:05:30Z"
+ },
+ "sports_betting": {
+  "search": "Sports betting",
+  "picked": {
+   "mid": "/m/04t39d",
+   "title": "Sports betting",
+   "type": "Topic"
+  },
+  "candidates": [
+   {
+    "mid": "/m/04t39d",
+    "title": "Sports betting",
+    "type": "Topic"
+   },
+   {
+    "mid": "/g/11fj4xytmy",
+    "title": "Bolabet Sports Betting- Chelstone",
+    "type": "Betting agency in Lusaka, Zambia"
+   },
+   {
+    "mid": "/g/11gm9k0b7j",
+    "title": "The Action Network",
+    "type": "Company"
+   },
+   {
+    "mid": "/g/11vxtn46q5",
+    "title": "World Sports Betting",
+    "type": "Software"
+   },
+   {
+    "mid": "/g/11lcbqrdsh",
+    "title": "Easybet - Sports Betting",
+    "type": "Software"
+   }
+  ],
+  "at": "2026-11-30T17:05:39Z"
+ },
+ "odds": {
+  "search": "Odds",
+  "picked": {
+   "mid": "/m/017465",
+   "title": "Odds",
+   "type": "Topic"
+  },
+  "candidates": [
+   {
+    "mid": "/m/017465",
+    "title": "Odds",
+    "type": "Topic"
+   },
+   {
+    "mid": "/g/11y1zlv58z",
+    "title": "God of Fury",
+    "type": "Book by Rina Kent"
+   },
+   {
+    "mid": "/g/11g_zh_2ln",
+    "title": "Odd Gods: The Oddyssey",
+    "type": "Book by David Slavin"
+   },
+   {
+    "mid": "/m/0g0sl",
+    "title": "Bookmaker",
+    "type": "Topic"
+   },
+   {
+    "mid": "/g/11c73x8zmg",
+    "title": "OddsChecker",
+    "type": "Site"
+   }
+  ],
+  "at": "2026-11-30T17:05:51Z"
+ },
+ "sportsbook": {
+  "search": "Sportsbook",
+  "picked": {
+   "mid": "/m/06jcdc",
+   "title": "Sportsbook",
+   "type": "Topic"
+  },
+  "candidates": [
+   {
+    "mid": "/m/06jcdc",
+    "title": "Sportsbook",
+    "type": "Topic"
+   },
+   {
+    "mid": "/g/11st_qpnd2",
+    "title": "The Business of Sports Betting",
+    "type": "Book"
+   },
+   {
+    "mid": "/m/025stfx",
+    "title": "Sportsbook.com",
+    "type": "Gambling company"
+   },
+   {
+    "mid": "/g/11h7fnbnr1",
+    "title": "The Logic of Sports Betting",
+    "type": "Book by Ed Miller and Matthew Davidow"
+   },
+   {
+    "mid": "/g/11mx4v2n7h",
+    "title": "FanDuel Sportsbook & Casino",
+    "type": "Software"
+   }
+  ],
+  "at": "2026-11-30T17:06:00Z"
+ },
+ "horse_racing_betting": {
+  "search": "Horse racing betting",
+  "picked": {
+   "mid": "/g/11hcszkj6v",
+   "title": "Betting on horse racing",
+   "type": "Topic"
+  },
+  "candidates": [
+   {
+    "mid": "/g/11hcszkj6v",
+    "title": "Betting on horse racing",
+    "type": "Topic"
+   },
+   {
+    "mid": "/g/11jwk9nd5h",
+    "title": "4NJBets - Horse Racing Betting",
+    "type": "Software"
+   },
+   {
+    "mid": "/g/11k6x84j13",
+    "title": "TVG - Horse Racing Betting App",
+    "type": "Software"
+   },
+   {
+    "mid": "/g/11k6528jr2",
+    "title": "SBK Sports Betting Online",
+    "type": "Software"
+   },
+   {
+    "mid": "/g/11txnr_xm_",
+    "title": "DK Horse Racing & Betting",
+    "type": "Software"
+   }
+  ],
+  "at": "2026-11-30T17:06:09Z"
+ },
+ "soccer": {
+  "search": "Football",
+  "picked": null,
+  "candidates": [
+   {
+    "mid": "/m/0fwwkj",
+    "title": "Virginia Tech Hokies football",
+    "type": "Football team"
+   },
+   {
+    "mid": "/m/0xbm",
+    "title": "Arsenal F.C.",
+    "type": "Soccer club"
+   },
+   {
+    "mid": "/m/01_1kk",
+    "title": "Paris Saint-Germain F.C.",
+    "type": "Soccer club"
+   },
+   {
+    "mid": "/m/01zff",
+    "title": "College Football",
+    "type": "Athletic association"
+   },
+   {
+    "mid": "/m/042rlf",
+    "title": "Al Hilal Saudi Club",
+    "type": "Soccer team"
+   }
+  ],
+  "at": "2026-11-30T17:06:15Z"
+ },
+ "world_cup": {
+  "search": "FIFA World Cup",
+  "picked": {
+   "mid": "/m/030q7",
+   "title": "FIFA World Cup",
+   "type": "Football competition"
+  },
+  "candidates": [
+   {
+    "mid": "/m/030q7",
+    "title": "FIFA World Cup",
+    "type": "Football competition"
+   },
+   {
+    "mid": "/m/0r4xs1m",
+    "title": "FIFA World Cup 2026™",
+    "type": "Tournament"
+   },
+   {
+    "mid": "/m/04l_8w",
+    "title": "FIFA Club World Cup",
+    "type": "Football competition"
+   },
+   {
+    "mid": "/g/1pz2tvpy1",
+    "title": "2030 FIFA World Cup",
+    "type": "Tournament"
+   },
+   {
+    "mid": "/m/045pj",
+    "title": "FIFA World Cup Trophy",
+    "type": "Topic"
+   }
+  ],
+  "at": "2026-11-30T17:06:24Z"
+ },
+ "conference_league": {
+  "search": "UEFA Conference League",
+  "picked": {
+   "mid": "/g/11fhwkqkj7",
+   "title": "UEFA Conference League",
+   "type": "Football competition"
+  },
+  "candidates": [
+   {
+    "mid": "/g/11fhwkqkj7",
+    "title": "UEFA Conference League",
+    "type": "Football competition"
+   },
+   {
+    "mid": "/g/11q8v9w5kd",
+    "title": "UEFA Conference League Draw",
+    "type": "TV program"
+   },
+   {
+    "mid": "/g/11lzzzzvh6",
+    "title": "2026–27 UEFA Conference League",
+    "type": "Season"
+   },
+   {
+    "mid": "/g/11vm6jr8cd",
+    "title": "2025–26 UEFA Conference League",
+    "type": "Season"
+   },
+   {
+    "mid": "/g/11vxsxs2pp",
+    "title": "2026 UEFA Conference League final",
+    "type": "Tournament"
+   }
+  ],
+  "at": "2026-11-30T17:06:34Z"
+ },
+ "cheltenham": {
+  "search": "Cheltenham Festival",
+  "picked": {
+   "mid": "/m/054hmb",
+   "title": "Cheltenham Festival",
+   "type": "Topic"
+  },
+  "candidates": [
+   {
+    "mid": "/m/054hmb",
+    "title": "Cheltenham Festival",
+    "type": "Topic"
+   },
+   {
+    "mid": "/g/11gg6g98jb",
+    "title": "Cheltenham Festival 2017",
+    "type": "TV program"
+   },
+   {
+    "mid": "/g/11r2qljvm9",
+    "title": "Cheltenham Festival 2021",
+    "type": "Topic"
+   },
+   {
+    "mid": "/g/11f4psnlnt",
+    "title": "Michelle Simpson",
+    "type": "Book illustrator"
+   },
+   {
+    "mid": "/g/11md7vnlvk",
+    "title": "Cheltenham Festival",
+    "type": "Topic"
+   }
+  ],
+  "at": "2026-11-30T17:06:46Z"
+ },
+ "grand_national": {
+  "search": "Grand National",
+  "picked": {
+   "mid": "/m/0jx_4",
+   "title": "The Grand National",
+   "type": "Topic"
+  },
+  "candidates": [
+   {
+    "mid": "/m/0jx_4",
+    "title": "The Grand National",
+    "type": "Topic"
+   },
+   {
+    "mid": "/m/06fhs4",
+    "title": "NASCAR Cup Series",
+    "type": "Division"
+   },
+   {
+    "mid": "/g/11r6k_155g",
+    "title": "Virtual Grand National",
+    "type": "TV program"
+   },
+   {
+    "mid": "/g/11fp8qg011",
+    "title": "The Grand National Fences",
+    "type": "TV program"
+   },
+   {
+    "mid": "/m/03b4rs",
+    "title": "Grand National Assembly of Türkiye",
+    "type": "Governing body"
+   }
+  ],
+  "at": "2026-11-30T17:06:56Z"
+ },
+ "greyhound_racing": {
+  "search": "Greyhound racing",
+  "picked": {
+   "mid": "/m/09ptb",
+   "title": "Greyhound racing",
+   "type": "Topic"
+  },
+  "candidates": [
+   {
+    "mid": "/m/09ptb",
+    "title": "Greyhound racing",
+    "type": "Topic"
+   },
+   {
+    "mid": "/g/11c1pg6x9_",
+    "title": "Greyhound racing in Australia",
+    "type": "Topic"
+   },
+   {
+    "mid": "/m/012w56n_",
+    "title": "2015 Australian greyhound racing live baiting scandal",
+    "type": "Topic"
+   },
+   {
+    "mid": "/g/11h6ys04qr",
+    "title": "Geelong Greyhound Racing Club",
+    "type": "Topic"
+   },
+   {
+    "mid": "/g/11g70g8xlp",
+    "title": "Greyhound Racing Ireland",
+    "type": "Company"
+   }
+  ],
+  "at": "2026-11-30T17:07:03Z"
+ },
+ "golf": {
+  "search": "Golf",
+  "picked": null,
+  "candidates": [],
+  "at": "2026-11-30T17:07:12Z"
+ },
+ "darts": {
+  "search": "Darts",
+  "picked": {
+   "mid": "/m/023hb6",
+   "title": "Darts",
+   "type": "Sports"
+  },
+  "candidates": [
+   {
+    "mid": "/g/11f2_6y_kk",
+    "title": "Dart",
+    "type": "Topic"
+   },
+   {
+    "mid": "/m/023hb6",
+    "title": "Darts",
+    "type": "Sports"
+   },
+   {
+    "mid": "/g/11bwq80gf4",
+    "title": "Target Darts",
+    "type": "Topic"
+   },
+   {
+    "mid": "/m/02lbzb",
+    "title": "Garden Dart",
+    "type": "Topic"
+   },
+   {
+    "mid": "/g/11g6qjjp7s",
+    "title": "Red Dragon Darts",
+    "type": "Topic"
+   }
+  ],
+  "at": "2026-11-30T17:07:25Z"
+ },
+ "tennis": {
+  "search": "Tennis",
+  "picked": null,
+  "candidates": [],
+  "at": "2026-11-30T17:07:35Z"
+ },
+ "cricket": {
+  "search": "Cricket",
+  "picked": {
+   "mid": "/m/09xp_",
+   "title": "Cricket",
+   "type": "Sports"
+  },
+  "candidates": [
+   {
+    "mid": "/m/09xp_",
+    "title": "Cricket",
+    "type": "Sports"
+   },
+   {
+    "mid": "/m/09xqv",
+    "title": "True crickets",
+    "type": "Insect"
+   },
+   {
+    "mid": "/g/1ymzrgft3",
+    "title": "Cricket Wireless",
+    "type": "Topic"
+   },
+   {
+    "mid": "/m/038zh6",
+    "title": "England cricket team",
+    "type": "Cricket team"
+   },
+   {
+    "mid": "/g/11b8tw8qgj",
+    "title": "Cricbuzz",
+    "type": "Website"
+   }
+  ],
+  "at": "2026-11-30T17:07:42Z"
+ },
+ "boxing": {
+  "search": "Boxing",
+  "picked": {
+   "mid": "/m/01cgz",
+   "title": "Boxing",
+   "type": "Sports"
+  },
+  "candidates": [
+   {
+    "mid": "/m/01cgz",
+    "title": "Boxing",
+    "type": "Sports"
+   },
+   {
+    "mid": "/m/025sx7z",
+    "title": "Boxing glove",
+    "type": "Sports equipment"
+   },
+   {
+    "mid": "/g/11h79t_wrt",
+    "title": "Boxing Shoe",
+    "type": "Topic"
+   },
+   {
+    "mid": "/m/0csj7g",
+    "title": "Hand wrap",
+    "type": "Topic"
+   },
+   {
+    "mid": "/g/11trfn72pg",
+    "title": "BoxingBar",
+    "type": "Topic"
+   }
+  ],
+  "at": "2026-11-30T17:07:52Z"
+ },
+ "rugby_union": {
+  "search": "Rugby union",
+  "picked": {
+   "mid": "/m/06br8",
+   "title": "Rugby union",
+   "type": "Sports"
+  },
+  "candidates": [
+   {
+    "mid": "/m/0333v_",
+    "title": "England national rugby union team",
+    "type": "Rugby union team"
+   },
+   {
+    "mid": "/m/06br8",
+    "title": "Rugby union",
+    "type": "Sports"
+   },
+   {
+    "mid": "/m/0148q6",
+    "title": "New Zealand national rugby union team",
+    "type": "Rugby union team"
+   },
+   {
+    "mid": "/m/06brs",
+    "title": "Men's Rugby World Cup",
+    "type": "League"
+   },
+   {
+    "mid": "/m/0210tk",
+    "title": "South Africa national rugby union team",
+    "type": "Rugby union team"
+   }
+  ],
+  "at": "2026-11-30T17:07:59Z"
+ },
+ "snooker": {
+  "search": "Snooker",
+  "picked": {
+   "mid": "/m/06tn4",
+   "title": "Snooker",
+   "type": "Sports"
+  },
+  "candidates": [
+   {
+    "mid": "/m/06tn4",
+    "title": "Snooker",
+    "type": "Sports"
+   },
+   {
+    "mid": "/m/01trn4",
+    "title": "World Snooker Championship",
+    "type": "Topic"
+   },
+   {
+    "mid": "/m/0118mwbv",
+    "title": "Snooker world rankings",
+    "type": "Topic"
+   },
+   {
+    "mid": "/g/11l5v_mrsk",
+    "title": "Wuhan Open",
+    "type": "Snooker"
+   },
+   {
+    "mid": "/m/05bkg5q",
+    "title": "snooker referee",
+    "type": "Profession"
+   }
+  ],
+  "at": "2026-11-30T17:08:12Z"
+ },
+ "super_bowl": {
+  "search": "Super Bowl",
+  "picked": {
+   "mid": "/m/06x5s",
+   "title": "Super Bowl",
+   "type": "Championship"
+  },
+  "candidates": [
+   {
+    "mid": "/m/06x5s",
+    "title": "Super Bowl",
+    "type": "Championship"
+   },
+   {
+    "mid": "/m/0_m0jyr",
+    "title": "Super Bowl halftime",
+    "type": "Topic"
+   },
+   {
+    "mid": "/m/079yv",
+    "title": "Super Bowl XXXVI",
+    "type": "American football game"
+   },
+   {
+    "mid": "/g/11sc3mp56h",
+    "title": "Super Bowl LX",
+    "type": "American football game"
+   },
+   {
+    "mid": "/m/06_xkwc",
+    "title": "Pawn Stars",
+    "type": "American television series"
+   }
+  ],
+  "at": "2026-11-30T17:08:23Z"
+ }
+}
