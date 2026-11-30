@@ -618,6 +618,7 @@ function renderOverview(){
   /* bullets */
   const b=[];
   b.push(`Combined demand (key competitions &amp; football betting) is <b>${sgnPlain(A.vsLY)}</b> against the same ${per==='mtd'?'days':'week'} last year and ${sgnPlain(A.vsPrev)} ${vsPrevLabel(per)}.`);
+  const drv=wowDrivers(rows,A,per); if(drv) b.push(drv.html);
   if(ok.length) b.push(`Strongest topic: <b>${esc(ok[0].label)}</b> ${sgnPlain(ok[0].st.vsLY)}. Weakest: <b>${esc(ok[ok.length-1].label)}</b> ${sgnPlain(ok[ok.length-1].st.vsLY)}.`);
   if(isFinite(fixY)) b.push(`Football fixture popularity scored ${fixA.tot.toFixed(1)} vs ${fixL.tot.toFixed(1)} last year (${sgnPlain(fixY)})${Math.abs(fixY)<10&&A.vsLY<-10?', so the fixture list does not explain the fall in search':fixY<=-10&&A.vsLY<0?', so a weaker fixture list explains part of the fall':fixY>=10&&A.vsLY<0?', so search fell despite a stronger fixture list':''}.`);
   const qs=queriesOf('__all').map(([q])=>({q,...qStats(q,per)})).filter(r=>r.sig!=='insufficient').sort((x,y)=>y.st.vsLY-x.st.vsLY);
@@ -627,7 +628,7 @@ function renderOverview(){
   const head=`<thead><tr><th>Topic</th><th class="num">${vsPrevLabel(per)}</th><th class="num">YOY</th><th class="num">2YOY</th><th>Signal</th></tr></thead>`;
   document.getElementById('ovTopics').innerHTML=head+'<tbody>'+[{label:'Topics (Combined)',st:A,sig:signal({...A,cur:99}),all:1},...rows].map(r=>`<tr${r.all?' class="ours"':''}><td>${esc(r.label)}${r.sig==='low'?' <span class="muted" title="Index under 3: read with care">(low index)</span>':''}</td><td class="num">${chip(r.st.vsPrev)}</td><td class="num">${chip(r.st.vsLY)}</td><td class="num">${chip(r.st.vsLY2)}</td><td>${SIG[r.sig]}</td></tr>`).join('')+'</tbody>';
   /* queries (paged) */
-  OVERVIEW={per,A,rows,brows,ours,mktYoY,oursYoY,fixA,fixL,fixY,qs};
+  OVERVIEW={per,A,rows,brows,ours,mktYoY,oursYoY,fixA,fixL,fixY,qs,drv};
 }
 /* ---------- pagination for long query lists (10 per page) ---------- */
 const PAGE={}, PAGE_SIZE=10;
@@ -667,6 +668,40 @@ function popPeriod(a,b){ /* a,b inclusive ms */
   return {a,b,n:ms.length,tot,wkend,mid,byComp,byDay,pl:(byComp['eng.1']||{n:0}).n,all:[...ms].sort((p,q)=>p.x-q.x),top:[...ms].sort((p,q)=>(q.pop||0)-(p.pop||0))};
 }
 const popStats = a => popPeriod(a, a+WEEK-1);
+/* What drove the move vs the previous week/period: the topics that moved most, tied to the fixtures played in their competitions */
+const TOPIC_COMPS = {football_betting:[], premier_league:['eng.1'], champions_league:['uefa.champions'], europa_league:['uefa.europa'], efl:['eng.2','eng.3','eng.4'], horse_racing:[]};
+function wowDrivers(rows, A, per){
+  if(!A||!isFinite(A.vsPrev)) return null;
+  const [ca,cb] = per==='week' ? [REF.x(LASTW), REF.x(LASTW)+WEEK-1] : mtdRange(); const len=cb-ca+1;
+  const cur=popPeriod(ca,cb), prev=popPeriod(ca-len,cb-len), ly=popPeriod(ca-YEAR,cb-YEAR);
+  const n=(P,cs)=>cs.reduce((t,k)=>t+((P.byComp[k]||{}).n||0),0);
+  const up=A.vsPrev>=0, prevTxt=per==='week'?'the week before':'the period before';
+  const movers=rows.filter(r=>r.st&&isFinite(r.st.vsPrev)&&r.sig!=='insufficient'&&r.sig!=='low'&&(up?r.st.vsPrev>=20:r.st.vsPrev<=-20))
+    .sort((x,y)=>up?y.st.vsPrev-x.st.vsPrev:x.st.vsPrev-y.st.vsPrev).slice(0,3);
+  const idOf=r=>(TOPICS.find(t=>t.term===r.t)||{}).id;
+  const join=a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a[0]||'';
+  const lead=movers.slice(0,2), rest=movers.slice(2);
+  const comps=[...new Set(lead.flatMap(r=>TOPIC_COMPS[idOf(r)]||[]))];
+  const nm=cs=>join(cs.map(k=>LEAGUE[k]||k));
+  /* competitions that played this period but not the one before (a matchweek), or the other way round */
+  const started=comps.filter(k=>n(cur,[k])>0&&n(prev,[k])===0), stopped=comps.filter(k=>n(cur,[k])===0&&n(prev,[k])>0);
+  const intl=['uefa.nations','fifa.worldq.uefa','fifa.friendly'], wasBreak=n(prev,intl)>0&&n(cur,intl)===0, isBreak=n(cur,intl)>0&&n(prev,intl)===0;
+  let why=[];
+  if(started.length) why.push(`${nm(started)} ${started.length>1?'each ':''}played a matchweek (${join(started.map(k=>n(cur,[k])))} fixtures, none ${prevTxt})`);
+  if(stopped.length) why.push(`${nm(stopped)} had no fixtures after ${n(prev,stopped)} ${prevTxt}`);
+  if(wasBreak) why.push(`${prevTxt} was an international break`);
+  if(isBreak) why.push(`this ${per==='week'?'week':'period'} included an international break`);
+  /* is the year-on-year comparison like for like for those competitions? */
+  const lyNote=[]; const same=comps.filter(k=>n(cur,[k])>0&&n(ly,[k])>0), lyOnly=comps.filter(k=>n(cur,[k])===0&&n(ly,[k])>0), nowOnly=comps.filter(k=>n(cur,[k])>0&&n(ly,[k])===0);
+  if(started.length&&same.length) lyNote.push(`The same ${per==='week'?'week':'days'} last year also had ${nm(same)} fixtures, so YOY is like for like`);
+  if(nowOnly.length) lyNote.push(`${nm(nowOnly)} had no fixtures in the same ${per==='week'?'week':'days'} last year, which flatters YOY`);
+  if(lyOnly.length) lyNote.push(`${nm(lyOnly)} played in the same ${per==='week'?'week':'days'} last year but not now, which drags YOY`);
+  if(!lead.length&&!why.length) return null;
+  const leadTxt=lead.length?`, led by ${join(lead.map(r=>`<b>${esc(r.label)}</b> ${sgnPlain(r.st.vsPrev)}`))}`:'';
+  const restTxt=rest.length?` ${join(rest.map(r=>`${esc(r.label)} ${sgnPlain(r.st.vsPrev)}`))} also ${up?'rose':'fell'}.`:'';
+  const whyTxt=why.length?` Why: ${join(why)}.`:'';
+  return {html:`<b>What drove it:</b> ${sgnPlain(A.vsPrev)} ${vsPrevLabel(per)}${leadTxt}.${whyTxt}${restTxt}${lyNote.length?' '+lyNote.join('. ')+'.':''}`};
+}
 const monthRange = (y,m) => [Date.UTC(y,m,1), Date.UTC(y,m+1,1)-1];
 function mtdRange(){ const {y,m}=curMonth(); return [Date.UTC(y,m,1), REF.x(REF.last)+DAY-1]; }
 const popPill = m => `<b style="margin-left:auto;padding-left:10px;white-space:nowrap;font-variant-numeric:tabular-nums">${(m.pop||0).toFixed(2)}</b>`;
@@ -882,6 +917,7 @@ function renderReporting(){
   if(OVERVIEW){ const O=OVERVIEW; const a=REF.x(LASTW), w=isoWeek(a);
     const txt=[`UK betting search demand - weekly flash, Wk ${w.w} ${w.y} (${fmtD(a)} to ${fmtDY(a+6*DAY)})`,'',
       `- Combined Demand - Key Competitions & Football Betting: ${sgnPlain(O.A.vsPrev)} vs previous week, ${sgnPlain(O.A.vsLY)} vs same week last year, ${sgnPlain(O.A.vsLY2)} vs two years ago (${COMB.length} football topics combined).`,
+      ...(O.drv?[`- What drove it: ${O.drv.html.replace(/<[^>]+>/g,'').replace(/^What drove it: /,'')}`]:[]),
       `- Topics vs last year: ${O.rows.map(r=>`${r.label} ${r.sig==='insufficient'?'n/a':sgnPlain(r.st.vsLY)+(r.sig==='low'?' (low index)':'')}`).join(' | ')}.`,
       ...(isFinite(O.fixY)?[`- Fixtures: football fixture popularity ${sgnPlain(O.fixY)} vs last year (score ${O.fixA.tot.toFixed(1)} vs ${O.fixL.tot.toFixed(1)}), ${O.fixA.n} fixtures.`]:[]),
       ...(false&&O.qs.length>1?[`- Queries vs last year: best ${O.qs[0].q} ${sgnPlain(O.qs[0].st.vsLY)}; worst ${O.qs[O.qs.length-1].q} ${sgnPlain(O.qs[O.qs.length-1].st.vsLY)}.`]:[]),
