@@ -164,6 +164,7 @@ i.info:hover::after,i.info:focus::after{content:attr(data-tip);position:absolute
     <div class="card"><h3>What changed<i class="info" data-tip="Written automatically from the numbers on this page for the selected period. Topic-level Google Trends, UK."></i></h3><ul class="bul" id="ovBullets"></ul></div>
   </div>
   <div class="card secgap"><h3>Topics<i class="info" data-tip="Google Trends topic interest, UK. Each topic is compared with its own history on one scale, so read the % changes, not the index levels across rows. Low index = the topic sits under 3 on its own scale that period (common for Champions League and Europa League outside matchweeks), so whole-number rounding makes the % jumpy. Too sparse = Google returned zero days. Brand Demand has moved to Brand Intelligence while the brand set is reviewed."></i></h3><div style="overflow-x:auto"><table id="ovTopics"></table></div></div>
+  <div class="grid g3 secgap" id="ovTopicCharts"></div>
 </section>
 
 <!-- ============ 02 WEEKLY ============ -->
@@ -615,6 +616,12 @@ function renderOverview(){
     {label:'Last year',data:inR(pts('ly')),borderColor:css('--comp'),borderDash:[5,4]}],{daily:true,hl,xmin,xmax,tension:0});
   document.getElementById('ovChartTitle').firstChild.textContent = per==='mtd' ? `Combined Demand - All Topics, daily: ${fmtM(REF.x(A.a))} to date vs last year` : 'Combined Demand - All Topics, daily: last 8 weeks vs last year';
   legend('ovLegend',[['This year, daily',SER[0]],['Same weekdays last year',css('--comp')],...(per==='mtd'?[]:[['Selected week','rgba(235,104,52,.5)']])]);
+  /* one small daily chart per topic, same period and shading as the combined chart */
+  const tc=document.getElementById('ovTopicCharts');
+  tc.innerHTML=rows.map((r,i)=>`<div class="card"><h3>${esc(r.label)}, daily: ${per==='mtd'?fmtM(REF.x(A.a))+' to date':'last 8 weeks'} vs last year</h3><div class="sub" style="margin:-4px 0 6px">${per==='mtd'?'vs previous period':'WOW'} ${chip(r.st.vsPrev)} · YOY ${chip(r.st.vsLY)} · 2YOY ${chip(r.st.vsLY2)}</div><div class="chartbox short"><canvas id="ovTc${i}"></canvas></div><div class="legend" id="ovTcL${i}"></div></div>`).join('');
+  rows.forEach((r,i)=>{ const D=DD[r.t]; const tp=k=>D[k].map((y,j)=>({x:D.x(j),y})).slice(0,D.last+1).filter(p=>isFinite(p.y)&&p.x>=xmin&&p.x<=xmax);
+    lineChart(document.getElementById('ovTc'+i),[{label:'This year',data:tp('ty'),borderColor:SER[0]},{label:'Last year',data:tp('ly'),borderColor:css('--comp'),borderDash:[5,4]}],{daily:true,hl,xmin,xmax,tension:0,labels:false});
+    legend('ovTcL'+i,[['This year',SER[0]],['Same weekdays last year',css('--comp')],...(per==='mtd'?[]:[['Selected week','rgba(235,104,52,.5)']])]); });
   /* bullets */
   const b=[];
   b.push(`Combined demand (all topics) is <b>${sgnPlain(A.vsPrev)}</b> ${vsPrevLabel(per)} and ${sgnPlain(A.vsLY)} against the same ${per==='mtd'?'days':'week'} last year.`);
