@@ -33,7 +33,7 @@
     "type": "Book by Scarlett St Clair"
    }
   ],
-  "at": "2026-11-30T17:05:30Z"
+  "at": "2026-11-30T19:21:34Z"
  },
  "sports_betting": {
   "search": "Sports betting",
@@ -69,7 +69,7 @@
     "type": "Software"
    }
   ],
-  "at": "2026-11-30T17:05:39Z"
+  "at": "2026-11-30T19:21:48Z"
  },
  "odds": {
   "search": "Odds",
@@ -105,7 +105,7 @@
     "type": "Site"
    }
   ],
-  "at": "2026-11-30T17:05:51Z"
+  "at": "2026-11-30T19:21:56Z"
  },
  "sportsbook": {
   "search": "Sportsbook",
@@ -141,7 +141,7 @@
     "type": "Software"
    }
   ],
-  "at": "2026-11-30T17:06:00Z"
+  "at": "2026-11-30T19:22:06Z"
  },
  "horse_racing_betting": {
   "search": "Horse racing betting",
@@ -177,39 +177,13 @@
     "type": "Software"
    }
   ],
-  "at": "2026-11-30T17:06:09Z"
+  "at": "2026-11-30T19:22:13Z"
  },
  "soccer": {
   "search": "Football",
   "picked": null,
-  "candidates": [
-   {
-    "mid": "/m/0fwwkj",
-    "title": "Virginia Tech Hokies football",
-    "type": "Football team"
-   },
-   {
-    "mid": "/m/0xbm",
-    "title": "Arsenal F.C.",
-    "type": "Soccer club"
-   },
-   {
-    "mid": "/m/01_1kk",
-    "title": "Paris Saint-Germain F.C.",
-    "type": "Soccer club"
-   },
-   {
-    "mid": "/m/01zff",
-    "title": "College Football",
-    "type": "Athletic association"
-   },
-   {
-    "mid": "/m/042rlf",
-    "title": "Al Hilal Saudi Club",
-    "type": "Soccer team"
-   }
-  ],
-  "at": "2026-11-30T17:06:15Z"
+  "candidates": [],
+  "at": "2026-11-30T19:22:27Z"
  },
  "world_cup": {
   "search": "FIFA World Cup",
@@ -245,7 +219,7 @@
     "type": "Topic"
    }
   ],
-  "at": "2026-11-30T17:06:24Z"
+  "at": "2026-11-30T19:22:35Z"
  },
  "conference_league": {
   "search": "UEFA Conference League",
@@ -281,7 +255,7 @@
     "type": "Tournament"
    }
   ],
-  "at": "2026-11-30T17:06:34Z"
+  "at": "2026-11-30T19:22:47Z"
  },
  "cheltenham": {
   "search": "Cheltenham Festival",
@@ -317,7 +291,7 @@
     "type": "Topic"
    }
   ],
-  "at": "2026-11-30T17:06:46Z"
+  "at": "2026-11-30T19:22:56Z"
  },
  "grand_national": {
   "search": "Grand National",
@@ -353,7 +327,7 @@
     "type": "Governing body"
    }
   ],
-  "at": "2026-11-30T17:06:56Z"
+  "at": "2026-11-30T19:23:10Z"
  },
  "greyhound_racing": {
   "search": "Greyhound racing",
@@ -389,13 +363,13 @@
     "type": "Company"
    }
   ],
-  "at": "2026-11-30T17:07:03Z"
+  "at": "2026-11-30T19:23:18Z"
  },
  "golf": {
   "search": "Golf",
   "picked": null,
   "candidates": [],
-  "at": "2026-11-30T17:07:12Z"
+  "at": "2026-11-30T19:23:27Z"
  },
  "darts": {
   "search": "Darts",
@@ -431,13 +405,13 @@
     "type": "Topic"
    }
   ],
-  "at": "2026-11-30T17:07:25Z"
+  "at": "2026-11-30T19:23:39Z"
  },
  "tennis": {
   "search": "Tennis",
   "picked": null,
   "candidates": [],
-  "at": "2026-11-30T17:07:35Z"
+  "at": "2026-11-30T19:23:45Z"
  },
  "cricket": {
   "search": "Cricket",
@@ -453,27 +427,27 @@
     "type": "Sports"
    },
    {
-    "mid": "/m/09xqv",
-    "title": "True crickets",
-    "type": "Insect"
-   },
-   {
-    "mid": "/g/1ymzrgft3",
-    "title": "Cricket Wireless",
-    "type": "Topic"
-   },
-   {
     "mid": "/m/038zh6",
     "title": "England cricket team",
     "type": "Cricket team"
    },
    {
-    "mid": "/g/11b8tw8qgj",
-    "title": "Cricbuzz",
-    "type": "Website"
+    "mid": "/m/09dd22",
+    "title": "Cricket Helmet",
+    "type": "Topic"
+   },
+   {
+    "mid": "/m/021q23",
+    "title": "International Cricket Council",
+    "type": "Sports governing body"
+   },
+   {
+    "mid": "/m/024nj1",
+    "title": "India national cricket team",
+    "type": "Cricket team"
    }
   ],
-  "at": "2026-11-30T17:07:42Z"
+  "at": "2026-11-30T19:23:59Z"
  },
  "boxing": {
   "search": "Boxing",
@@ -509,7 +483,7 @@
     "type": "Topic"
    }
   ],
-  "at": "2026-11-30T17:07:52Z"
+  "at": "2026-11-30T19:24:05Z"
  },
  "rugby_union": {
   "search": "Rugby union",
@@ -519,11 +493,6 @@
    "type": "Sports"
   },
   "candidates": [
-   {
-    "mid": "/m/0333v_",
-    "title": "England national rugby union team",
-    "type": "Rugby union team"
-   },
    {
     "mid": "/m/06br8",
     "title": "Rugby union",
@@ -543,9 +512,14 @@
     "mid": "/m/0210tk",
     "title": "South Africa national rugby union team",
     "type": "Rugby union team"
+   },
+   {
+    "mid": "/m/02xhhy",
+    "title": "Australia national rugby union team",
+    "type": "Rugby union team"
    }
   ],
-  "at": "2026-11-30T17:07:59Z"
+  "at": "2026-11-30T19:24:17Z"
  },
  "snooker": {
   "search": "Snooker",
@@ -581,7 +555,7 @@
     "type": "Profession"
    }
   ],
-  "at": "2026-11-30T17:08:12Z"
+  "at": "2026-11-30T19:24:31Z"
  },
  "super_bowl": {
   "search": "Super Bowl",
@@ -597,8 +571,13 @@
     "type": "Championship"
    },
    {
-    "mid": "/m/0_m0jyr",
-    "title": "Super Bowl halftime",
+    "mid": "/m/02896",
+    "title": "Dallas Cowboys",
+    "type": "Football team"
+   },
+   {
+    "mid": "/g/11ybpkg2zl",
+    "title": "Super Bowl 2025",
     "type": "Topic"
    },
    {
@@ -607,16 +586,11 @@
     "type": "American football game"
    },
    {
-    "mid": "/g/11sc3mp56h",
-    "title": "Super Bowl LX",
-    "type": "American football game"
-   },
-   {
-    "mid": "/m/06_xkwc",
-    "title": "Pawn Stars",
-    "type": "American television series"
+    "mid": "/m/0_m0jyr",
+    "title": "Super Bowl Halftime Show",
+    "type": "Topic"
    }
   ],
-  "at": "2026-11-30T17:08:23Z"
+  "at": "2026-11-30T19:24:45Z"
  }
 }
