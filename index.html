@@ -616,12 +616,27 @@ function renderOverview(){
     {label:'Last year',data:inR(pts('ly')),borderColor:css('--comp'),borderDash:[5,4]}],{daily:true,hl,xmin,xmax,tension:0});
   document.getElementById('ovChartTitle').firstChild.textContent = per==='mtd' ? `Combined Demand - All Topics, daily: ${fmtM(REF.x(A.a))} to date vs last year` : 'Combined Demand - All Topics, daily: last 8 weeks vs last year';
   legend('ovLegend',[['This year, daily',SER[0]],['Same weekdays last year',css('--comp')],...(per==='mtd'?[]:[['Selected week','rgba(235,104,52,.5)']])]);
-  /* one small daily chart per topic, same period and shading as the combined chart */
-  const tc=document.getElementById('ovTopicCharts');
-  tc.innerHTML=rows.map((r,i)=>`<div class="card"><h3>${esc(r.label)}, daily: ${per==='mtd'?fmtM(REF.x(A.a))+' to date':'last 8 weeks'} vs last year</h3><div class="sub" style="margin:-4px 0 6px">${per==='mtd'?'vs previous period':'WOW'} ${chip(r.st.vsPrev)} · YOY ${chip(r.st.vsLY)} · 2YOY ${chip(r.st.vsLY2)}</div><div class="chartbox short"><canvas id="ovTc${i}"></canvas></div><div class="legend" id="ovTcL${i}"></div></div>`).join('');
-  rows.forEach((r,i)=>{ const D=DD[r.t]; const tp=k=>D[k].map((y,j)=>({x:D.x(j),y})).slice(0,D.last+1).filter(p=>isFinite(p.y)&&p.x>=xmin&&p.x<=xmax);
-    lineChart(document.getElementById('ovTc'+i),[{label:'This year',data:tp('ty'),borderColor:SER[0]},{label:'Last year',data:tp('ly'),borderColor:css('--comp'),borderDash:[5,4]}],{daily:true,hl,xmin,xmax,tension:0,labels:false});
-    legend('ovTcL'+i,[['This year',SER[0]],['Same weekdays last year',css('--comp')],...(per==='mtd'?[]:[['Selected week','rgba(235,104,52,.5)']])]); });
+  /* one chart per topic, drawn like Google Trends' "compare time periods": the selected week (or month to date),
+     the period before and the same weekdays last year, all from one Google pull on a shared 0-100 scale */
+  const tc=document.getElementById('ovTopicCharts'); const TCOL=[SER[0],'#e34948','#eda100'];
+  const rng=x=>{ const [p,q]=x.split(' '); return [Date.parse(p+'T00:00:00Z'),Date.parse(q+'T00:00:00Z')]; };
+  const rlab=x=>{ const [p,q]=rng(x); return `${fmtD(p)} – ${fmtDY(q)}`; };
+  const names=per==='mtd'?['Month to date','Period before','Same days last year']:['Last week','Previous week','Same week last year'];
+  tc.innerHTML=rows.map((r,i)=>`<div class="card"><h3>${esc(r.label)}</h3><div class="sub" style="margin:-4px 0 6px">${per==='mtd'?'vs period before':'WOW'} ${chip(r.st.vsPrev)} · YOY ${chip(r.st.vsLY)} · 2YOY ${chip(r.st.vsLY2)}</div><div class="chartbox short"><canvas id="ovTc${i}"></canvas></div><div class="legend" id="ovTcL${i}"></div></div>`).join('');
+  rows.forEach((r,i)=>{ const el=document.getElementById('ovTc'+i); const old=Chart.getChart(el); if(old) old.destroy();
+    const c=(CMP[per]||{})[r.t]; let sets, labels, rl;
+    if(c&&c.v&&c.ranges&&c.ranges[0]===`${isoD(REF.x(A.a))} ${isoD(REF.x(A.b))}`){ /* exact Google compare pull */
+      sets=[c.v[0],c.v[1],c.v[2]]; rl=c.ranges.slice(0,3).map(rlab); const s0=rng(c.ranges[0])[0];
+      labels=c.v[0].map((_,k)=>fmtD(s0+k*DAY,{weekday:'short',day:'numeric',month:'short'}));
+    } else { /* fallback: the 120-day daily series */
+      const D=DD[r.t], len=A.b-A.a+1; sets=[D.ty.slice(A.a,A.b+1), D.ty.slice(Math.max(0,A.a-len),A.a), D.ly.slice(A.a,A.b+1)];
+      labels=sets[0].map((_,k)=>fmtD(REF.x(A.a+k),{weekday:'short',day:'numeric',month:'short'}));
+      rl=[[REF.x(A.a),REF.x(A.b)],[REF.x(A.a)-len*DAY,REF.x(A.a)-DAY],[REF.x(A.a)-YEAR,REF.x(A.b)-YEAR]].map(([p,q])=>`${fmtD(p)} – ${fmtDY(q)}`); }
+    new Chart(el,{type:'line',data:{labels,datasets:sets.map((d,k)=>({label:`${names[k]} (${rl[k]})`,data:d,borderColor:TCOL[k],backgroundColor:TCOL[k],borderWidth:k?1.8:2.4,pointRadius:per==='mtd'?0:2.5,tension:0}))},
+      options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},
+        scales:{x:{grid:{display:false},border:{color:css('--axis')},ticks:{maxTicksLimit:per==='mtd'?8:7,maxRotation:0}},y:{beginAtZero:true,max:per==='mtd'?undefined:undefined,grid:{color:css('--grid')},border:{display:false},ticks:{maxTicksLimit:6}}},
+        plugins:{legend:{display:false},fixtures:{show:false},tooltip:{...tip(),callbacks:{title:it=>per==='mtd'?`Day ${it[0].dataIndex+1}`:`Day ${it[0].dataIndex+1} (${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][it[0].dataIndex]})`,label:it=>` ${names[it.datasetIndex]}: ${it.parsed.y}`}}}}});
+    legend('ovTcL'+i,names.map((n,k)=>[`${n} · ${rl[k]}`,TCOL[k]])); });
   /* bullets */
   const b=[];
   b.push(`Combined demand (all topics) is <b>${sgnPlain(A.vsPrev)}</b> ${vsPrevLabel(per)} and ${sgnPlain(A.vsLY)} against the same ${per==='mtd'?'days':'week'} last year.`);
