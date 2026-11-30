@@ -159,7 +159,7 @@ i.info:hover::after,i.info:focus::after{content:attr(data-tip);position:absolute
   </div>
   <div class="tiles two" id="ovTiles"></div>
   <div class="grid g2">
-    <div class="card"><h3 id="ovChartTitle">Combined Demand - Key Competitions &amp; Football Betting, daily<i class="info" data-tip="The five football topics (Football Betting, Premier League, Champions League, Europa League, EFL) combined; Horse Racing is not in this line. Each topic is a Google Trends topic, UK, daily. The % figures on this page come from a separate Google Trends pull of just the compared periods (as on the Google Trends site), so low-volume topics are not rounded away. The chart uses the 120-day daily series: each topic is indexed so its last-year average over the same 120 days = 100, then the five are averaged with equal weight. Lines are simple daily values (no smoothing), as Google Trends shows them. Last year is the same weekdays 364 days earlier. Last completed week shows the last 8 weeks with the selected week shaded; Month to date shows the current month."></i></h3>
+    <div class="card"><h3 id="ovChartTitle">Combined Demand - All Topics, daily<i class="info" data-tip="All six topics (Football Betting, Premier League, Champions League, Europa League, EFL, Horse Racing) combined. Each topic is a Google Trends topic, UK, daily. The % figures on this page come from a separate Google Trends pull of just the compared periods (as on the Google Trends site), so low-volume topics are not rounded away. The chart uses the 120-day daily series: each topic is indexed so its last-year average over the same 120 days = 100, then the six are averaged with equal weight. Lines are simple daily values (no smoothing), as Google Trends shows them. Last year is the same weekdays 364 days earlier. Last completed week shows the last 8 weeks with the selected week shaded; Month to date shows the current month."></i></h3>
       <div class="chartbox"><canvas id="ovChart"></canvas></div><div class="legend" id="ovLegend"></div></div>
     <div class="card"><h3>What changed<i class="info" data-tip="Written automatically from the numbers on this page for the selected period. Topic-level Google Trends, UK."></i></h3><ul class="bul" id="ovBullets"></ul></div>
   </div>
@@ -431,7 +431,7 @@ const ascii = s => String(s).replace(/[–—]/g,'-').replace(/·/g,'|').replace
 const NOW = Date.now(), YEAR = 364*DAY;
 const G = T.groups||{}, Y = T.yoy||{}, CFG = T.config||{}, REL = T.related||{};
 const TOPICS = (CFG.topics||[]).filter(t=>Y[t.term]);
-const COMB = TOPICS.filter(t=>t.in_combined!==false); /* topics in the combined football headline */
+const COMB = TOPICS.filter(t=>t.in_combined!==false); /* topics in the combined headline (all of them unless a topic sets in_combined:false) */
 const BRANDLIST = CFG.brands||[];
 const BLABEL = Object.fromEntries(BRANDLIST.map(b=>[b.term,b.label]));
 const OURS = CFG.our_brands||[];
@@ -601,8 +601,8 @@ function renderOverview(){
   document.getElementById('ovLede').innerHTML = `${per==='mtd'?'Month to date':'Last completed week'}: <b>${esc(perLabel(per))}</b>. Topic-level Google Trends, UK. Compared with the same weekdays last year.`;
   const ok=rows.filter(r=>r.sig!=='insufficient'&&r.sig!=='low').sort((x,y)=>y.st.vsLY-x.st.vsLY);
   document.getElementById('ovTiles').innerHTML=[
-    `<div class="card tile"><div class="lab">Combined Demand - Key Competitions &amp; Football Betting<i class="info" tabindex="0" data-tip="The five football topics (Football Betting, Premier League, Champions League, Europa League, EFL) combined with equal weight; Horse Racing is shown separately in the table (Google Trends topics, UK). Compared with the same weekdays last year.">i</i></div><div class="big ${cls(A.vsLY)}">${sgnPlain(A.vsLY)}</div><div class="sub">vs same period last year · ${COMB.length} football topics</div>
-      <div class="rows"><div><span>${vsPrevLabel(per)}</span>${chip(A.vsPrev)}</div><div><span>2YOY</span>${chip(A.vsLY2)}</div></div></div>`,
+    `<div class="card tile"><div class="lab">Combined Demand - All Topics · ${per==='mtd'?'vs previous period':'WOW'}<i class="info" tabindex="0" data-tip="All ${COMB.length} topics (Football Betting, Premier League, Champions League, Europa League, EFL, Horse Racing) combined with equal weight (Google Trends topics, UK). Headline is week on week (month to date: vs the same number of days before); YOY and 2YOY compare the same weekdays last year and two years ago.">i</i></div><div class="big ${cls(A.vsPrev)}">${sgnPlain(A.vsPrev)}</div><div class="sub">${per==='mtd'?'vs the same number of days before':'vs the week before'} · ${COMB.length} topics</div>
+      <div class="rows"><div><span>YOY</span>${chip(A.vsLY)}</div><div><span>2YOY</span>${chip(A.vsLY2)}</div></div></div>`,
     `<div class="card tile"><div class="lab">Fixture popularity<i class="info" tabindex="0" data-tip="Strength of all football fixtures in the same period, across every competition in the feed (Event Demand has the method and the split by competition). Helps explain whether demand moved because of the fixtures.">i</i></div><div class="big ${cls(fixY)}">${sgnPlain(fixY)}</div><div class="sub">vs same period last year · ${fixA.n} football fixtures (last year ${fixL.n})</div>
       <div class="rows"><div><span>Popularity score</span><span>${fixA.tot.toFixed(1)} <span class="muted">(LY ${fixL.tot.toFixed(1)})</span></span></div></div></div>`].join('');
   /* chart: simple daily values. Last completed week = last 8 weeks with the week shaded; month to date = this month */
@@ -613,11 +613,11 @@ function renderOverview(){
   lineChart(document.getElementById('ovChart'),[
     {label:'This year',data:inR(pts('ty')),borderColor:SER[0]},
     {label:'Last year',data:inR(pts('ly')),borderColor:css('--comp'),borderDash:[5,4]}],{daily:true,hl,xmin,xmax,tension:0});
-  document.getElementById('ovChartTitle').firstChild.textContent = per==='mtd' ? `Combined Demand - Key Competitions & Football Betting, daily: ${fmtM(REF.x(A.a))} to date vs last year` : 'Combined Demand - Key Competitions & Football Betting, daily: last 8 weeks vs last year';
+  document.getElementById('ovChartTitle').firstChild.textContent = per==='mtd' ? `Combined Demand - All Topics, daily: ${fmtM(REF.x(A.a))} to date vs last year` : 'Combined Demand - All Topics, daily: last 8 weeks vs last year';
   legend('ovLegend',[['This year, daily',SER[0]],['Same weekdays last year',css('--comp')],...(per==='mtd'?[]:[['Selected week','rgba(235,104,52,.5)']])]);
   /* bullets */
   const b=[];
-  b.push(`Combined demand (key competitions &amp; football betting) is <b>${sgnPlain(A.vsLY)}</b> against the same ${per==='mtd'?'days':'week'} last year and ${sgnPlain(A.vsPrev)} ${vsPrevLabel(per)}.`);
+  b.push(`Combined demand (all topics) is <b>${sgnPlain(A.vsPrev)}</b> ${vsPrevLabel(per)} and ${sgnPlain(A.vsLY)} against the same ${per==='mtd'?'days':'week'} last year.`);
   const drv=wowDrivers(rows,A,per); if(drv) b.push(drv.html);
   if(ok.length) b.push(`Strongest topic: <b>${esc(ok[0].label)}</b> ${sgnPlain(ok[0].st.vsLY)}. Weakest: <b>${esc(ok[ok.length-1].label)}</b> ${sgnPlain(ok[ok.length-1].st.vsLY)}.`);
   if(isFinite(fixY)) b.push(`Football fixture popularity scored ${fixA.tot.toFixed(1)} vs ${fixL.tot.toFixed(1)} last year (${sgnPlain(fixY)})${Math.abs(fixY)<10&&A.vsLY<-10?', so the fixture list does not explain the fall in search':fixY<=-10&&A.vsLY<0?', so a weaker fixture list explains part of the fall':fixY>=10&&A.vsLY<0?', so search fell despite a stronger fixture list':''}.`);
@@ -626,7 +626,7 @@ function renderOverview(){
   document.getElementById('ovBullets').innerHTML=b.map(x=>`<li>${x}</li>`).join('');
   /* topic table: week-on-week, year-on-year, two-year-on-year */
   const head=`<thead><tr><th>Topic</th><th class="num">${vsPrevLabel(per)}</th><th class="num">YOY</th><th class="num">2YOY</th><th>Signal</th></tr></thead>`;
-  document.getElementById('ovTopics').innerHTML=head+'<tbody>'+[{label:'Topics (Combined)',st:A,sig:signal({...A,cur:99}),all:1},...rows].map(r=>`<tr${r.all?' class="ours"':''}><td>${esc(r.label)}${r.sig==='low'?' <span class="muted" title="Index under 3: read with care">(low index)</span>':''}</td><td class="num">${chip(r.st.vsPrev)}</td><td class="num">${chip(r.st.vsLY)}</td><td class="num">${chip(r.st.vsLY2)}</td><td>${SIG[r.sig]}</td></tr>`).join('')+'</tbody>';
+  document.getElementById('ovTopics').innerHTML=head+'<tbody>'+[{label:'All Topics (Combined)',st:A,sig:signal({...A,cur:99}),all:1},...rows].map(r=>`<tr${r.all?' class="ours"':''}><td>${esc(r.label)}${r.sig==='low'?' <span class="muted" title="Index under 3: read with care">(low index)</span>':''}</td><td class="num">${chip(r.st.vsPrev)}</td><td class="num">${chip(r.st.vsLY)}</td><td class="num">${chip(r.st.vsLY2)}</td><td>${SIG[r.sig]}</td></tr>`).join('')+'</tbody>';
   /* queries (paged) */
   OVERVIEW={per,A,rows,brows,ours,mktYoY,oursYoY,fixA,fixL,fixY,qs,drv};
 }
@@ -725,7 +725,7 @@ function renderWeekly(){
   const name=term==='__all'?'All Topics (Combined)':label(term);
   const fc=popStats(a), fl=popStats(a-YEAR), fp=popStats(a-WEEK);
   document.getElementById('wkTiles').innerHTML=[
-    `<div class="card tile"><div class="lab">${esc(name)} · week on week</div><div class="big ${cls(st.vsPrev)}">${sgnPlain(st.vsPrev)}</div><div class="sub">${esc(weekText(a))} vs the week before</div></div>`,
+    `<div class="card tile"><div class="lab">${esc(name)} · WOW</div><div class="big ${cls(st.vsPrev)}">${sgnPlain(st.vsPrev)}</div><div class="sub">${esc(weekText(a))} vs the week before</div></div>`,
     `<div class="card tile"><div class="lab">YOY</div><div class="big ${cls(st.vsLY)}">${sgnPlain(st.vsLY)}</div><div class="sub">vs same week last year ${sig==='insufficient'?'(too sparse)':''}</div></div>`,
     `<div class="card tile"><div class="lab">2YOY</div><div class="big ${cls(st.vsLY2)}">${sgnPlain(st.vsLY2)}</div><div class="sub">same weekdays, 728 days earlier</div></div>`,
     `<div class="card tile"><div class="lab">Fixture popularity</div><div class="big ${cls(pct(fc.tot,fl.tot))}">${fl.n?sgnPlain(pct(fc.tot,fl.tot)):'n/a'}</div><div class="sub">score ${fc.tot.toFixed(1)} vs ${fl.tot.toFixed(1)} last year · ${fc.n} fixtures</div><div class="rows"><div><span>vs previous week</span>${chip(pct(fc.tot,fp.tot))}</div></div></div>`].join('');
@@ -916,7 +916,7 @@ function renderReporting(){
   document.querySelectorAll('#ovPeriod button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===prev));
   if(OVERVIEW){ const O=OVERVIEW; const a=REF.x(LASTW), w=isoWeek(a);
     const txt=[`UK betting search demand - weekly flash, Wk ${w.w} ${w.y} (${fmtD(a)} to ${fmtDY(a+6*DAY)})`,'',
-      `- Combined Demand - Key Competitions & Football Betting: ${sgnPlain(O.A.vsPrev)} vs previous week, ${sgnPlain(O.A.vsLY)} vs same week last year, ${sgnPlain(O.A.vsLY2)} vs two years ago (${COMB.length} football topics combined).`,
+      `- Combined Demand - All Topics: ${sgnPlain(O.A.vsPrev)} WOW, ${sgnPlain(O.A.vsLY)} YOY, ${sgnPlain(O.A.vsLY2)} 2YOY (${COMB.length} topics combined).`,
       ...(O.drv?[`- What drove it: ${O.drv.html.replace(/<[^>]+>/g,'').replace(/^What drove it: /,'')}`]:[]),
       `- Topics vs last year: ${O.rows.map(r=>`${r.label} ${r.sig==='insufficient'?'n/a':sgnPlain(r.st.vsLY)+(r.sig==='low'?' (low index)':'')}`).join(' | ')}.`,
       ...(isFinite(O.fixY)?[`- Fixtures: football fixture popularity ${sgnPlain(O.fixY)} vs last year (score ${O.fixA.tot.toFixed(1)} vs ${O.fixL.tot.toFixed(1)}), ${O.fixA.n} fixtures.`]:[]),

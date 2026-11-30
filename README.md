@@ -25,7 +25,7 @@ A normal refresh takes 15 to 30 minutes because it waits between Google requests
 
 | Tab | What it answers |
 |---|---|
-| 01 Overview | UKI Sports Betting Search Demand: the five football topics combined (week on week, year on year, two years on); one football fixture popularity figure; daily chart (last 8 weeks, or month to date); topic table including Horse Racing. Toggle: last completed week or month to date. Supporting query detail lives in Weekly and Monthly |
+| 01 Overview | UKI Sports Betting Search Demand: all six topics combined, Horse Racing included (WOW headline, then YOY and 2YOY); one football fixture popularity figure; daily chart (last 8 weeks, or month to date); topic table including Horse Racing. Toggle: last completed week or month to date. Supporting query detail lives in Weekly and Monthly |
 | 02 Weekly Analysis | Any completed Monday–Sunday week by topic: week on week, year on year, two years on; day by day vs last year; all queries in the topic for that week (10 per page); fixture popularity and the full fixture list |
 | 03 Monthly Analysis | 24-month monthly average per topic (latest bar is month to date), daily month to date vs last year, and the queries in the topic |
 | 04 Event Demand | Fixture popularity score by day and competition, weekly or monthly, vs the previous period and last year; most popular fixtures; other key events |
@@ -48,7 +48,7 @@ Charts show simple daily values, as Google Trends does, not 7-day averages.
 | Champions League | UEFA Champions League | champions league odds / predictions / betting |
 | Europa League | UEFA Europa League | europa league odds / predictions |
 | EFL | English Football League | championship odds, championship predictions, league one predictions |
-| Horse Racing | Horse racing (Sports) | none yet. Shown on its own; not part of the combined football headline (`in_combined: false`) |
+| Horse Racing | Horse racing (Sports) | none yet. Part of the combined headline (add `in_combined: false` to a topic to leave it out) |
 
 **Brands** (the 11 operators): Bet365, William Hill, Paddy Power, Ladbrokes, Sky Bet, Coral, Betfred, Betfair, Betway, Unibet, Midnite. Our brands: Paddy Power, Betfair, Sky Bet. They are put on one scale through three Google Trends requests that all include Bet365.
 
