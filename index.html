@@ -539,13 +539,21 @@ function cmpStats(D, per, a, b){
   return {cur,prev,ly:100,ly2,zeros:0,vsPrev:pct(cur,prev),vsLY:pct(cur,100),vsLY2:pct(cur,ly2),precise:true};
 }
 /* period stats for any daily series: last completed week, or month to date */
+/* MOM: same day numbers last month (1-25 Nov vs 1-25 Oct; a full month vs the whole previous month) */
+function momRange(D, y, m, ms){ const mtd = ms.b===D.last && new Date(D.x(D.last)+DAY).getUTCDate()!==1; const days=ms.b-ms.a+1;
+  const pmLen=new Date(Date.UTC(y,m,0)).getUTCDate(), pa=ms.a-pmLen, pb=pa+(mtd?Math.min(days,pmLen):pmLen)-1; return {pa,pb,mtd,prev: pa>=0 ? avgRange(D.ty,pa,pb) : NaN}; }
+function momOf(D, y, m, ms){ if(D.agg){ /* combined: each topic's MOM ratio, rebased like the YOY figures */
+    const r=(D.list||COMB).map(t=>{ const d=DD[t.term]; const s2=d&&monthStats(d,y,m,d.last); if(!s2) return null; const q=momRange(d,y,m,s2); return q.prev>0? s2.cur/q.prev : null; });
+    const ok=r.filter(x=>x!=null); const q=momRange(D,y,m,ms); return {...q, vs: ok.length===r.length ? (mean(ok)-1)*100 : pct(ms.cur,q.prev)}; }
+  const q=momRange(D,y,m,ms); return {...q, vs:pct(ms.cur,q.prev)}; }
 function curMonth(){ const d=new Date(REF.x(REF.last)); return {y:d.getUTCFullYear(), m:d.getUTCMonth()}; }
 function periodStats(D, per, s){
   if(!D) return null;
   if(per==='mtd'){ const {y,m}=curMonth(); const ms=monthStats(D,y,m,D.last); if(!ms) return null; const days=ms.b-ms.a+1;
     const prev = ms.a-days>=0 ? avgRange(D.ty,ms.a-days,ms.a-1) : NaN; const zeros=D.ty.slice(ms.a,ms.b+1).concat(D.ly.slice(ms.a,ms.b+1)).filter(v=>v===0).length;
     const base={cur:ms.cur, ly:ms.ly, ly2:ms.ly2, vsLY:ms.vsLY, vsLY2:ms.vsLY2, vsPrev:pct(ms.cur,prev), vsPrev4:NaN, zeros:zeros>days/3?2:0, a:ms.a, b:ms.b};
-    const c=cmpStats(D,'mtd',ms.a,ms.b); return c? {...base, ...c, zeros:c.zeros>days/3?2:0} : base; }
+    const c=cmpStats(D,'mtd',ms.a,ms.b); const mo=momOf(D,y,m,ms); const out=c? {...base, ...c, zeros:c.zeros>days/3?2:0} : base;
+    return {...out, vsPrev:mo.vs, pa:mo.pa, pb:mo.pb}; }
   const a=s??LASTW; const st=weekStats(D, a); const c=cmpStats(D,'week',a,a+6); return {...st, ...(c||{}), a, b:a+6};
 }
 const tsignal = st => { if(!st||!isFinite(st.cur)||st.zeros>=2||!isFinite(st.vsLY)) return 'insufficient'; if(st.cur<3) return 'low'; return st.vsLY>=15?'above':st.vsLY<=-15?'below':'normal'; }; /* topics: low index values are still shown, flagged */
@@ -567,8 +575,8 @@ function qStats(q, per, s){
   return {st:daily||w||{}, sig:'insufficient', src:'none'};
 }
 const WKPILL = '<span class="pill" title="Daily data for this query is too sparse, so this uses the Google Trends weekly series (Sunday-Saturday week, one day earlier than the Monday-Sunday week)">weekly</span>';
-const perLabel = per => { if(per==='mtd'){ const {y,m}=curMonth(); return `${fmtD(Date.UTC(y,m,1),{day:'numeric',month:'short'})} – ${fmtDY(REF.x(REF.last))} (month to date)`; } return weekText(REF.x(LASTW)); };
-const vsPrevLabel = per => per==='mtd' ? 'vs previous period' : 'vs previous week';
+const perLabel = per => { if(per==='mtd'){ const {y,m}=curMonth(); const full=new Date(REF.x(REF.last)+DAY).getUTCDate()===1; return `${fmtD(Date.UTC(y,m,1),{day:'numeric',month:'short'})} – ${fmtDY(REF.x(REF.last))} (${full?'full month: the new month starts once its first day is complete':'month to date'})`; } return weekText(REF.x(LASTW)); };
+const vsPrevLabel = per => per==='mtd' ? 'MOM' : 'WOW';
 
 /* brands on one scale (weekly, five years) */
 const BRAND_GIDS = Object.entries(CFG.groups||{}).filter(([gid,g])=>g.family==='brand'&&G[gid]).map(([gid])=>gid);
@@ -591,7 +599,7 @@ function renderOverview(){
   document.getElementById('ovLede').innerHTML = `${per==='mtd'?'Month to date':'Last completed week'}: <b>${esc(perLabel(per))}</b>. Topic-level Google Trends, UK. Compared with the same weekdays last year.`;
   const ok=rows.filter(r=>r.sig!=='insufficient'&&r.sig!=='low').sort((x,y)=>y.st.vsLY-x.st.vsLY);
   document.getElementById('ovTiles').innerHTML=[
-    `<div class="card tile"><div class="lab">Combined Demand - ${HEADNAME} · ${per==='mtd'?'vs previous period':'WOW'}<i class="info" tabindex="0" data-tip="${COMB.length} headline topics (${esc(COMB.map(t=>t.label).join(', '))}) combined with equal weight (Google Trends topics, UK). Headline is week on week (month to date: vs the same number of days before); YOY and 2YOY compare the same weekdays last year and two years ago.">i</i></div><div class="big ${cls(A.vsPrev)}">${sgnPlain(A.vsPrev)}</div><div class="sub">${per==='mtd'?'vs the same number of days before':'vs the week before'} · ${COMB.length} topics</div>
+    `<div class="card tile"><div class="lab">Combined Demand - ${HEADNAME} · ${per==='mtd'?'MOM':'WOW'}<i class="info" tabindex="0" data-tip="${COMB.length} headline topics (${esc(COMB.map(t=>t.label).join(', '))}) combined with equal weight (Google Trends topics, UK). Headline is week on week (month to date: MOM, the same day numbers last month, as on Monthly Analysis); YOY and 2YOY compare the same weekdays last year and two years ago.">i</i></div><div class="big ${cls(A.vsPrev)}">${sgnPlain(A.vsPrev)}</div><div class="sub">${per==='mtd'?`vs ${fmtD(REF.x(A.pa))} – ${fmtD(REF.x(A.pb))}`:'vs the week before'} · ${COMB.length} topics</div>
       <div class="rows"><div><span>YOY</span>${chip(A.vsLY)}</div><div><span>2YOY</span>${chip(A.vsLY2)}</div></div></div>`,
     `<div class="card tile"><div class="lab">Fixture popularity<i class="info" tabindex="0" data-tip="Strength of all football fixtures in the same period, across every competition in the feed (Event Demand has the method and the split by competition). Helps explain whether demand moved because of the fixtures.">i</i></div><div class="big ${cls(fixY)}">${sgnPlain(fixY)}</div><div class="sub">vs same period last year · ${fixA.n} football fixtures (last year ${fixL.n})</div>
       <div class="rows"><div><span>Popularity score</span><span>${fixA.tot.toFixed(1)} <span class="muted">(LY ${fixL.tot.toFixed(1)})</span></span></div></div></div>`].join('');
@@ -639,7 +647,7 @@ function paged(id, headHtml, rowHtml, key){
   pg.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{ PAGE[id].p=+btn.dataset.p; paged(id, headHtml, rowHtml, key); });
 }
 function queryTable(id, list, per, grouped, s){
-  const head=`<thead><tr><th>Query</th><th class="num">${per==='mtd'?'vs previous period':'vs previous week'}</th><th class="num">YOY</th><th class="num">2YOY</th><th>Signal</th></tr></thead>`;
+  const head=`<thead><tr><th>Query</th><th class="num">${per==='mtd'?'MOM':'WOW'}</th><th class="num">YOY</th><th class="num">2YOY</th><th>Signal</th></tr></thead>`;
   const rows=list.map(([q,tl])=>({q,tl,...qStats(q,per,s)}));
   rows.sort((x,y)=>(x.sig==='insufficient')-(y.sig==='insufficient') || (y.st.vsLY||-1e9)-(x.st.vsLY||-1e9));
   const na=r=>r.sig==='insufficient';
@@ -768,17 +776,17 @@ function topicWeekly(term){ if(isAgg(term)){ const ss=(listOf(term)||[]).map(t=>
 function renderMonthly(){
   if(!MONTHS.length) return;
   const term=moTopic.value, D=DOF(term), [y,m]=moMonth.value.split('-').map(Number); const ms=monthStats(D,y,m,D.last); const name=aggName(term);
-  const mtd = ms && ms.b===D.last && new Date(D.x(D.last)+DAY).getUTCDate()!==1;
-  const days=ms?ms.b-ms.a+1:0;
-  /* MOM: same day numbers last month (e.g. 1-25 Nov vs 1-25 Oct; a full month vs the whole previous month) */
-  const pmLen=new Date(Date.UTC(y,m,0)).getUTCDate(), pa=ms?ms.a-pmLen:-1, pb=ms?pa+(mtd?Math.min(days,pmLen):pmLen)-1:-1;
-  const prev = ms&&pa>=0 ? avgRange(D.ty,pa,pb) : NaN;
+  const cm=curMonth(), isCur = ms && y===cm.y && m===cm.m;
+  /* the current (or just finished) month uses exactly the same figures as Overview > Month to date */
+  const P = isCur ? periodStats(D,'mtd') : null;
+  const mo = ms ? momOf(D,y,m,ms) : {}; const mtd=mo.mtd, pa=mo.pa, pb=mo.pb, prev=mo.prev;
+  const vLY = P? P.vsLY : ms&&ms.vsLY, vLY2 = P? P.vsLY2 : ms&&ms.vsLY2, vMOM = P? P.vsPrev : mo.vs;
   const W=topicWeekly(term); const mon=W?monthlyAvg(W):[];
   const thisM=mon.find(r=>r.y===y&&r.m===m), lyM=mon.find(r=>r.y===y-1&&r.m===m);
   document.getElementById('moTiles').innerHTML=ms?[
-    `<div class="card tile"><div class="lab">${esc(name)} · ${fmtM(Date.UTC(y,m,1))}${mtd?' to date':''}</div><div class="big ${cls(ms.vsLY)}">${sgnPlain(ms.vsLY)}</div><div class="sub">vs same days last year (${fmtD(D.x(ms.a))} – ${fmtD(D.x(ms.b))})</div></div>`,
-    `<div class="card tile"><div class="lab">2YOY</div><div class="big ${cls(ms.vsLY2)}">${sgnPlain(ms.vsLY2)}</div><div class="sub">same weekdays</div></div>`,
-    `<div class="card tile"><div class="lab">MOM</div><div class="big ${cls(pct(ms.cur,prev))}">${isFinite(prev)?sgnPlain(pct(ms.cur,prev)):'n/a'}</div><div class="sub">${isFinite(prev)?`vs ${fmtD(D.x(pa))} – ${fmtD(D.x(pb))}`:'previous month not in daily data'}</div></div>`].join(''):'<div class="card empty">Month not covered by daily data.</div>';
+    `<div class="card tile"><div class="lab">${esc(name)} · ${fmtM(Date.UTC(y,m,1))}${mtd?' to date':''}</div><div class="big ${cls(vLY)}">${sgnPlain(vLY)}</div><div class="sub">YOY vs same days last year (${fmtD(D.x(ms.a))} – ${fmtD(D.x(ms.b))})</div></div>`,
+    `<div class="card tile"><div class="lab">2YOY</div><div class="big ${cls(vLY2)}">${sgnPlain(vLY2)}</div><div class="sub">same weekdays</div></div>`,
+    `<div class="card tile"><div class="lab">MOM</div><div class="big ${cls(vMOM)}">${isFinite(prev)?sgnPlain(vMOM):'n/a'}</div><div class="sub">${isFinite(prev)?`vs ${fmtD(D.x(pa))} – ${fmtD(D.x(pb))}`:'previous month not in daily data'}</div></div>`].join(''):'<div class="card empty">Month not covered by daily data.</div>';
   const last24=mon.slice(-25);
   barChart(document.getElementById('moLong'), last24.map(r=>fmtD(Date.UTC(r.y,r.m,1),{month:'short',year:'2-digit'})+(r.partial?' (MTD)':'')), [
     {label:'Monthly average',data:last24.map(r=>r.v),backgroundColor:last24.map(r=>r.partial?css('--s2'):(r.y===y&&r.m===m?css('--s1'):'rgba(42,120,214,.55)')),borderRadius:3}]);

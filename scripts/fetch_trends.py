@@ -59,6 +59,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 CONFIG = ROOT / "config.json"
 TRENDS_JSON = DATA / "trends.json"
+TOPIC_IDS = DATA / "topic_ids.json"
 STATUS_JSON = DATA / "status.json"
 FIXTURES_JSON = DATA / "fixtures.json"
 MATCHES_JSON = DATA / "matches.json"
@@ -489,6 +490,9 @@ def resolve_topics(config: dict, provs: list) -> bool:
         if pick and pick.get("mid"):
             t["term"] = pick["mid"]
             t["trends_name"] = f"{pick.get('title')} (Google Trends topic: {pick.get('type')})"
+            ids = load_json(TOPIC_IDS, {})
+            ids[t["id"]] = {"term": t["term"], "trends_name": t["trends_name"]}
+            TOPIC_IDS.write_text(json.dumps(ids, indent=1, ensure_ascii=False))
             changed = True
             log(f"  topic {t['id']}: {pick.get('title')} · {pick.get('type')} = {pick['mid']}")
         else:
@@ -500,9 +504,18 @@ def resolve_topics(config: dict, provs: list) -> bool:
         if t.get("term") and t in missing_groups + todo and gid not in config["groups"]:
             config["groups"][gid] = {"family": "topic", "topic": t["id"], "terms": [t["term"]], "time": "today 5-y", "ttl_hours": 144}
             changed = True
-    if changed:
-        CONFIG.write_text(json.dumps(config, indent=2, ensure_ascii=False) + "\n")
-    return changed
+    return changed  # config.json is never rewritten by the refresh; resolved IDs live in data/topic_ids.json
+
+
+def apply_topic_ids(config: dict) -> None:
+    """Fill in topic IDs found by earlier runs (data/topic_ids.json) and give every topic its 5-year group, in memory only."""
+    ids = load_json(TOPIC_IDS, {})
+    for t in config.get("topics", []):
+        if not t.get("term") and t["id"] in ids:
+            t.update(ids[t["id"]])
+        gid = "topic_" + t["id"]
+        if t.get("term") and gid not in config["groups"] and not any(g.get("topic") == t["id"] for g in config["groups"].values()):
+            config["groups"][gid] = {"family": "topic", "topic": t["id"], "terms": [t["term"]], "time": "today 5-y", "ttl_hours": 144}
 
 
 def main() -> int:
@@ -513,6 +526,7 @@ def main() -> int:
     args = ap.parse_args()
 
     config = json.loads(CONFIG.read_text())
+    apply_topic_ids(config)
     if config.get("geo") != "GB":
         log("config.json geo must be GB (United Kingdom); this dashboard is UK-only")
         return 2

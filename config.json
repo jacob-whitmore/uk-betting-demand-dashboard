@@ -277,7 +277,6 @@
       "queries": [],
       "related_queries": [],
       "type": "Sport",
-      "in_combined": false,
       "trends_name": "Darts (Google Trends topic: Sports)"
     },
     {
@@ -306,7 +305,6 @@
       "queries": [],
       "related_queries": [],
       "type": "Sport",
-      "in_combined": false,
       "trends_name": "Cricket (Google Trends topic: Sports)"
     },
     {
@@ -321,7 +319,6 @@
       "queries": [],
       "related_queries": [],
       "type": "Sport",
-      "in_combined": false,
       "trends_name": "Boxing (Google Trends topic: Sports)"
     },
     {
@@ -336,7 +333,6 @@
       "queries": [],
       "related_queries": [],
       "type": "Sport",
-      "in_combined": false,
       "trends_name": "Rugby union (Google Trends topic: Sports)"
     },
     {
@@ -351,7 +347,6 @@
       "queries": [],
       "related_queries": [],
       "type": "Sport",
-      "in_combined": false,
       "trends_name": "Snooker (Google Trends topic: Sports)"
     },
     {
@@ -365,7 +360,6 @@
       "category": "other_sports",
       "queries": [],
       "related_queries": [],
-      "in_combined": false,
       "trends_name": "Super Bowl (Google Trends topic: Championship)"
     }
   ],
