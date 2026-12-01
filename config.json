@@ -30,7 +30,7 @@
         "bet builder",
         "betting tips"
       ],
-      "category": "betting"
+      "category": "football"
     },
     {
       "id": "premier_league",
@@ -163,7 +163,7 @@
         "Horse racing betting",
         "Horse race betting"
       ],
-      "category": "betting",
+      "category": "racing",
       "queries": [],
       "related_queries": [],
       "trends_name": "Betting on horse racing (Google Trends topic: Topic)"
@@ -1049,7 +1049,7 @@
   },
   "brand_intelligence": false,
   "topic_categories": {
-    "betting": "Betting",
+    "betting": "General Betting",
     "football": "Football",
     "racing": "Racing",
     "other_sports": "Other sports"
