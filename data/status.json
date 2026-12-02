@@ -319,9 +319,9 @@
  },
  "fixtures:espn": {
   "error": null,
-  "ok_at": "2026-12-02T00:19:30Z",
+  "ok_at": "2026-12-02T07:04:37Z",
   "source": "espn scoreboard",
-  "tried_at": "2026-12-02T00:19:30Z"
+  "tried_at": "2026-12-02T07:04:37Z"
  },
  "q_acca": {
   "error": null,
@@ -390,10 +390,10 @@
   "tried_at": "2026-12-02T00:22:37Z"
  },
  "q_football_odds": {
-  "error": "google: blocked (HTTP 429)",
-  "ok_at": "2026-11-25T11:43:16Z",
+  "error": null,
+  "ok_at": "2026-12-02T07:06:00Z",
   "source": "google",
-  "tried_at": "2026-12-02T00:24:17Z"
+  "tried_at": "2026-12-02T07:04:37Z"
  },
  "q_football_tips": {
   "error": null,
@@ -972,10 +972,10 @@
   "tried_at": "2026-12-02T00:59:55Z"
  },
  "yoy:football tips": {
-  "error": "google: blocked (HTTP 429)",
-  "ok_at": "2026-12-01T03:40:46Z",
+  "error": null,
+  "ok_at": "2026-12-02T07:06:25Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:00:15Z"
+  "tried_at": "2026-12-02T07:06:13Z"
  },
  "yoy:ladbrokes": {
   "error": null,
