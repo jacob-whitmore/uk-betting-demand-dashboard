@@ -19,309 +19,309 @@
  },
  "cmp:mtd:/g/11fhwkqkj7": {
   "error": null,
-  "ok_at": "2026-12-02T01:36:57Z",
+  "ok_at": "2026-12-03T08:13:14Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:36:46Z"
+  "tried_at": "2026-12-03T08:13:08Z"
  },
  "cmp:mtd:/g/11hcszkj6v": {
   "error": null,
-  "ok_at": "2026-12-02T01:34:55Z",
+  "ok_at": "2026-12-03T08:00:08Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:34:43Z"
+  "tried_at": "2026-12-03T07:59:56Z"
  },
  "cmp:mtd:/g/11qh69rh9d": {
   "error": null,
-  "ok_at": "2026-12-02T01:26:37Z",
+  "ok_at": "2026-12-03T06:57:09Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:26:31Z"
+  "tried_at": "2026-12-03T06:56:56Z"
  },
  "cmp:mtd:/m/017465": {
   "error": null,
-  "ok_at": "2026-12-02T01:33:22Z",
+  "ok_at": "2026-12-03T07:57:41Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:33:08Z"
+  "tried_at": "2026-12-03T07:50:15Z"
  },
  "cmp:mtd:/m/01cgz": {
   "error": null,
-  "ok_at": "2026-12-02T01:42:23Z",
+  "ok_at": "2026-12-03T08:39:31Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:42:17Z"
+  "tried_at": "2026-12-03T08:38:08Z"
  },
  "cmp:mtd:/m/01hcn8": {
   "error": null,
-  "ok_at": "2026-12-02T01:29:19Z",
+  "ok_at": "2026-12-03T07:23:44Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:29:11Z"
+  "tried_at": "2026-12-03T07:20:25Z"
  },
  "cmp:mtd:/m/01hrtp": {
   "error": null,
-  "ok_at": "2026-12-02T01:28:39Z",
+  "ok_at": "2026-12-03T07:16:34Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:28:26Z"
+  "tried_at": "2026-12-03T07:15:23Z"
  },
  "cmp:mtd:/m/023hb6": {
   "error": null,
-  "ok_at": "2026-12-02T01:40:22Z",
+  "ok_at": "2026-12-03T08:25:56Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:40:14Z"
+  "tried_at": "2026-12-03T08:24:30Z"
  },
  "cmp:mtd:/m/02_tc": {
   "error": null,
-  "ok_at": "2026-12-02T01:27:21Z",
+  "ok_at": "2026-12-03T06:59:00Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:27:11Z"
+  "tried_at": "2026-12-03T06:58:50Z"
  },
  "cmp:mtd:/m/02vx4": {
   "error": null,
-  "ok_at": "2026-12-02T01:35:38Z",
+  "ok_at": "2026-12-03T08:09:24Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:35:24Z"
+  "tried_at": "2026-12-03T08:08:01Z"
  },
  "cmp:mtd:/m/030q7": {
   "error": null,
-  "ok_at": "2026-12-02T01:36:15Z",
+  "ok_at": "2026-12-03T08:11:14Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:36:04Z"
+  "tried_at": "2026-12-03T08:09:52Z"
  },
  "cmp:mtd:/m/034dj": {
   "error": null,
-  "ok_at": "2026-12-02T01:31:52Z",
+  "ok_at": "2026-12-03T07:40:27Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:31:43Z"
+  "tried_at": "2026-12-03T07:36:39Z"
  },
  "cmp:mtd:/m/037hz": {
   "error": null,
-  "ok_at": "2026-12-02T01:39:42Z",
+  "ok_at": "2026-12-03T08:20:21Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:39:28Z"
+  "tried_at": "2026-12-03T08:20:13Z"
  },
  "cmp:mtd:/m/04t39d": {
-  "error": null,
+  "error": "google: blocked (HTTP 429)",
   "ok_at": "2026-12-02T01:32:35Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:32:26Z"
+  "tried_at": "2026-12-03T07:41:03Z"
  },
  "cmp:mtd:/m/054hmb": {
   "error": null,
-  "ok_at": "2026-12-02T01:37:36Z",
+  "ok_at": "2026-12-03T08:13:47Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:37:26Z"
+  "tried_at": "2026-12-03T08:13:39Z"
  },
  "cmp:mtd:/m/06br8": {
   "error": null,
-  "ok_at": "2026-12-02T01:42:58Z",
+  "ok_at": "2026-12-03T08:42:15Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:42:51Z"
+  "tried_at": "2026-12-03T08:41:03Z"
  },
  "cmp:mtd:/m/06jcdc": {
   "error": null,
-  "ok_at": "2026-12-02T01:34:14Z",
+  "ok_at": "2026-12-03T07:59:32Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:34:01Z"
+  "tried_at": "2026-12-03T07:59:21Z"
  },
  "cmp:mtd:/m/06tn4": {
   "error": null,
-  "ok_at": "2026-12-02T01:43:40Z",
+  "ok_at": "2026-12-03T08:43:56Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:43:30Z"
+  "tried_at": "2026-12-03T08:43:47Z"
  },
  "cmp:mtd:/m/06x5s": {
   "error": null,
-  "ok_at": "2026-12-02T01:44:31Z",
+  "ok_at": "2026-12-03T08:49:09Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:44:17Z"
+  "tried_at": "2026-12-03T08:45:31Z"
  },
  "cmp:mtd:/m/07bs0": {
   "error": null,
-  "ok_at": "2026-12-02T01:41:08Z",
+  "ok_at": "2026-12-03T08:34:23Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:40:56Z"
+  "tried_at": "2026-12-03T08:26:26Z"
  },
  "cmp:mtd:/m/09ptb": {
   "error": null,
-  "ok_at": "2026-12-02T01:38:53Z",
+  "ok_at": "2026-12-03T08:19:39Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:38:46Z"
+  "tried_at": "2026-12-03T08:19:26Z"
  },
  "cmp:mtd:/m/09xp_": {
   "error": null,
-  "ok_at": "2026-12-02T01:41:51Z",
+  "ok_at": "2026-12-03T08:36:17Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:41:41Z"
+  "tried_at": "2026-12-03T08:36:05Z"
  },
  "cmp:mtd:/m/0c1q0": {
   "error": null,
-  "ok_at": "2026-12-02T01:27:58Z",
+  "ok_at": "2026-12-03T07:07:12Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:27:50Z"
+  "tried_at": "2026-12-03T07:07:02Z"
  },
  "cmp:mtd:/m/0jx_4": {
   "error": null,
-  "ok_at": "2026-12-02T01:38:15Z",
+  "ok_at": "2026-12-03T08:17:47Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:38:06Z"
+  "tried_at": "2026-12-03T08:17:39Z"
  },
  "cmp:mtd:/m/0jxxt": {
   "error": null,
-  "ok_at": "2026-12-02T01:30:04Z",
+  "ok_at": "2026-12-03T07:28:46Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:29:55Z"
+  "tried_at": "2026-12-03T07:25:21Z"
  },
  "cmp:week:/g/11fhwkqkj7": {
   "error": null,
-  "ok_at": "2026-12-02T01:36:33Z",
+  "ok_at": "2026-12-03T08:12:56Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:36:25Z"
+  "tried_at": "2026-12-03T08:11:27Z"
  },
  "cmp:week:/g/11hcszkj6v": {
   "error": null,
-  "ok_at": "2026-12-02T01:34:32Z",
+  "ok_at": "2026-12-03T07:59:49Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:34:25Z"
+  "tried_at": "2026-12-03T07:59:39Z"
  },
  "cmp:week:/g/11qh69rh9d": {
   "error": null,
-  "ok_at": "2026-12-02T01:26:17Z",
+  "ok_at": "2026-12-03T06:56:46Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:24:58Z"
+  "tried_at": "2026-12-03T06:53:24Z"
  },
  "cmp:week:/m/017465": {
   "error": null,
-  "ok_at": "2026-12-02T01:32:54Z",
+  "ok_at": "2026-12-03T07:50:02Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:32:47Z"
+  "tried_at": "2026-12-03T07:48:41Z"
  },
  "cmp:week:/m/01cgz": {
   "error": null,
-  "ok_at": "2026-12-02T01:42:05Z",
+  "ok_at": "2026-12-03T08:38:00Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:41:57Z"
+  "tried_at": "2026-12-03T08:36:31Z"
  },
  "cmp:week:/m/01hcn8": {
   "error": null,
-  "ok_at": "2026-12-02T01:29:00Z",
+  "ok_at": "2026-12-03T07:20:14Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:28:46Z"
+  "tried_at": "2026-12-03T07:16:45Z"
  },
  "cmp:week:/m/01hrtp": {
   "error": null,
-  "ok_at": "2026-12-02T01:28:18Z",
+  "ok_at": "2026-12-03T07:15:15Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:28:06Z"
+  "tried_at": "2026-12-03T07:07:23Z"
  },
  "cmp:week:/m/023hb6": {
   "error": null,
-  "ok_at": "2026-12-02T01:40:05Z",
+  "ok_at": "2026-12-03T08:24:21Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:39:53Z"
+  "tried_at": "2026-12-03T08:20:35Z"
  },
  "cmp:week:/m/02_tc": {
   "error": null,
-  "ok_at": "2026-12-02T01:27:02Z",
+  "ok_at": "2026-12-03T06:58:38Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:26:49Z"
+  "tried_at": "2026-12-03T06:57:17Z"
  },
  "cmp:week:/m/02vx4": {
-  "error": null,
+  "error": "google: blocked (HTTP 429)",
   "ok_at": "2026-12-02T01:35:14Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:35:07Z"
+  "tried_at": "2026-12-03T08:00:20Z"
  },
  "cmp:week:/m/030q7": {
   "error": null,
-  "ok_at": "2026-12-02T01:35:56Z",
+  "ok_at": "2026-12-03T08:09:39Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:35:48Z"
+  "tried_at": "2026-12-03T08:09:30Z"
  },
  "cmp:week:/m/034dj": {
-  "error": null,
+  "error": "google: blocked (HTTP 429)",
   "ok_at": "2026-12-02T01:31:36Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:30:13Z"
+  "tried_at": "2026-12-03T07:28:59Z"
  },
  "cmp:week:/m/037hz": {
   "error": null,
-  "ok_at": "2026-12-02T01:39:18Z",
+  "ok_at": "2026-12-03T08:20:03Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:39:06Z"
+  "tried_at": "2026-12-03T08:19:53Z"
  },
  "cmp:week:/m/04t39d": {
   "error": null,
-  "ok_at": "2026-12-02T01:32:14Z",
+  "ok_at": "2026-12-03T07:40:50Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:32:02Z"
+  "tried_at": "2026-12-03T07:40:37Z"
  },
  "cmp:week:/m/054hmb": {
   "error": null,
-  "ok_at": "2026-12-02T01:37:18Z",
+  "ok_at": "2026-12-03T08:13:32Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:37:07Z"
+  "tried_at": "2026-12-03T08:13:23Z"
  },
  "cmp:week:/m/06br8": {
   "error": null,
-  "ok_at": "2026-12-02T01:42:44Z",
+  "ok_at": "2026-12-03T08:40:50Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:42:34Z"
+  "tried_at": "2026-12-03T08:39:40Z"
  },
  "cmp:week:/m/06jcdc": {
   "error": null,
-  "ok_at": "2026-12-02T01:33:48Z",
+  "ok_at": "2026-12-03T07:59:12Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:33:36Z"
+  "tried_at": "2026-12-03T07:57:53Z"
  },
  "cmp:week:/m/06tn4": {
   "error": null,
-  "ok_at": "2026-12-02T01:43:21Z",
+  "ok_at": "2026-12-03T08:43:38Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:43:07Z"
+  "tried_at": "2026-12-03T08:42:27Z"
  },
  "cmp:week:/m/06x5s": {
   "error": null,
-  "ok_at": "2026-12-02T01:44:05Z",
+  "ok_at": "2026-12-03T08:45:24Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:43:54Z"
+  "tried_at": "2026-12-03T08:44:09Z"
  },
  "cmp:week:/m/07bs0": {
   "error": null,
-  "ok_at": "2026-12-02T01:40:42Z",
+  "ok_at": "2026-12-03T08:26:14Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:40:34Z"
+  "tried_at": "2026-12-03T08:26:04Z"
  },
  "cmp:week:/m/09ptb": {
   "error": null,
-  "ok_at": "2026-12-02T01:38:33Z",
+  "ok_at": "2026-12-03T08:19:20Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:38:24Z"
+  "tried_at": "2026-12-03T08:17:56Z"
  },
  "cmp:week:/m/09xp_": {
   "error": null,
-  "ok_at": "2026-12-02T01:41:30Z",
+  "ok_at": "2026-12-03T08:35:56Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:41:18Z"
+  "tried_at": "2026-12-03T08:34:32Z"
  },
  "cmp:week:/m/0c1q0": {
-  "error": null,
+  "error": "google: blocked (HTTP 429)",
   "ok_at": "2026-12-02T01:27:36Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:27:29Z"
+  "tried_at": "2026-12-03T06:59:09Z"
  },
  "cmp:week:/m/0jx_4": {
   "error": null,
-  "ok_at": "2026-12-02T01:37:53Z",
+  "ok_at": "2026-12-03T08:17:25Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:37:44Z"
+  "tried_at": "2026-12-03T08:13:59Z"
  },
  "cmp:week:/m/0jxxt": {
   "error": null,
-  "ok_at": "2026-12-02T01:29:43Z",
+  "ok_at": "2026-12-03T07:25:07Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:29:30Z"
+  "tried_at": "2026-12-03T07:23:54Z"
  },
  "fixtures:espn": {
   "error": null,
-  "ok_at": "2026-12-02T11:26:29Z",
+  "ok_at": "2026-12-03T05:36:45Z",
   "source": "espn scoreboard",
-  "tried_at": "2026-12-02T11:26:29Z"
+  "tried_at": "2026-12-03T05:36:45Z"
  },
  "q_acca": {
   "error": null,
@@ -649,9 +649,9 @@
  },
  "topic_horse_racing": {
   "error": null,
-  "ok_at": "2026-11-26T11:32:01Z",
+  "ok_at": "2026-12-03T05:38:12Z",
   "source": "google",
-  "tried_at": "2026-11-26T11:30:19Z"
+  "tried_at": "2026-12-03T05:36:45Z"
  },
  "topic_horse_racing_betting": {
   "error": null,
@@ -721,165 +721,165 @@
  },
  "yoy:/g/11fhwkqkj7": {
   "error": null,
-  "ok_at": "2026-12-02T00:50:07Z",
+  "ok_at": "2026-12-03T05:59:05Z",
   "source": "google",
-  "tried_at": "2026-12-02T00:49:55Z"
+  "tried_at": "2026-12-03T05:58:51Z"
  },
  "yoy:/g/11hcszkj6v": {
   "error": null,
-  "ok_at": "2026-12-02T00:49:06Z",
+  "ok_at": "2026-12-03T05:50:19Z",
   "source": "google",
-  "tried_at": "2026-12-02T00:48:52Z"
+  "tried_at": "2026-12-03T05:50:06Z"
  },
  "yoy:/g/11qh69rh9d": {
   "error": null,
-  "ok_at": "2026-12-02T00:42:07Z",
+  "ok_at": "2026-12-03T05:38:33Z",
   "source": "google",
-  "tried_at": "2026-12-02T00:41:55Z"
+  "tried_at": "2026-12-03T05:38:21Z"
  },
  "yoy:/m/017465": {
   "error": null,
-  "ok_at": "2026-12-02T00:48:25Z",
+  "ok_at": "2026-12-03T05:49:44Z",
   "source": "google",
-  "tried_at": "2026-12-02T00:48:17Z"
+  "tried_at": "2026-12-03T05:49:34Z"
  },
  "yoy:/m/01cgz": {
   "error": null,
-  "ok_at": "2026-12-02T00:55:13Z",
+  "ok_at": "2026-12-03T06:21:35Z",
   "source": "google",
-  "tried_at": "2026-12-02T00:55:05Z"
+  "tried_at": "2026-12-03T06:21:22Z"
  },
  "yoy:/m/01hcn8": {
   "error": null,
-  "ok_at": "2026-12-02T00:44:48Z",
+  "ok_at": "2026-12-03T05:45:52Z",
   "source": "google",
-  "tried_at": "2026-12-02T00:44:40Z"
+  "tried_at": "2026-12-03T05:42:12Z"
  },
  "yoy:/m/01hrtp": {
   "error": null,
-  "ok_at": "2026-12-02T00:44:26Z",
+  "ok_at": "2026-12-03T05:42:01Z",
   "source": "google",
-  "tried_at": "2026-12-02T00:44:12Z"
+  "tried_at": "2026-12-03T05:41:54Z"
  },
  "yoy:/m/023hb6": {
   "error": null,
-  "ok_at": "2026-12-02T00:53:08Z",
+  "ok_at": "2026-12-03T06:18:03Z",
   "source": "google",
-  "tried_at": "2026-12-02T00:52:57Z"
+  "tried_at": "2026-12-03T06:17:56Z"
  },
  "yoy:/m/02_tc": {
   "error": null,
-  "ok_at": "2026-12-02T00:42:32Z",
+  "ok_at": "2026-12-03T05:40:08Z",
   "source": "google",
-  "tried_at": "2026-12-02T00:42:19Z"
+  "tried_at": "2026-12-03T05:38:44Z"
  },
  "yoy:/m/02vx4": {
   "error": null,
-  "ok_at": "2026-12-02T00:49:28Z",
+  "ok_at": "2026-12-03T05:58:17Z",
   "source": "google",
-  "tried_at": "2026-12-02T00:49:14Z"
+  "tried_at": "2026-12-03T05:50:31Z"
  },
  "yoy:/m/030q7": {
   "error": null,
-  "ok_at": "2026-12-02T00:49:48Z",
+  "ok_at": "2026-12-03T05:58:39Z",
   "source": "google",
-  "tried_at": "2026-12-02T00:49:40Z"
+  "tried_at": "2026-12-03T05:58:27Z"
  },
  "yoy:/m/034dj": {
   "error": null,
-  "ok_at": "2026-12-02T00:46:43Z",
+  "ok_at": "2026-12-03T05:47:39Z",
   "source": "google",
-  "tried_at": "2026-12-02T00:45:23Z"
+  "tried_at": "2026-12-03T05:47:28Z"
  },
  "yoy:/m/037hz": {
   "error": null,
-  "ok_at": "2026-12-02T00:52:49Z",
+  "ok_at": "2026-12-03T06:17:50Z",
   "source": "google",
-  "tried_at": "2026-12-02T00:51:17Z"
+  "tried_at": "2026-12-03T06:16:20Z"
  },
  "yoy:/m/04t39d": {
   "error": null,
-  "ok_at": "2026-12-02T00:48:08Z",
+  "ok_at": "2026-12-03T05:49:21Z",
   "source": "google",
-  "tried_at": "2026-12-02T00:46:54Z"
+  "tried_at": "2026-12-03T05:47:52Z"
  },
  "yoy:/m/054hmb": {
   "error": null,
-  "ok_at": "2026-12-02T00:50:31Z",
+  "ok_at": "2026-12-03T06:06:48Z",
   "source": "google",
-  "tried_at": "2026-12-02T00:50:18Z"
+  "tried_at": "2026-12-03T05:59:12Z"
  },
  "yoy:/m/06br8": {
   "error": null,
-  "ok_at": "2026-12-02T00:55:27Z",
+  "ok_at": "2026-12-03T06:21:57Z",
   "source": "google",
-  "tried_at": "2026-12-02T00:55:20Z"
+  "tried_at": "2026-12-03T06:21:47Z"
  },
  "yoy:/m/06jcdc": {
   "error": null,
-  "ok_at": "2026-12-02T00:48:43Z",
+  "ok_at": "2026-12-03T05:50:00Z",
   "source": "google",
-  "tried_at": "2026-12-02T00:48:33Z"
+  "tried_at": "2026-12-03T05:49:52Z"
  },
  "yoy:/m/06tn4": {
   "error": null,
-  "ok_at": "2026-12-02T00:56:52Z",
+  "ok_at": "2026-12-03T06:22:20Z",
   "source": "google",
-  "tried_at": "2026-12-02T00:55:39Z"
+  "tried_at": "2026-12-03T06:22:10Z"
  },
  "yoy:/m/06x5s": {
   "error": null,
-  "ok_at": "2026-12-02T00:58:10Z",
+  "ok_at": "2026-12-03T06:22:44Z",
   "source": "google",
-  "tried_at": "2026-12-02T00:57:00Z"
+  "tried_at": "2026-12-03T06:22:33Z"
  },
  "yoy:/m/07bs0": {
   "error": null,
-  "ok_at": "2026-12-02T00:54:39Z",
+  "ok_at": "2026-12-03T06:19:34Z",
   "source": "google",
-  "tried_at": "2026-12-02T00:53:15Z"
+  "tried_at": "2026-12-03T06:18:13Z"
  },
  "yoy:/m/09ptb": {
   "error": null,
-  "ok_at": "2026-12-02T00:51:09Z",
+  "ok_at": "2026-12-03T06:16:10Z",
   "source": "google",
-  "tried_at": "2026-12-02T00:50:55Z"
+  "tried_at": "2026-12-03T06:14:47Z"
  },
  "yoy:/m/09xp_": {
   "error": null,
-  "ok_at": "2026-12-02T00:54:53Z",
+  "ok_at": "2026-12-03T06:21:15Z",
   "source": "google",
-  "tried_at": "2026-12-02T00:54:45Z"
+  "tried_at": "2026-12-03T06:19:44Z"
  },
  "yoy:/m/0c1q0": {
   "error": null,
-  "ok_at": "2026-12-02T00:44:05Z",
+  "ok_at": "2026-12-03T05:41:43Z",
   "source": "google",
-  "tried_at": "2026-12-02T00:42:38Z"
+  "tried_at": "2026-12-03T05:40:20Z"
  },
  "yoy:/m/0jx_4": {
-  "error": null,
+  "error": "google: blocked (HTTP 429)",
   "ok_at": "2026-12-02T00:50:47Z",
   "source": "google",
-  "tried_at": "2026-12-02T00:50:38Z"
+  "tried_at": "2026-12-03T06:07:01Z"
  },
  "yoy:/m/0jxxt": {
   "error": null,
-  "ok_at": "2026-12-02T00:45:10Z",
+  "ok_at": "2026-12-03T05:47:19Z",
   "source": "google",
-  "tried_at": "2026-12-02T00:45:00Z"
+  "tried_at": "2026-12-03T05:46:03Z"
  },
  "yoy:acca": {
   "error": null,
-  "ok_at": "2026-12-02T01:12:01Z",
+  "ok_at": "2026-12-03T06:31:39Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:11:54Z"
+  "tried_at": "2026-12-03T06:31:29Z"
  },
  "yoy:bet builder": {
   "error": null,
-  "ok_at": "2026-12-02T01:11:46Z",
+  "ok_at": "2026-12-03T06:31:16Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:08:19Z"
+  "tried_at": "2026-12-03T06:31:06Z"
  },
  "yoy:bet365": {
   "error": null,
@@ -907,33 +907,33 @@
  },
  "yoy:champions league betting": {
   "error": null,
-  "ok_at": "2026-12-02T01:18:22Z",
+  "ok_at": "2026-12-03T06:42:45Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:18:12Z"
+  "tried_at": "2026-12-03T06:35:23Z"
  },
  "yoy:champions league odds": {
   "error": null,
-  "ok_at": "2026-12-02T01:16:26Z",
+  "ok_at": "2026-12-03T06:34:56Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:16:15Z"
+  "tried_at": "2026-12-03T06:34:45Z"
  },
  "yoy:champions league predictions": {
   "error": null,
-  "ok_at": "2026-12-02T01:18:02Z",
+  "ok_at": "2026-12-03T06:35:14Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:16:40Z"
+  "tried_at": "2026-12-03T06:35:02Z"
  },
  "yoy:championship odds": {
   "error": null,
-  "ok_at": "2026-12-02T01:19:19Z",
+  "ok_at": "2026-12-03T06:52:36Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:19:06Z"
+  "tried_at": "2026-12-03T06:51:10Z"
  },
  "yoy:championship predictions": {
   "error": null,
-  "ok_at": "2026-12-02T01:21:02Z",
+  "ok_at": "2026-12-03T06:52:55Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:19:33Z"
+  "tried_at": "2026-12-03T06:52:43Z"
  },
  "yoy:coral": {
   "error": null,
@@ -943,39 +943,39 @@
  },
  "yoy:correct score": {
   "error": null,
-  "ok_at": "2026-12-02T01:13:34Z",
+  "ok_at": "2026-12-03T06:31:54Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:12:14Z"
+  "tried_at": "2026-12-03T06:31:47Z"
  },
  "yoy:europa league odds": {
   "error": null,
-  "ok_at": "2026-12-02T01:18:39Z",
+  "ok_at": "2026-12-03T06:43:11Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:18:28Z"
+  "tried_at": "2026-12-03T06:42:57Z"
  },
  "yoy:europa league predictions": {
   "error": null,
-  "ok_at": "2026-12-02T01:18:56Z",
+  "ok_at": "2026-12-03T06:50:59Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:18:46Z"
+  "tried_at": "2026-12-03T06:43:21Z"
  },
  "yoy:football betting": {
   "error": null,
-  "ok_at": "2026-12-02T00:59:47Z",
+  "ok_at": "2026-12-03T06:23:09Z",
   "source": "google",
-  "tried_at": "2026-12-02T00:58:21Z"
+  "tried_at": "2026-12-03T06:22:57Z"
  },
  "yoy:football odds": {
   "error": null,
-  "ok_at": "2026-12-02T01:00:04Z",
+  "ok_at": "2026-12-03T06:30:35Z",
   "source": "google",
-  "tried_at": "2026-12-02T00:59:55Z"
+  "tried_at": "2026-12-03T06:23:16Z"
  },
  "yoy:football tips": {
   "error": null,
-  "ok_at": "2026-12-02T07:06:25Z",
+  "ok_at": "2026-12-03T06:30:58Z",
   "source": "google",
-  "tried_at": "2026-12-02T07:06:13Z"
+  "tried_at": "2026-12-03T06:30:46Z"
  },
  "yoy:ladbrokes": {
   "error": null,
@@ -985,9 +985,9 @@
  },
  "yoy:league one predictions": {
   "error": null,
-  "ok_at": "2026-12-02T01:24:46Z",
+  "ok_at": "2026-12-03T06:53:16Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:21:10Z"
+  "tried_at": "2026-12-03T06:53:04Z"
  },
  "yoy:midnite": {
   "error": null,
@@ -1003,27 +1003,27 @@
  },
  "yoy:premier league betting": {
   "error": null,
-  "ok_at": "2026-12-02T01:14:34Z",
+  "ok_at": "2026-12-03T06:34:11Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:14:25Z"
+  "tried_at": "2026-12-03T06:34:02Z"
  },
  "yoy:premier league odds": {
   "error": null,
-  "ok_at": "2026-12-02T01:13:54Z",
+  "ok_at": "2026-12-03T06:32:13Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:13:44Z"
+  "tried_at": "2026-12-03T06:32:04Z"
  },
  "yoy:premier league predictions": {
   "error": null,
-  "ok_at": "2026-12-02T01:14:18Z",
+  "ok_at": "2026-12-03T06:33:48Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:14:06Z"
+  "tried_at": "2026-12-03T06:32:22Z"
  },
  "yoy:premier league tips": {
   "error": null,
-  "ok_at": "2026-12-02T01:16:08Z",
+  "ok_at": "2026-12-03T06:34:37Z",
   "source": "google",
-  "tried_at": "2026-12-02T01:14:43Z"
+  "tried_at": "2026-12-03T06:34:24Z"
  },
  "yoy:sky bet": {
   "error": null,
