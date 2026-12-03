@@ -96,10 +96,10 @@
   "tried_at": "2026-12-03T08:20:13Z"
  },
  "cmp:mtd:/m/04t39d": {
-  "error": "google: blocked (HTTP 429)",
-  "ok_at": "2026-12-02T01:32:35Z",
+  "error": null,
+  "ok_at": "2026-12-03T11:41:24Z",
   "source": "google",
-  "tried_at": "2026-12-03T07:41:03Z"
+  "tried_at": "2026-12-03T11:40:11Z"
  },
  "cmp:mtd:/m/054hmb": {
   "error": null,
@@ -222,10 +222,10 @@
   "tried_at": "2026-12-03T06:57:17Z"
  },
  "cmp:week:/m/02vx4": {
-  "error": "google: blocked (HTTP 429)",
-  "ok_at": "2026-12-02T01:35:14Z",
+  "error": null,
+  "ok_at": "2026-12-03T11:42:54Z",
   "source": "google",
-  "tried_at": "2026-12-03T08:00:20Z"
+  "tried_at": "2026-12-03T11:41:33Z"
  },
  "cmp:week:/m/030q7": {
   "error": null,
@@ -234,10 +234,10 @@
   "tried_at": "2026-12-03T08:09:30Z"
  },
  "cmp:week:/m/034dj": {
-  "error": "google: blocked (HTTP 429)",
-  "ok_at": "2026-12-02T01:31:36Z",
+  "error": null,
+  "ok_at": "2026-12-03T11:39:58Z",
   "source": "google",
-  "tried_at": "2026-12-03T07:28:59Z"
+  "tried_at": "2026-12-03T11:39:47Z"
  },
  "cmp:week:/m/037hz": {
   "error": null,
@@ -300,10 +300,10 @@
   "tried_at": "2026-12-03T08:34:32Z"
  },
  "cmp:week:/m/0c1q0": {
-  "error": "google: blocked (HTTP 429)",
-  "ok_at": "2026-12-02T01:27:36Z",
+  "error": null,
+  "ok_at": "2026-12-03T11:39:39Z",
   "source": "google",
-  "tried_at": "2026-12-03T06:59:09Z"
+  "tried_at": "2026-12-03T11:38:19Z"
  },
  "cmp:week:/m/0jx_4": {
   "error": null,
@@ -319,9 +319,9 @@
  },
  "fixtures:espn": {
   "error": null,
-  "ok_at": "2026-12-03T05:36:45Z",
+  "ok_at": "2026-12-03T11:36:37Z",
   "source": "espn scoreboard",
-  "tried_at": "2026-12-03T05:36:45Z"
+  "tried_at": "2026-12-03T11:36:37Z"
  },
  "q_acca": {
   "error": null,
@@ -858,10 +858,10 @@
   "tried_at": "2026-12-03T05:40:20Z"
  },
  "yoy:/m/0jx_4": {
-  "error": "google: blocked (HTTP 429)",
-  "ok_at": "2026-12-02T00:50:47Z",
+  "error": null,
+  "ok_at": "2026-12-03T11:38:06Z",
   "source": "google",
-  "tried_at": "2026-12-03T06:07:01Z"
+  "tried_at": "2026-12-03T11:36:37Z"
  },
  "yoy:/m/0jxxt": {
   "error": null,
