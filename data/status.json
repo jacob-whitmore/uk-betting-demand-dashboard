@@ -222,10 +222,10 @@
   "tried_at": "2026-12-04T07:04:15Z"
  },
  "cmp:week:/m/02vx4": {
-  "error": "google: blocked (HTTP 429)",
-  "ok_at": "2026-12-03T11:42:54Z",
+  "error": null,
+  "ok_at": "2026-12-04T21:30:39Z",
   "source": "google",
-  "tried_at": "2026-12-04T18:11:15Z"
+  "tried_at": "2026-12-04T21:30:27Z"
  },
  "cmp:week:/m/030q7": {
   "error": null,
@@ -234,10 +234,10 @@
   "tried_at": "2026-12-04T07:11:43Z"
  },
  "cmp:week:/m/034dj": {
-  "error": "google: blocked (HTTP 429)",
-  "ok_at": "2026-12-03T11:39:58Z",
+  "error": null,
+  "ok_at": "2026-12-04T21:30:16Z",
   "source": "google",
-  "tried_at": "2026-12-04T18:03:32Z"
+  "tried_at": "2026-12-04T21:30:08Z"
  },
  "cmp:week:/m/037hz": {
   "error": null,
@@ -300,10 +300,10 @@
   "tried_at": "2026-12-04T07:23:00Z"
  },
  "cmp:week:/m/0c1q0": {
-  "error": "google: blocked (HTTP 429)",
-  "ok_at": "2026-12-03T11:39:39Z",
+  "error": null,
+  "ok_at": "2026-12-04T21:29:55Z",
   "source": "google",
-  "tried_at": "2026-12-04T17:54:14Z"
+  "tried_at": "2026-12-04T21:28:18Z"
  },
  "cmp:week:/m/0jx_4": {
   "error": null,
@@ -319,9 +319,9 @@
  },
  "fixtures:espn": {
   "error": null,
-  "ok_at": "2026-12-04T17:54:14Z",
+  "ok_at": "2026-12-04T21:28:18Z",
   "source": "espn scoreboard",
-  "tried_at": "2026-12-04T17:54:14Z"
+  "tried_at": "2026-12-04T21:28:18Z"
  },
  "q_acca": {
   "error": null,
