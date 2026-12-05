@@ -223,9 +223,9 @@
  },
  "cmp:week:/m/02vx4": {
   "error": null,
-  "ok_at": "2026-12-04T21:30:39Z",
+  "ok_at": "2026-12-05T18:00:06Z",
   "source": "google",
-  "tried_at": "2026-12-04T21:30:27Z"
+  "tried_at": "2026-12-05T17:59:57Z"
  },
  "cmp:week:/m/030q7": {
   "error": null,
@@ -235,9 +235,9 @@
  },
  "cmp:week:/m/034dj": {
   "error": null,
-  "ok_at": "2026-12-04T21:30:16Z",
+  "ok_at": "2026-12-05T17:59:43Z",
   "source": "google",
-  "tried_at": "2026-12-04T21:30:08Z"
+  "tried_at": "2026-12-05T17:58:29Z"
  },
  "cmp:week:/m/037hz": {
   "error": null,
@@ -301,9 +301,9 @@
  },
  "cmp:week:/m/0c1q0": {
   "error": null,
-  "ok_at": "2026-12-04T21:29:55Z",
+  "ok_at": "2026-12-05T17:58:22Z",
   "source": "google",
-  "tried_at": "2026-12-04T21:28:18Z"
+  "tried_at": "2026-12-05T17:55:50Z"
  },
  "cmp:week:/m/0jx_4": {
   "error": null,
@@ -319,9 +319,9 @@
  },
  "fixtures:espn": {
   "error": null,
-  "ok_at": "2026-12-05T14:52:17Z",
+  "ok_at": "2026-12-05T17:55:50Z",
   "source": "espn scoreboard",
-  "tried_at": "2026-12-05T14:52:17Z"
+  "tried_at": "2026-12-05T17:55:50Z"
  },
  "q_acca": {
   "error": null,
